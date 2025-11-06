@@ -1,0 +1,8 @@
+singularity exec sing.sif iverilog -g2012 core/benchmarks/easy/edge_detector/opt_area.v core/benchmarks/easy/edge_detector/unopt.v core/benchmarks/easy/edge_detector/testbench.v 
+singularity exec sing.sif vvp a.out
+
+singularity exec sing.sif iverilog -g2012 core/benchmarks/easy/edge_detector/opt_delay.v core/benchmarks/easy/edge_detector/unopt.v core/benchmarks/easy/edge_detector/testbench.v 
+singularity exec sing.sif vvp a.out
+
+singularity exec sing.sif iverilog -g2012 core/benchmarks/easy/edge_detector/opt_power.v core/benchmarks/easy/edge_detector/unopt.v core/benchmarks/easy/edge_detector/testbench.v 
+singularity exec sing.sif vvp a.out

@@ -1,0 +1,63 @@
+`timescale 1ns / 1ps
+
+module tb();
+    reg clk = 0;
+    reg resetn = 0;
+    reg [31:0] din;
+    wire [31:0] dout_opt, dout_unopt;
+    
+    integer errors = 0;
+    integer clocks = 0;
+    integer total_cycles = 200;
+    
+    initial begin
+        $dumpfile("wave.vcd");
+        $dumpvars(1, clk, resetn, din, dout_opt, dout_unopt);
+    end
+    
+    always #5 clk = ~clk;
+    
+    initial begin
+        #10 resetn = 1;
+        repeat(total_cycles) begin
+            #10 din = $random;
+        end
+    end
+    
+    opt_model #(.DATA_WIDTH(32)) opt_model_inst (
+        .clk(clk),
+        .resetn(resetn),
+        .din(din),
+        .dout(dout_opt)
+    );
+    
+    unopt_model #(.DATA_WIDTH(32)) unopt_model_inst (
+        .clk(clk),
+        .resetn(resetn),
+        .din(din),
+        .dout(dout_unopt)
+    );
+    
+    always @(posedge clk) begin
+        clocks = clocks + 1;
+        if (dout_opt !== dout_unopt) begin
+            errors = errors + 1;
+        end
+        
+        $display("Time=%0t | Cycle=%0d | resetn=%b | din=%h | opt=%h | unopt=%h | match=%b",
+                 $time, clocks, resetn, din, dout_opt, dout_unopt, (dout_opt === dout_unopt));
+    
+        if (clocks >= total_cycles) begin
+            $display("Simulation completed.");
+			$display("Total mismatches: %1d out of %1d samples", errors, clocks);
+			$display("Simulation finished at %0d ps", $time);
+			$finish;
+        end
+    end
+    
+    initial begin
+        #1000000;
+        $display("TIMEOUT");
+        $finish();
+    end
+endmodule

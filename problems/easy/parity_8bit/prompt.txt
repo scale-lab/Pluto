@@ -1,0 +1,9 @@
+Implement a Verilog module that computes the parity of an 8-bit input vector. The output should be 1 if the number of '1's in the input is odd, and 0 otherwise.
+
+The circuit should continuously monitor an 8-bit parallel input bus and calculate the parity (odd/even bit count) of the incoming data on each positive clock edge
+
+Input and Output Signals:
+
+clk - System clock signal (positive edge triggered)
+in[7:0] - 8-bit parallel input data bus (MSB is in[7], LSB is in[0])
+out - Registered parity output (1-bit digital output, odd parity indication)

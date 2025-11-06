@@ -1,0 +1,8 @@
+Design a Verilog module that computes y= x^2 - x - 6, where x is a signed 8-bit integer and y is a signed 16-bit integer
+
+Input and Output Signals:
+
+clk - Primary system clock signal (positive edge triggered for synchronous operation, frequency-independent design)
+rst - Synchronous reset signal (active high logic, forces deterministic output state initialization)
+in_0 - Signed 8-bit input operand representing polynomial variable 'x' (operational range: -128 to +127)
+out - Registered signed 16-bit output result representing computed polynomial value 'y' (with full precision maintenance)

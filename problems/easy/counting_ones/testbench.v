@@ -1,0 +1,77 @@
+`timescale 1 ps/1 ps
+
+module stimulus_gen (
+	input clk,
+	output reg [15:0] din
+);
+
+	initial begin
+		din = 0;
+	end
+
+	always @(posedge clk) begin
+		din <= $random;
+	end
+	
+endmodule
+
+module tb();
+
+	reg clk = 0;
+	initial forever #5 clk = ~clk;
+
+	wire [15:0] din;
+	wire [4:0] dout_opt, dout_unopt;
+
+	integer errors = 0;
+	integer errortime = 0;
+	integer clocks = 0;
+	integer total_cycles = 200;
+
+	initial begin 
+		$dumpfile("wave.vcd");
+		$dumpvars(1, clk, din, dout_opt, dout_unopt);
+	end
+
+	wire tb_match;
+	assign tb_match = (dout_opt === dout_unopt);
+
+	stimulus_gen stim1 (
+		.clk(clk),
+		.din(din)
+	);
+
+	opt_model #(16) opt_model (
+		.din(din),
+		.dout(dout_opt)
+	);
+
+	unopt_model #(16) unopt_model (
+		.din(din),
+		.dout(dout_unopt)
+	);
+
+	always @(posedge clk) begin
+		clocks = clocks + 1;
+		if (!tb_match) begin
+			if (errors == 0) errortime = $time;
+			errors = errors + 1;
+		end
+		$display("Time=%0t | Cycle=%0d | din=%h | dout_opt=%h | dout_unopt=%h | match=%b",
+                 $time, clocks, din, dout_opt, dout_unopt, tb_match);
+				 
+		if (clocks >= total_cycles) begin
+			$display("Simulation completed.");
+			$display("Total mismatches: %1d out of %1d samples", errors, clocks);
+			$display("Simulation finished at %0d ps", $time);
+			$finish;
+		end
+	end
+
+	initial begin
+		#1000000
+		$display("TIMEOUT");
+		$finish();
+	end
+
+endmodule

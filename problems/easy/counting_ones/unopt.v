@@ -1,0 +1,22 @@
+module unopt_model #(parameter
+  DATA_WIDTH = 16
+) (
+  input [DATA_WIDTH-1:0] din,
+  output logic [$clog2(DATA_WIDTH):0] dout
+);
+
+    integer i; 
+    logic [$clog2(DATA_WIDTH):0] temp_dout; 
+
+    always_comb begin
+        temp_dout = 0; 
+        for (i = 0; i < DATA_WIDTH; i = i + 1) begin
+            if (din[i] == 1'b1) begin
+                temp_dout = temp_dout + 1; 
+            end else begin
+                temp_dout = temp_dout + 0; 
+            end
+        end
+        dout = temp_dout; 
+    end
+endmodule

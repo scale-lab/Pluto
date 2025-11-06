@@ -1,0 +1,3 @@
+area: "arithmetic_optimization"
+delay: "register_pipelining"
+power: "register_optimization"

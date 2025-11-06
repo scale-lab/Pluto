@@ -1,0 +1,76 @@
+`timescale 1 ps/1 ps
+
+module stimulus_gen (
+	input clk,
+	input resetn
+);
+
+endmodule
+
+module tb();
+
+	reg clk = 0;
+	reg resetn = 0;
+	initial forever #5 clk = ~clk;
+	initial begin
+		#10 resetn = 1;
+	end
+
+	wire div2_opt, div4_opt, div6_opt;
+	wire div2_unopt, div4_unopt, div6_unopt;
+
+	integer errors = 0;
+	integer errortime = 0;
+	integer clocks = 0;
+	integer total_cycles = 200;
+
+	initial begin 
+		$dumpfile("wave.vcd");
+		$dumpvars(1, clk, resetn, div2_opt, div4_opt, div6_opt, div2_unopt, div4_unopt, div6_unopt);
+	end
+
+	wire tb_match;
+	assign tb_match = ( {div2_opt, div4_opt, div6_opt} === {div2_unopt, div4_unopt, div6_unopt} );
+
+	opt_model opt_model (
+		.clk(clk),
+		.resetn(resetn),
+		.div2(div2_opt),
+		.div4(div4_opt),
+		.div6(div6_opt)
+	);
+
+	unopt_model unopt_model (
+		.clk(clk),
+		.resetn(resetn),
+		.div2(div2_unopt),
+		.div4(div4_unopt),
+		.div6(div6_unopt)
+	);
+
+	always @(posedge clk) begin
+		clocks = clocks + 1;
+		if (!tb_match) begin
+			if (errors == 0) errortime = $time;
+			errors = errors + 1;
+		end
+        $display("Time=%0t | Cycle=%0d | resetn=%b | opt: div2=%b div4=%b div6=%b | unopt: div2=%b div4=%b div6=%b | match=%b",
+                 $time, clocks, resetn,
+                 div2_opt, div4_opt, div6_opt,
+                 div2_unopt, div4_unopt, div6_unopt, tb_match);
+
+		if (clocks >= total_cycles) begin
+			$display("Simulation completed.");
+			$display("Total mismatches: %1d out of %1d samples", errors, clocks);
+			$display("Simulation finished at %0d ps", $time);
+			$finish;
+		end
+	end
+
+	initial begin
+		#1000000
+		$display("TIMEOUT");
+		$finish();
+	end
+
+endmodule

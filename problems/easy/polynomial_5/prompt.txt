@@ -1,0 +1,6 @@
+Implement a Verilog module that computes y= (a+b)^2 - (a-b)^2, where a and b are signed 8-bit integers, and y is a signed 16-bit integer.
+
+Input and Output Signals:
+in_0 - Signed 8-bit input operand representing polynomial variable 'a' (operational range: -128 to +127)
+in_1 - Signed 8-bit input operand representing polynomial variable 'b' (operational range: -128 to +127)
+out - Signed 16-bit output result representing computed polynomial value 'y' (with optimized precision maintenance)

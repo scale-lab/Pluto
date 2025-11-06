@@ -1,0 +1,3 @@
+area: "register_optimization"
+delay: "fsm_optimization"
+power: "register_optimization"
