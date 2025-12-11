@@ -1,3 +1,8 @@
+// Copyright (c) 2025, SCALE Lab, Brown University
+// All rights reserved.
+
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree. 
 module mux2(input wire in0, input wire in1, input wire sel, output wire out);
   assign out = sel ? in1 : in0;
 endmodule
