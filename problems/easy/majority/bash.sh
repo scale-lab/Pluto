@@ -1,2 +1,7 @@
+# Copyright (c) 2025, SCALE Lab, Brown University
+# All rights reserved.
+
+# This source code is licensed under the BSD-style license found in the
+# LICENSE file in the root directory of this source tree. 
 singularity exec sing.sif iverilog -g2012 core/benchmarks/easy/majority/opt_delay.v core/benchmarks/easy/majority/unopt.v core/benchmarks/easy/majority/testbench.v 
 singularity exec sing.sif vvp a.out
