@@ -1,0 +1,13 @@
+# Copyright (c) 2025, SCALE Lab, Brown University
+# All rights reserved.
+
+# This source code is licensed under the BSD-style license found in the
+# LICENSE file in the root directory of this source tree. 
+singularity exec sing.sif iverilog -g2012 core/benchmarks/hard/gradient_descent/opt_delay.v core/benchmarks/hard/gradient_descent/unopt.v core/benchmarks/hard/gradient_descent/testbench.v 
+singularity exec sing.sif vvp a.out
+
+singularity exec sing.sif iverilog -g2012 core/benchmarks/hard/gradient_descent/opt_area.v core/benchmarks/hard/gradient_descent/unopt.v core/benchmarks/hard/gradient_descent/testbench.v 
+singularity exec sing.sif vvp a.out
+
+singularity exec sing.sif iverilog -g2012 core/benchmarks/hard/gradient_descent/opt_power.v core/benchmarks/hard/gradient_descent/unopt.v core/benchmarks/hard/gradient_descent/testbench.v 
+singularity exec sing.sif vvp a.out

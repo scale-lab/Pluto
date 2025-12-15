@@ -1,0 +1,9 @@
+Implement a Verilog module to multiply a 4x4 matrix by a 4x1 vector. The output should be a 4x1 vector. The input and output should be flattened
+
+Input and Output Signals:
+
+clk - Primary system clock signal (positive edge triggered for synchronous operation, frequency-independent design)
+rst - Synchronous reset signal (active high logic, forces deterministic output state initialization)
+matrix_flat - Flattened 4×4 matrix representation as packed vector (16×DATA_WIDTH bits, row-major ordering with signed elements)
+vector_flat - Flattened 4×1 vector representation as packed vector (4×DATA_WIDTH bits, linear ordering with signed elements)
+result_flat - Registered flattened 4×1 result vector as packed output (4×2×DATA_WIDTH bits, extended precision with synchronized timing)

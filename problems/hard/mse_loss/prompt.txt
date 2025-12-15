@@ -1,0 +1,9 @@
+Implement a Verilog module that receives two 4-element signed vectors and outputs their mean-squared error (i.e., the average of the four squared element-wise differences). 
+
+Input and Output Signals:
+clk - Primary system clock signal (positive edge triggered for synchronous operation, frequency-independent design)
+rst_n - Asynchronous reset signal (active low logic, provides immediate system initialization and error recovery)
+enable - Synchronous computation enable signal (active high logic, controls when MSE results are registered to output)
+in_0_0, in_0_1, in_0_2, in_0_3 - First 4-element signed vector components (each 4-bit signed, operational range: -8 to +7)
+in_1_0, in_1_1, in_1_2, in_1_3 - Second 4-element signed vector components (each 4-bit signed, operational range: -8 to +7)
+out - Registered 32-bit signed output representing the computed mean-squared error with sign extension (operational range: 0 to +225)
