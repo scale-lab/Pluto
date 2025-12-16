@@ -1,0 +1,23 @@
+// Copyright (c) 2025, SCALE Lab, Brown University
+// All rights reserved.
+
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree. 
+module opt_model (
+  input [2:0] a,
+  output reg [15:0] q
+);
+
+  always @(*)
+    case (a)
+      0: q = 4658;
+      1: q = 44768;
+      2: q = 10196;
+      3: q = 23054;
+      4: q = 8294;
+      5: q = 25806;
+      6: q = 50470;
+      7: q = 12057;
+    endcase
+
+endmodule
