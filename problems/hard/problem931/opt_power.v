@@ -1,0 +1,31 @@
+// Copyright (c) 2025, SCALE Lab, Brown University
+// All rights reserved.
+
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree. 
+module opt_model (
+    input CLK,
+    input LOAD,
+    input [2:0] LOAD_VAL,
+    input UP_DOWN,
+    input CARRY_IN,
+    output reg [2:0] Q
+);
+
+reg [2:0] next_Q;
+
+always @(*) begin
+    if (LOAD) begin
+        next_Q = LOAD_VAL;
+    end else if (UP_DOWN) begin
+        next_Q = Q + 3'b001 + CARRY_IN; 
+    end else begin
+        next_Q = Q - 3'b001 - CARRY_IN;
+    end
+end
+
+always @(posedge CLK) begin
+    Q <= next_Q;
+end
+
+endmodule
