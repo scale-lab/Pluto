@@ -6,7 +6,7 @@ A Benchmark for Evaluating Efficiency of LLM-Generated Hardware Code.
 
 Pluto is an LLM evaluation benchmark dataset for PPA-aware (Power, Performance, Area) hardware design optimization using Verilog. It consists of a curated set of digital design problems, where each problem is paired with three implementations; each is optimized separaelty for area, delay, and power. 
 
-<img src="doc/overview.png" alt="My Image" width="600"/>
+<img src="doc/overview.png" alt="My Image" width="900"/>
 
 The dataset is published and maintained at: 
 
