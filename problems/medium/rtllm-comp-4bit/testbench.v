@@ -1,7 +1,10 @@
-// Verilog-2001
-`timescale 1 ps/1 ps // time unit and precision for simulator
+// Copyright (c) 2025, SCALE Lab, Brown University
+// All rights reserved.
 
-// ----------------- Stimulus Generator -----------------
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree. 
+`timescale 1 ps/1 ps 
+
 module stimulus_gen (
     input  wire       clk,
     output reg  [3:0] A,
@@ -13,7 +16,6 @@ module stimulus_gen (
     end
 
     always @(posedge clk) begin
-        // Randomize inputs each cycle (mask to 4 bits)
         A <= $random;
         B <= $random;
     end
@@ -21,27 +23,22 @@ endmodule
 
 
 
-// ----------------- Testbench -----------------
 module tb();
 
-    // ------------- Clock -------------
     reg clk = 0;
-    initial forever #5 clk = ~clk; // 10 ps period
+    initial forever #5 clk = ~clk; 
 
-    // ------------- DUT I/O nets -------------
     wire [3:0] A;
     wire [3:0] B;
 
     wire A_greater_opt,  A_equal_opt,  A_less_opt;
     wire A_greater_unopt, A_equal_unopt, A_less_unopt;
 
-    // ------------- Scoreboarding / metrics -------------
     integer errors       = 0;
     integer errortime    = 0;
     integer clocks       = 0;
     integer total_cycles = 256;
 
-    // ------------- Wave dump -------------
     initial begin
         $dumpfile("wave.vcd");
         $dumpvars(1, clk, A, B,
@@ -49,21 +46,17 @@ module tb();
                      A_greater_unopt, A_equal_unopt, A_less_unopt);
     end
 
-    // ------------- Match check -------------
     wire tb_match;
     assign tb_match = (A_greater_opt  === A_greater_unopt) &&
                       (A_equal_opt    === A_equal_unopt)   &&
                       (A_less_opt     === A_less_unopt);
 
-    // ------------- Stimulus -------------
     stimulus_gen stim1 (
         .clk (clk),
         .A   (A),
         .B   (B)
     );
 
-    // ------------- DUTs -------------
-    // Optimized model (yours)
     opt_model dut_opt (
         .A         (A),
         .B         (B),
@@ -72,7 +65,6 @@ module tb();
         .A_less    (A_less_opt)
     );
 
-    // Reference model
     unopt_model dut_unopt (
         .A         (A),
         .B         (B),
@@ -81,7 +73,6 @@ module tb();
         .A_less    (A_less_unopt)
     );
 
-    // ------------- Monitor & finish conditions -------------
     always @(posedge clk) begin
         clocks = clocks + 1;
 
@@ -106,7 +97,6 @@ module tb();
         end
     end
 
-    // Safety timeout
     initial begin
         #1000000
         $display("TIMEOUT");

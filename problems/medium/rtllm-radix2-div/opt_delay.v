@@ -1,3 +1,8 @@
+// Copyright (c) 2025, SCALE Lab, Brown University
+// All rights reserved.
+
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree. 
 `timescale 1ns/1ps
 module opt_model(
     input wire clk,
@@ -29,17 +34,13 @@ module opt_model(
     wire CO;
     wire [8:0] sub_result;
     
-    // Use standard addition for subtraction (NEG_DIVISOR is already negated)
     assign {CO, sub_result} = {1'b0, REMAINDER} + NEG_DIVISOR;
     
-    // Simplified MUX
     wire [8:0] mux_result = CO ? sub_result : {1'b0, REMAINDER};
     
-    // Fixed counter - using standard counter like unopt model
     reg [3:0] cnt;
     reg start_cnt;
     
-    // Main datapath
     always @(posedge clk) begin
         if(rst) begin
             SR <= 16'b0;
@@ -52,25 +53,20 @@ module opt_model(
             start_cnt <= 1'b0;
         end
         else if(~start_cnt & opn_valid & ~res_valid) begin
-            // Start iteration
             cnt <= 4'b0001;
             start_cnt <= 1'b1;
             
-            // Save inputs
             dividend_save <= dividend;
             divisor_save <= divisor;
             dividend_sign_save <= sign & dividend[7];
             quotient_sign_save <= sign & (dividend[7] ^ divisor[7]);
             
-            // Initialize SR with left shift built-in
             SR <= {7'b0, dividend_abs, 1'b0}; 
             
-            // Compute NEG_DIVISOR (two's complement for subtraction)
             NEG_DIVISOR <= (sign & divisor[7]) ? {1'b1, divisor} : (~{1'b0, divisor} + 1'b1);
         end
         else if(start_cnt) begin
             if(cnt[3]) begin    
-                // Last iteration (cnt = 8)
                 cnt <= 4'b0;
                 start_cnt <= 1'b0;
                 
@@ -78,27 +74,23 @@ module opt_model(
                 SR[0] <= CO;
             end
             else begin
-                // Regular iteration
                 cnt <= cnt + 1'b1;
                 
-                // Shift and update
                 SR[15:0] <= {mux_result[6:0], SR[7:1], CO, 1'b0}; 
             end
         end
     end
     
-    // Output with sign adjustment
     wire [7:0] remainder_final = dividend_sign_save ? (~REMAINDER + 1'b1) : REMAINDER;
     wire [7:0] quotient_final = quotient_sign_save ? (~QUOTIENT + 1'b1) : QUOTIENT;
     assign result = {remainder_final, quotient_final};
     
-    // Valid signal logic
     wire data_go = res_valid & res_ready;
     
     always @(posedge clk) begin
         if(rst)
             res_valid <= 1'b0;
-        else if(cnt[3] & start_cnt)  // Check both cnt[3] and start_cnt
+        else if(cnt[3] & start_cnt)
             res_valid <= 1'b1;
         else if(data_go)
             res_valid <= 1'b0;

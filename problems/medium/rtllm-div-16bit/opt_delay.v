@@ -1,7 +1,8 @@
-// ===============================
-// Optimized 9-bit Brent-Kung/Kogge-Stone Hybrid Adder
-// Reduced fanout and critical path optimization
-// ===============================
+// Copyright (c) 2025, SCALE Lab, Brown University
+// All rights reserved.
+
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree. 
 module fast_adder_9 (
     input  wire [8:0] A,
     input  wire [8:0] B,
@@ -9,20 +10,15 @@ module fast_adder_9 (
     output wire [8:0] Sum,
     output wire       Cout
 );
-    // Initial propagate and generate - single gate delay
     wire [8:0] P = A ^ B;
     wire [8:0] G = A & B;
     
-    // Optimized prefix tree with reduced depth
-    // Using Brent-Kung style for lower fanout on critical paths
     wire [8:0] C;
     
-    // Direct carry computation for first few bits (parallel)
     assign C[0] = Cin;
     assign C[1] = G[0] | (P[0] & Cin);
     assign C[2] = G[1] | (P[1] & G[0]) | (P[1] & P[0] & Cin);
     
-    // Grouped carry generation for middle bits
     wire g10 = G[1] | (P[1] & G[0]);
     wire p10 = P[1] & P[0];
     wire g32 = G[3] | (P[3] & G[2]);
@@ -33,7 +29,6 @@ module fast_adder_9 (
     assign C[3] = G[2] | (P[2] & g10) | (P[2] & p10 & Cin);
     assign C[4] = g30 | (p30 & Cin);
     
-    // Upper bits with parallel computation
     wire g54 = G[5] | (P[5] & G[4]);
     wire p54 = P[5] & P[4];
     wire g50 = g54 | (p54 & g30);
@@ -54,9 +49,6 @@ module fast_adder_9 (
     assign Cout = G[8] | (P[8] & g70) | (P[8] & p70 & Cin);
 endmodule
 
-// ===============================
-// Optimized division stage with speculative execution
-// ===============================
 module div_stage_opt (
     input  wire [7:0] rem_in,
     input  wire       bit_in,
@@ -66,7 +58,6 @@ module div_stage_opt (
 );
     wire [8:0] trial = {rem_in, bit_in};
     
-    // Speculative subtraction with optimized adder
     wire [8:0] diff;
     wire borrow_out;
     
@@ -78,34 +69,26 @@ module div_stage_opt (
         .Cout(borrow_out)
     );
     
-    // Quick mux using transmission gates (synthesis will optimize)
     assign qbit = borrow_out;
     assign rem_out = borrow_out ? diff[7:0] : trial[7:0];
 endmodule
 
-// ===============================
-// Ultra-optimized divider with parallel speculation
-// ===============================
 module opt_model (
     input  wire [15:0] A,
     input  wire [7:0]  B,
     output wire [15:0] result,
     output wire [15:0] odd
 );
-    // Fast zero detection
     wire div0 = ~(|B);
-    
-    // Parallel remainder computation with speculation
+
     wire [7:0] rem[0:16];
     wire [15:0] q_bits;
     
     assign rem[0] = 8'b0;
     
-    // Generate optimized stages with reduced fanout
     genvar i;
     generate
         for (i = 0; i < 16; i = i + 1) begin : DIVS
-            // Local signals for better synthesis
             wire [7:0] local_rem_out;
             wire local_qbit;
             
@@ -122,7 +105,6 @@ module opt_model (
         end
     endgenerate
     
-    // Output with fast mux
     assign result = div0 ? 16'hFFFF : q_bits;
     assign odd = div0 ? {16'h0000} : {8'b0, rem[16]};
 endmodule

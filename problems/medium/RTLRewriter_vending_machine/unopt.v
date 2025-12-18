@@ -1,4 +1,8 @@
-// vending-machine
+// Copyright (c) 2025, SCALE Lab, Brown University
+// All rights reserved.
+
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree. 
 module unopt_model(
                     clk,
                     reset,
@@ -12,7 +16,6 @@ module unopt_model(
                     sell_signal
                     );
 
-    // State encoding
     localparam  S0 = 4'b0000,
                S1 = 4'b0001,
                S2 = 4'b0010,
@@ -35,13 +38,12 @@ module unopt_model(
     output reg [K*DATA_WIDTH-1:0] total_discount;
 
     reg [3:0] next_state;
-    reg [3:0] state;  // 3-bit state representation for S0 to S6
+    reg [3:0] state; 
 
 
-    // Sequential logic for state transitions
     always @(posedge clk or posedge reset) begin
         if (reset) begin
-            state <= S0;  // Reset to state S0
+            state <= S0;  
         end else begin
             state <= next_state;
         end
@@ -57,70 +59,57 @@ module unopt_model(
     end
 
 
-    // Combinatorial logic for next state and output
     always @(*) begin
         case (state)
             S0: begin
                 next_state = condition ? S2 : S1;
                 sell_signal = 1'b1;
-                //total_discount = discountA + discountB;
             end
             S1: begin
                 next_state = condition ? S5 : S3;
                 sell_signal = 1'b1;
-                //total_discount = discountA + discountB;
             end
             S2: begin
                 next_state = condition ? S4 : S5;
                 sell_signal = 1'b0;
-                //total_discount = discountC + discountD;
             end
             S3: begin
                 next_state = condition ? S6 : S1;
                 sell_signal = 1'b1;
-                //total_discount = discountA + discountB;
             end
             S4: begin
                 next_state = condition ? S2 : S5;
                 sell_signal = 1'b0;
-                //total_discount = discountC + discountD;
             end
             S5: begin
                 next_state = condition ? S3 : S4;
                 sell_signal = 1'b0;
-                //total_discount = discountC + discountD;
             end
             S6: begin
                 next_state = condition ? S6 : S5;
                 sell_signal = 1'b0;
-                //total_discount = discountC + discountD;
             end
 
             S7: begin
                 next_state = condition ? S4 : S9;
                 sell_signal = 1'b0;
-                //total_discount = discountC + discountD;
             end
             S8: begin
                 next_state = condition ? S6 : S10;
                 sell_signal = 1'b1;
-                //total_discount = discountA + discountB;
             end
             S9: begin
                 next_state = condition ? S0 : S2;
                 sell_signal = 1'b0;
-                //total_discount = discountC + discountD;
             end
             S10: begin
                 next_state = condition ? S5 : S0;
                 sell_signal = 1'b1;
-                //total_discount = discountA + discountB;
             end
 
             default: begin
                 next_state = S0;
                 sell_signal = 1'b0;
-                //total_discount = discountC + discountD;
             end
         endcase
     end

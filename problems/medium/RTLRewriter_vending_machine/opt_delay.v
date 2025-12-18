@@ -1,3 +1,8 @@
+// Copyright (c) 2025, SCALE Lab, Brown University
+// All rights reserved.
+
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree. 
 module opt_model(
     clk,
     reset,
@@ -10,7 +15,6 @@ module opt_model(
     total_discount,
     sell_signal
 );
-    // Use exact same state encoding as original
     localparam  S0 = 4'b0000,
                S1 = 4'b0001,
                S2 = 4'b0010,
@@ -35,17 +39,14 @@ module opt_model(
     reg [3:0] next_state;
     reg [3:0] state;
 
-    // -- EXACT REPLICA OF ORIGINAL LOGIC --
-    // Sequential logic for state transitions
     always @(posedge clk or posedge reset) begin
         if (reset) begin
-            state <= S0;  // Reset to state S0
+            state <= S0;  
         end else begin
             state <= next_state;
         end
     end
 
-   // Optimized for delay but functionally identical to original
    always @(*) begin
         if (sel) begin
             total_discount = discountA + discountB;
@@ -54,7 +55,6 @@ module opt_model(
         end
     end
 
-    // Combinatorial logic for next state and output
     always @(*) begin
         case (state)
             S0: begin

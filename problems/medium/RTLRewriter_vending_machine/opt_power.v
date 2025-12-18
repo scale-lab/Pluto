@@ -1,4 +1,8 @@
-// vending-machine
+// Copyright (c) 2025, SCALE Lab, Brown University
+// All rights reserved.
+
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree. 
 module opt_model(
                       clk,
                       reset,
@@ -31,7 +35,7 @@ module opt_model(
 
     always @(posedge clk or posedge reset) begin
         if (reset) begin
-            state <= S0;  // Reset to state S0
+            state <= S0; 
         end else begin
             state <= next_state;
         end
@@ -48,33 +52,27 @@ module opt_model(
         total_discount = discount1 + discount2;
     end
 
-    // Combinatorial logic for next state and output
     always @(*) begin
         case (state)
             S0: begin
                 next_state = condition ? S2 : S1;
                 sell_signal = 1'b1;
-                //total_discount = discountA + discountB;
             end
             S1: begin
                 next_state = condition ? S5 : S0;
                 sell_signal = 1'b1;
-                //total_discount = discountA + discountB;
             end
             S2: begin
                 next_state = condition ? S2 : S5;
                 sell_signal = 1'b0;
-                //total_discount = discountC + discountD;
             end
             S5: begin
                 next_state = condition ? S0 : S2;
                 sell_signal = 1'b0;
-                //total_discount = discountC + discountD;
             end
             default: begin
-                next_state = S0;  // Default to state S0 if an undefined state is encountered
+                next_state = S0; 
                 sell_signal = 1'b0;
-                //total_discount = discountC + discountD;
             end
         endcase
     end
