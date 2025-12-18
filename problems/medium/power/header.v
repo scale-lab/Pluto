@@ -1,0 +1,13 @@
+// Copyright (c) 2025, SCALE Lab, Brown University
+// All rights reserved.
+
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree. 
+module opt_model (
+    input clk,
+    input reset,
+    input signed [7:0] in_0,
+    input signed [3:0] in_1,
+    output signed [15:0] out,
+    output reg valid_out  
+);

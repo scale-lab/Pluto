@@ -1,0 +1,7 @@
+Design an adder circuit that adds two inputs together 'a' and 'b' and outputs their 'sum' and carry out bit 'cout'. The adder should support configurable data width via a parameter with a default value of 32.
+Input and Output Signals:
+
+a - First operand input word [DATA_WIDTH-1:0]
+b - Second operand input word [DATA_WIDTH-1:0]
+sum - Output word corresponding to a plus b operation [DATA_WIDTH-1:0]
+cout - Carry-out/overflow bit

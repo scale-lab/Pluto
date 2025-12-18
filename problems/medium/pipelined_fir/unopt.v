@@ -1,0 +1,32 @@
+// Copyright (c) 2025, SCALE Lab, Brown University
+// All rights reserved.
+
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree. 
+module unopt_model (
+    input clk, rst,
+    input [7:0] x,
+    output reg [15:0] y
+);
+    parameter signed [7:0] h0 = 8'd2, h1 = 8'd3, h2 = 8'd1, h3 = 8'd4;
+
+    reg [7:0] x1, x2, x3;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            x1 <= 0;
+            x2 <= 0;
+            x3 <= 0;
+            y <= 0;
+        end else begin
+            x1 <= x;
+            x2 <= x1;
+            x3 <= x2;
+
+            y <= ($signed(h0) * $signed(x)) +
+                 ($signed(h1) * $signed(x1)) +
+                 ($signed(h2) * $signed(x2)) +
+                 ($signed(h3) * $signed(x3));
+        end
+    end
+endmodule

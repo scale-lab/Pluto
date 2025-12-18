@@ -1,0 +1,91 @@
+// Copyright (c) 2025, SCALE Lab, Brown University
+// All rights reserved.
+
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree. 
+`timescale 1 ps/1 ps 
+
+module stimulus_gen (
+    input  wire       clk,
+    output reg  [7:0] A,
+    output reg  [7:0] B
+);
+    initial begin
+        A = 8'h00;
+        B = 8'h00;
+    end
+
+    always @(posedge clk) begin
+        A <= $random;
+        B <= $random;
+    end
+endmodule
+
+module tb();
+
+    reg clk = 0;
+    initial forever #5 clk = ~clk; 
+    wire [7:0]  A, B;
+    wire [15:0] product_opt;
+    wire [15:0] product_unopt;
+
+    integer errors = 0;
+    integer errortime = 0;
+    integer clocks = 0;
+    integer total_cycles = 200;
+
+    initial begin 
+        $dumpfile("wave.vcd");
+        $dumpvars(1, clk, A, B, product_opt, product_unopt);
+    end
+
+    wire tb_match;
+    assign tb_match = (product_opt === product_unopt);
+
+    stimulus_gen stim1 (
+        .clk (clk),
+        .A   (A),
+        .B   (B)
+    );
+
+    opt_model dut_opt (
+        .A       (A),
+        .B       (B),
+        .product (product_opt)
+    );
+
+    unopt_model dut_unopt (
+        .A       (A),
+        .B       (B),
+        .product (product_unopt)
+    );
+
+    always @(posedge clk) begin
+        clocks = clocks + 1;
+
+        if (!tb_match) begin
+            if (errors == 0) errortime = $time;
+            errors = errors + 1;
+        end
+
+        $display("Time=%0t | Cycle=%0d | A=%02h B=%02h", $time, clocks, A, B);
+        $display(" opt:  product=%04h",  product_opt);
+        $display(" unpt: product=%04h",  product_unopt);
+        $display(" match=%b", tb_match);
+        $display("------------------------------");
+
+        if (clocks >= total_cycles) begin
+            $display("Simulation completed.");
+            $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+            $display("Simulation finished at %0d ps", $time);
+            $finish;
+        end
+    end
+
+    initial begin
+        #1000000
+        $display("TIMEOUT");
+        $finish();
+    end
+
+endmodule

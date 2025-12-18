@@ -1,0 +1,7 @@
+Write a Verilog module that computes modular exponentiation y = a^b mod m, where a, b, and m are un-signed 4-bit integers, and y is an un-signed 4-bit integer.
+
+Input and Output Signals:
+in_0 - Unsigned 4-bit base value representing the fundamental value for exponentiation (operational range: 0 to 15)
+in_1 - Unsigned 4-bit exponent value controlling the power operation (operational range: 0 to 15)
+in_2 - Unsigned 4-bit modulus value for modular arithmetic reduction (operational range: 1 to 15, with 0 handled as special case)
+out - Unsigned 4-bit output containing the computed modular exponentiation result (operational range: 0 to m-1 for valid modulus m)

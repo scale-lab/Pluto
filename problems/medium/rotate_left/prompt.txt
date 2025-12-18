@@ -1,0 +1,7 @@
+Implement a Verilog module that performs a circular rotate left on an 8-bit input by a variable amount
+
+Input and Output Signals:
+
+in - 8-bit input data representing the binary pattern for circular left rotation (operational range: all possible 8-bit combinations)
+shift - 3-bit rotation amount control signal specifying left rotation distance (operational range: 0 to 7 positions)
+out - 8-bit output containing the circularly rotated result (all input bits preserved with repositioned locations)
