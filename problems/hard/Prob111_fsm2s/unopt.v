@@ -1,0 +1,32 @@
+// Copyright (c) 2025, SCALE Lab, Brown University
+// All rights reserved.
+
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree. 
+module unopt_model (
+  input clk,
+  input j,
+  input k,
+  input reset,
+  output out
+);
+
+  parameter A=0, B=1;
+  reg state;
+  reg next;
+
+    always_comb begin
+    case (state)
+      A: next = j ? B : A;
+      B: next = k ? A : B;
+    endcase
+    end
+
+    always @(posedge clk) begin
+    if (reset) state <= A;
+        else state <= next;
+  end
+
+  assign out = (state==B);
+
+endmodule
