@@ -94,7 +94,7 @@ module tb();
                 clocks, in, out_opt, out_unopt);
             errors = errors + 1;
         end else begin
-            $display("MATCH at cycle %0d | x = %d | y = %d", clocks, in, out_opt);
+            $display("MATCH at cycle %0d | x = %d | opt_y = %d | unopt_y = %d", clocks, in, out_opt, out_unopt);
         end
 
         total_inputs = total_inputs + 1;

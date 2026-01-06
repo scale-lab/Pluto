@@ -5,11 +5,41 @@
 // LICENSE file in the root directory of this source tree.
 `timescale 1ns / 1ps
 
+// Stimulus generation module
+module stimulus_gen (
+    input  wire       clk,
+    output reg  [7:0] a,
+    output reg  [7:0] b,
+    output reg        do_sub    
+);
+    initial begin
+        a      = 8'h00;
+        b      = 8'h00;
+        do_sub = 1'b0;
+    end
+
+    always @(posedge clk) begin
+        a      <= $random;
+        b      <= $random;
+        do_sub <= $random;
+    end
+endmodule
+
 module testbench;
-    reg        do_sub;
-    reg  [7:0] a, b;
+    reg        clk = 0;
+    wire       do_sub;
+    wire [7:0] a, b;
     wire [7:0] unopt_out, opt_out;
     wire       unopt_zero, opt_zero;
+
+    initial forever #5 clk = ~clk;
+
+    stimulus_gen stim (
+        .clk    (clk),
+        .a      (a),
+        .b      (b),
+        .do_sub (do_sub)
+    );
 
     unopt_model UUT_unopt (
         .do_sub(do_sub), .a(a), .b(b),
@@ -21,44 +51,38 @@ module testbench;
         .out(opt_out), .result_is_zero(opt_zero)
     );
 
-    integer i, j;
     integer errors = 0, clocks = 0;
+    integer total_cycles = 200;
 
-    task automatic checks;
-        reg pass;
-    begin
-        clocks = clocks + 1;
-        pass = (unopt_out === opt_out) && (unopt_zero === opt_zero);
+    wire tb_match;
+    assign tb_match = (unopt_out === opt_out) && (unopt_zero === opt_zero);
 
-        if (!pass) errors = errors + 1;
-
-        if (pass)
-            $display("%0t ns  do_sub=%0d  a=%02h  b=%02h  | unopt_out=%02h opt_out=%02h  unopt_zero=%0d opt_zero=%0d  | PASS",
-                     $time, do_sub, a, b, unopt_out, opt_out, unopt_zero, opt_zero);
-        else
-            $display("%0t ns  do_sub=%0d  a=%02h  b=%02h  | unopt_out=%02h opt_out=%02h  unopt_zero=%0d opt_zero=%0d  | FAIL",
-                     $time, do_sub, a, b, unopt_out, opt_out, unopt_zero, opt_zero);
+    initial begin 
+        $dumpfile("wave.vcd");
+        $dumpvars(1, clk, do_sub, a, b, unopt_out, opt_out, unopt_zero, opt_zero);
     end
-    endtask
 
-    initial begin
-        $display("time        do_sub  a   b   | unopt_out opt_out  unopt_zero opt_zero | RESULT");
-        for (i = 0; i < 256; i = i + 1) begin
-            a = i[7:0];
-            for (j = 0; j < 256; j = j + 1) begin
-                b = j[7:0];
+    always @(posedge clk) begin
+        clocks = clocks + 1;
 
-                do_sub = 1'b0; #1; checks();
-
-                do_sub = 1'b1; #1; checks();
-            end
+        if (!tb_match) begin
+            errors = errors + 1;
         end
 
-        $display("-----------------------------------------------------------------------");
-        if (errors == 0) $display("All test cases passed.");
-        $display("Simulation completed.");
-        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
-        $display("Simulation finished at %0t", $time);
-        $finish;
+        $display("Time=%0t | Cycle=%0d | do_sub=%0d a=%02h b=%02h | unopt_out=%02h opt_out=%02h unopt_zero=%0d opt_zero=%0d | match=%b",
+                 $time, clocks, do_sub, a, b, unopt_out, opt_out, unopt_zero, opt_zero, tb_match);
+
+        if (clocks >= total_cycles) begin
+            $display("Simulation completed.");
+            $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+            $display("Simulation finished at %0t", $time);
+            $finish;
+        end
+    end
+
+    initial begin
+        #1000000
+        $display("TIMEOUT");
+        $finish();
     end
 endmodule

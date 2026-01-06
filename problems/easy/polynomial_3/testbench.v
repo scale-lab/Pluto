@@ -3,130 +3,248 @@
 //
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
-`timescale 1 ps / 1 ps
 
-// Stimulus generator with clk and active-high rst
+`timescale 1 ps/1 ps
+
 module stimulus_gen (
-    input clk,
-    input rst,
-    output reg [7:0] in
+    input  wire              clk,
+    input  wire              rst,
+    input  wire              load_new,
+    output reg signed [7:0]   in
 );
-    initial begin
-        in = 0;
-    end
+    initial in = 0;
 
     always @(posedge clk) begin
-        if (rst)
+        if (rst) begin
             in <= 0;
-        else 
-            in <= $random;
+        end else if (load_new) begin
+            in <= $signed($random);
+        end
     end
 endmodule
 
 
-// Testbench
-module tb_polynomial_3();
+module stimulus_control_fsm #(
+    parameter integer MAX_WAIT_CYCLES = 100,
+    parameter integer TOTAL_VECTORS   = 200
+)(
+    input  wire              clk,
+    input  wire              rst,
+    input  wire              tb_match,
+    input  wire signed [7:0]  in_s,
+    input  wire signed [15:0] out_opt,
+    input  wire signed [15:0] out_ref,
 
-    reg clk = 0;
-    reg rst = 0;
-    initial forever #5 clk = ~clk;
+    output reg               load_new,
+    output reg [1:0]         state,
 
-    wire [7:0] in;
-    wire signed [15:0] out_opt, out_unopt;
+    output reg [31:0]        test_vector,
+    output reg [31:0]        wait_cycles,
+    output reg [31:0]        errors,
+    output reg [31:0]        total_cycles,
 
-    integer errors = 0;
-    integer total_inputs = 0;
-    integer clocks = 0;
-    integer total_cycles = 200;
+    output reg               done
+);
 
-    // Latency-insensitive match buffers
-    localparam WINDOW = 10;
-    reg signed [15:0] opt_buf [0:WINDOW-1];
-    reg signed [15:0] unopt_buf [0:WINDOW-1];
-    reg match_window;
-    integer i;
+    localparam IDLE        = 2'b00;
+    localparam LOAD_VECTOR = 2'b01;
+    localparam WAIT_MATCH  = 2'b10;
+    localparam VECTOR_DONE = 2'b11;
 
-    initial begin 
-        $dumpfile("wave.vcd");
-        $dumpvars(1, clk, rst, in, out_opt, out_unopt);
+    reg [1:0] next_state;
+
+    always @(*) begin
+        next_state = state;
+        case (state)
+            IDLE: begin
+                if (!rst && test_vector < TOTAL_VECTORS)
+                    next_state = LOAD_VECTOR;
+            end
+
+            LOAD_VECTOR: begin
+                next_state = WAIT_MATCH;
+            end
+
+            WAIT_MATCH: begin
+                if (tb_match || wait_cycles >= MAX_WAIT_CYCLES)
+                    next_state = VECTOR_DONE;
+            end
+
+            VECTOR_DONE: begin
+                if (test_vector < TOTAL_VECTORS)
+                    next_state = LOAD_VECTOR;
+                else
+                    next_state = IDLE;
+            end
+        endcase
     end
 
-    // Stimulus
-    stimulus_gen stim (
-        .clk(clk),
-        .rst(rst),
-        .in(in)
-    );
+    always @(posedge clk) begin
+        if (rst) begin
+            state        <= IDLE;
+            test_vector  <= 0;
+            wait_cycles  <= 0;
+            errors       <= 0;
+            load_new     <= 0;
+            total_cycles <= 0;
+            done         <= 0;
+        end else begin
+            state        <= next_state;
+            total_cycles <= total_cycles + 1;
+            done         <= 0;
 
-    // DUTs with clk and rst
-    opt_model opt_model (
-        .clk(clk),
-        .rst(rst),
-        .in_0(in),
-        .out(out_opt)
-    );
+            case (state)
+                IDLE: begin
+                    load_new    <= 0;
+                    wait_cycles <= 0;
 
-    unopt_model unopt_model (
-        .clk(clk),
-        .rst(rst),
-        .in_0(in),
-        .out(out_unopt)
-    );
+                    if (test_vector >= TOTAL_VECTORS) begin
+                        done <= 1;
+                    end
+                end
 
-    // Reset sequence
+                LOAD_VECTOR: begin
+                    load_new    <= 1;
+                    wait_cycles <= 0;
+                    test_vector <= test_vector + 1;
+                end
+
+                WAIT_MATCH: begin
+                    load_new    <= 0;
+                    wait_cycles <= wait_cycles + 1;
+
+                    if (!tb_match && wait_cycles >= MAX_WAIT_CYCLES) begin
+                        errors <= errors + 1;
+                    end
+                end
+
+                VECTOR_DONE: begin
+                    load_new <= 0;
+                end
+            endcase
+        end
+    end
+
+endmodule
+
+
+module tb();
+
+    reg clk = 0;
+    initial forever #5 clk = ~clk;
+
+    reg rst = 1;
     initial begin
-        rst = 1;
         #20 rst = 0;
     end
 
-    // Shift output buffers
-    always @(posedge clk) begin
-        for (i = 0; i < WINDOW-1; i = i + 1) begin
-            opt_buf[i]   <= opt_buf[i+1];
-            unopt_buf[i] <= unopt_buf[i+1];
-        end
-        opt_buf[WINDOW-1]   <= out_opt;
-        unopt_buf[WINDOW-1] <= out_unopt;
+    parameter integer MAX_WAIT_CYCLES = 50;
+    parameter integer TOTAL_VECTORS   = 200;
+
+    wire signed [7:0]  in_s;
+    wire signed [15:0] out_opt;
+    wire signed [15:0] out_ref;
+
+    wire load_new;
+
+    wire tb_match;
+    assign tb_match = (out_opt === out_ref);
+
+    wire [1:0] state;
+    integer test_vector;
+    integer wait_cycles;
+    integer errors;
+    integer total_cycles;
+    wire done;
+
+    localparam IDLE        = 2'b00;
+    localparam LOAD_VECTOR = 2'b01;
+    localparam WAIT_MATCH  = 2'b10;
+    localparam VECTOR_DONE = 2'b11;
+
+    initial begin
+        $dumpfile("wave.vcd");
+        $dumpvars(1, clk, rst, load_new, in_s, out_opt, out_ref,
+                  state, test_vector, wait_cycles, errors, total_cycles, done);
     end
 
-    // Match checker: current + window
-    always @(*) begin
-        match_window = 0;
-        if (out_opt === out_unopt)
-            match_window = 1;
+    stimulus_gen stim (
+        .clk(clk),
+        .rst(rst),
+        .load_new(load_new),
+        .in(in_s)
+    );
 
-        for (i = 0; i < WINDOW; i = i + 1) begin
-            if ((out_opt === unopt_buf[i]) || (out_unopt === opt_buf[i]))
-                match_window = 1;
+    opt_model u_opt (
+        .clk(clk),
+        .rst(rst),
+        .in_0(in_s),
+        .out(out_opt)
+    );
+
+    unopt_model u_ref (
+        .clk(clk),
+        .rst(rst),
+        .in_0(in_s),
+        .out(out_ref)
+    );
+
+    stimulus_control_fsm #(
+        .MAX_WAIT_CYCLES(MAX_WAIT_CYCLES),
+        .TOTAL_VECTORS(TOTAL_VECTORS)
+    ) fsm (
+        .clk(clk),
+        .rst(rst),
+        .tb_match(tb_match),
+        .in_s(in_s),
+        .out_opt(out_opt),
+        .out_ref(out_ref),
+        .load_new(load_new),
+        .state(state),
+        .test_vector(test_vector),
+        .wait_cycles(wait_cycles),
+        .errors(errors),
+        .total_cycles(total_cycles),
+        .done(done)
+    );
+
+    always @(posedge clk) begin
+        if (!rst) begin
+            if (state == LOAD_VECTOR) begin
+                $display("Time=%0t | Loading test vector %0d", $time, test_vector);
+            end
+
+            if (state == WAIT_MATCH && wait_cycles == 0) begin
+                $display("Time=%0t | Vector %0d applied | x=%0d (0x%0h)",
+                         $time, test_vector, in_s, in_s);
+            end
+
+            if (state == WAIT_MATCH && tb_match) begin
+                $display("Time=%0t | Vector %0d | x=%0d | opt_y=%0d | ref_y=%0d | MATCH after %0d cycles",
+                         $time, test_vector, in_s, out_opt, out_ref, wait_cycles);
+            end
+
+            if (state == WAIT_MATCH && !tb_match && wait_cycles >= MAX_WAIT_CYCLES) begin
+                $display("Time=%0t | Vector %0d | x=%0d | opt_y=%0d | ref_y=%0d | TIMEOUT after %0d cycles",
+                         $time, test_vector, in_s, out_opt, out_ref, wait_cycles);
+            end
         end
     end
 
-    // Main test loop
     always @(posedge clk) begin
-        clocks = clocks + 1;
-
-        if (!match_window) begin
-            $display("❌ MISMATCH at cycle %0d | x=%d | opt_y=%d | unopt_y=%d",
-                     clocks, in, out_opt, out_unopt);
-            errors = errors + 1;
-        end else begin
-            $display("✅ MATCH at cycle %0d | x=%d | y=%d", clocks, in, out_opt);
-        end
-
-        total_inputs = total_inputs + 1;
-
-        if (total_inputs >= total_cycles) begin
+        if (!rst && done) begin
             $display("Simulation completed.");
-            $display("Total mismatches: %1d out of %1d samples", errors, total_inputs);
-            $display("Finished at %0d ps", $time);
+            $display("Total simulation cycles: %0d", total_cycles);
+            $display("Total mismatches: %0d out of %0d samples", errors, TOTAL_VECTORS);
+            $display("Simulation finished at %0t ps", $time);
             $finish;
         end
     end
 
     initial begin
-        #1000000
-        $display("⏰ TIMEOUT");
-        $finish;
+        #10000000
+        $display("TIMEOUT");
+        $finish();
     end
 
 endmodule

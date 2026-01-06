@@ -13,7 +13,6 @@ module opt_model #(parameter W = 16) (
         if (!resetn) 
             y <= '0;
         else
-            // All operations in one cycle: long critical path
             y <= ((a * b) + c) * d;
     end
 endmodule

@@ -4,41 +4,51 @@
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
 module opt_model (
-    input wire clk,
-    input wire rst,
-    input signed [7:0] in_0,
-    output reg signed [23:0] out
+    input  wire              clk,
+    input  wire              rst,
+    input  wire signed [7:0]  in_0,
+    output reg  signed [23:0] out
 );
-    reg signed [7:0] in_reg1;
-    reg signed [15:0] x_squared;
 
-    reg signed [7:0] in_reg2;
-    reg signed [15:0] x_squared_reg2;
-    reg signed [23:0] x_cubed;
-    reg signed [23:0] three_x_squared;
-    reg signed [23:0] three_x;
+    reg signed [7:0]  x_s1;
+    reg signed [15:0] x2_s1;
+
+    reg signed [23:0] x3_s2;
+    reg signed [23:0] t3x_s2;
+    reg signed [23:0] t3x2_s2;
+
+    reg signed [23:0] sumA_s3;   
+    reg signed [23:0] sumB_s3;   
+
+    wire signed [23:0] x_s1_ext  = {{16{x_s1[7]}},  x_s1};
+    wire signed [23:0] x2_s1_ext = {{8{x2_s1[15]}}, x2_s1};
 
     always @(posedge clk or posedge rst) begin
         if (rst) begin
-            in_reg1 <= 0;
-            in_reg2 <= 0;
-            x_squared <= 0;
-            x_squared_reg2 <= 0;
-            x_cubed <= 0;
-            three_x_squared <= 0;
-            three_x <= 0;
-            out <= 0;
-        end else  begin
-            in_reg1 <= in_0;
-            x_squared <= in_0 * in_0;
+            x_s1   <= '0;
+            x2_s1  <= '0;
 
-            in_reg2 <= in_reg1;
-            x_squared_reg2 <= x_squared;
-            x_cubed <= x_squared * in_reg1;
-            three_x_squared <= 3 * x_squared;
-            three_x <= 3 * in_reg1;
+            x3_s2  <= '0;
+            t3x_s2 <= '0;
+            t3x2_s2<= '0;
 
-            out <= x_cubed + three_x_squared + three_x + 24'sd1;
+            sumA_s3<= '0;
+            sumB_s3<= '0;
+
+            out    <= '0;
+        end else begin
+            x_s1  <= in_0;
+            x2_s1 <= $signed(in_0) * $signed(in_0);
+
+            x3_s2  <= $signed(x2_s1) * $signed(x_s1);                  // x^3
+            t3x_s2 <= (x_s1_ext <<< 1) + x_s1_ext;                     // 3x
+            t3x2_s2<= (x2_s1_ext <<< 1) + x2_s1_ext;                   // 3x^2
+
+            sumA_s3 <= x3_s2 + t3x2_s2;
+            sumB_s3 <= t3x_s2 + 24'sd1;
+
+            out <= sumA_s3 + sumB_s3;
         end
     end
+
 endmodule

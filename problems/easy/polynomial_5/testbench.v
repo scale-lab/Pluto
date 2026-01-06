@@ -80,8 +80,8 @@ module tb_polynomial_5();
                 clocks, in_0, in_1, out_opt, out_unopt);
             errors = errors + 1;
         end else begin
-            $display("MATCH @ cycle %0d | a=%d b=%d | y=%d",
-                clocks, in_0, in_1, out_opt);
+            $display("MATCH @ cycle %0d | a=%d b=%d | opt_y=%d | unopt_y=%d",
+                clocks, in_0, in_1, out_opt, out_unopt);
         end
 
         total_inputs = total_inputs + 1;

@@ -17,10 +17,8 @@ module stimulus_gen (
         down_request = 0;
     end
 
-    // Generate random stimulus after the non-random test cases
     reg random_mode = 0;
     
-    // Non-random test sequence
     reg [1:0] test_phase = 0;
     integer phase_counter = 0;
     
@@ -34,7 +32,6 @@ module stimulus_gen (
         end
         else begin
             if (!random_mode) begin
-                // Non-random test cases
                 case (test_phase)
                     0: begin // No request phase
                         up_request <= 0;
@@ -82,7 +79,6 @@ module stimulus_gen (
                 endcase
             end
             else begin
-                // Random test generation after non-random tests
                 up_request <= $random % 2;
                 down_request <= $random % 2;
             end
@@ -101,7 +97,6 @@ module tb();
     wire [1:0] state_opt, state_unopt;
     
     integer errors = 0;
-    integer errortime = 0;
     integer clocks = 0;
     integer total_cycles = 100;
     
@@ -149,7 +144,6 @@ module tb();
         clocks = clocks + 1;
         
         if (!tb_match) begin
-            if (errors == 0) errortime = $time;
             errors = errors + 1;
         end
         
@@ -172,12 +166,9 @@ module tb();
         endcase
         
         if (clocks >= total_cycles) begin
-            $display("==================================================");
             $display("Simulation completed.");
             $display("Total mismatches: %1d out of %1d samples", errors, clocks);
-            if (errors > 0) $display("First mismatch occurred at time %0t", errortime);
             $display("Simulation finished at %0d ns", $time);
-            $display("==================================================");
             $finish;
         end
     end

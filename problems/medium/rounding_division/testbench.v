@@ -26,7 +26,6 @@ module tb();
     wire [31:0] dout_opt, dout_unopt;
 
     integer errors = 0;
-    integer errortime = 0;
     integer clocks = 0;
     integer total_cycles = 200;
 
@@ -59,7 +58,6 @@ module tb();
                  $time, clocks, din, dout_opt, dout_unopt, tb_match);
 
         if (!tb_match) begin
-            if (errors == 0) errortime = $time;
             errors = errors + 1;
         end
 

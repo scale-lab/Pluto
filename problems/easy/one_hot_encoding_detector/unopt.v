@@ -10,16 +10,16 @@ module unopt_model #(parameter
   output logic onehot
 );
 
-    int i;
-    logic [DATA_WIDTH-1:0] num_ones;
+  int i;
+  logic [DATA_WIDTH-1:0] num_ones;
 
-    always @(*) begin
-        num_ones = 0;
-        for (i=0; i < DATA_WIDTH; i++) begin
-            num_ones += din[i];
-        end
-    end
+  always @(*) begin
+      num_ones = 0;
+      for (i=0; i < DATA_WIDTH; i++) begin
+          num_ones += din[i];
+      end
+  end
 
-    assign onehot = (num_ones == 1);
+  assign onehot = (num_ones == 1);
 
 endmodule

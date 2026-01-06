@@ -6,8 +6,9 @@
 `timescale 1 ps/1 ps
 
 module stimulus_gen (
-    input clk,
-    input load_new,  
+    input wire clk,
+    input wire rst,
+    input wire load_new,  
     output reg [15:0] in1,
     output reg [15:0] in2,
     output reg [15:0] in3,
@@ -24,7 +25,13 @@ module stimulus_gen (
     end
 
     always @(posedge clk) begin
-        if (load_new) begin
+        if (rst) begin
+            in1 <= 0;
+            in2 <= 0;
+            in3 <= 0;
+            in4 <= 0;
+            operation <= 0;
+        end else if (load_new) begin
             in1 <= $random;
             in2 <= $random;
             in3 <= $random;
@@ -35,14 +42,121 @@ module stimulus_gen (
 
 endmodule
 
+module stimulus_control_fsm #(
+    parameter integer MAX_WAIT_CYCLES = 50,
+    parameter integer TOTAL_VECTORS   = 200
+)(
+    input  wire        clk,
+    input  wire        rst,
+    input  wire        tb_match,
+    input  wire [15:0] in1,
+    input  wire [15:0] in2,
+    input  wire [15:0] in3,
+    input  wire [15:0] in4,
+    input  wire [1:0]  operation,
+    input  wire [31:0] out_opt,
+    input  wire [31:0] out_unopt,
+
+    output reg         load_new,
+    output reg [1:0]   state,
+
+    output reg [31:0]  test_vector,
+    output reg [31:0]  wait_cycles,
+    output reg [31:0]  errors,
+    output reg [31:0]  total_cycles,
+
+    output reg         done
+);
+
+    localparam IDLE        = 2'b00;
+    localparam LOAD_VECTOR = 2'b01;
+    localparam WAIT_MATCH  = 2'b10;
+    localparam VECTOR_DONE = 2'b11;
+
+    reg [1:0] next_state;
+
+    always @(*) begin
+        next_state = state;
+        case (state)
+            IDLE: begin
+                if (!rst && test_vector < TOTAL_VECTORS)
+                    next_state = LOAD_VECTOR;
+            end
+
+            LOAD_VECTOR: begin
+                next_state = WAIT_MATCH;
+            end
+
+            WAIT_MATCH: begin
+                if (tb_match || wait_cycles >= MAX_WAIT_CYCLES)
+                    next_state = VECTOR_DONE;
+            end
+
+            VECTOR_DONE: begin
+                if (test_vector < TOTAL_VECTORS)
+                    next_state = LOAD_VECTOR;
+                else
+                    next_state = IDLE;
+            end
+        endcase
+    end
+
+    always @(posedge clk) begin
+        if (rst) begin
+            state        <= IDLE;
+            test_vector  <= 0;
+            wait_cycles  <= 0;
+            errors       <= 0;
+            load_new     <= 0;
+            total_cycles <= 0;
+            done         <= 0;
+        end else begin
+            state        <= next_state;
+            total_cycles <= total_cycles + 1;
+            done         <= 0;
+
+            case (state)
+                IDLE: begin
+                    load_new    <= 0;
+                    wait_cycles <= 0;
+
+                    if (test_vector >= TOTAL_VECTORS) begin
+                        done <= 1;
+                    end
+                end
+
+                LOAD_VECTOR: begin
+                    load_new    <= 1;
+                    wait_cycles <= 0;
+                    test_vector <= test_vector + 1;
+                end
+
+                WAIT_MATCH: begin
+                    load_new    <= 0;
+                    wait_cycles <= wait_cycles + 1;
+
+                    if (!tb_match && wait_cycles >= MAX_WAIT_CYCLES) begin
+                        errors <= errors + 1;
+                    end
+                end
+
+                VECTOR_DONE: begin
+                    load_new <= 0;
+                end
+            endcase
+        end
+    end
+
+endmodule
+
 module tb();
 
     reg clk = 0;
     initial forever #5 clk = ~clk; 
 
-    reg resetn = 0;
+    reg rst = 1;
     initial begin
-        #20 resetn = 1; 
+        #20 rst = 0; 
     end
 
     parameter MAX_WAIT_CYCLES = 50;  
@@ -51,31 +165,32 @@ module tb();
     wire [15:0] in1, in2, in3, in4;
     wire [1:0] operation;
     wire [31:0] out_opt, out_unopt;
-    reg load_new = 0;
-
-    integer errors = 0;
-    integer test_vector = 0;
-    integer wait_cycles = 0;
-    integer total_cycles = 0;
-
-    localparam IDLE = 2'b00;
-    localparam LOAD_VECTOR = 2'b01;
-    localparam WAIT_MATCH = 2'b10;
-    localparam VECTOR_DONE = 2'b11;
-
-    reg [1:0] state = IDLE;
-    reg [1:0] next_state;
-
-    initial begin 
-        $dumpfile("wave.vcd");
-        $dumpvars(1, clk, resetn, in1, in2, in3, in4, operation, out_opt, out_unopt, state, test_vector, wait_cycles);
-    end
+    wire load_new;
 
     wire tb_match;
     assign tb_match = (out_opt === out_unopt);
 
+    wire [1:0] state;
+    integer test_vector;
+    integer wait_cycles;
+    integer errors;
+    integer total_cycles;
+    wire done;
+
+    localparam IDLE        = 2'b00;
+    localparam LOAD_VECTOR = 2'b01;
+    localparam WAIT_MATCH  = 2'b10;
+    localparam VECTOR_DONE = 2'b11;
+
+    initial begin 
+        $dumpfile("wave.vcd");
+        $dumpvars(1, clk, rst, in1, in2, in3, in4, operation, out_opt, out_unopt, 
+                  state, test_vector, wait_cycles, errors, total_cycles, done);
+    end
+
     stimulus_gen stim1 (
         .clk(clk),
+        .rst(rst),
         .load_new(load_new),
         .in1(in1),
         .in2(in2),
@@ -86,7 +201,7 @@ module tb();
 
     opt_model opt_model (
         .clk(clk),
-        .rst(~resetn),
+        .rst(rst),
         .in1(in1),
         .in2(in2),
         .in3(in3),
@@ -97,7 +212,7 @@ module tb();
 
     unopt_model unopt_model (
         .clk(clk),
-        .rst(~resetn),
+        .rst(rst),
         .in1(in1),
         .in2(in2),
         .in3(in3),
@@ -106,100 +221,64 @@ module tb();
         .result(out_unopt)
     );
 
-    always @(*) begin
-        next_state = state;
-        case (state)
-            IDLE: begin
-                if (resetn && test_vector < TOTAL_VECTORS) begin
-                    next_state = LOAD_VECTOR;
-                end
+    stimulus_control_fsm #(
+        .MAX_WAIT_CYCLES(MAX_WAIT_CYCLES),
+        .TOTAL_VECTORS(TOTAL_VECTORS)
+    ) fsm (
+        .clk(clk),
+        .rst(rst),
+        .tb_match(tb_match),
+        .in1(in1),
+        .in2(in2),
+        .in3(in3),
+        .in4(in4),
+        .operation(operation),
+        .out_opt(out_opt),
+        .out_unopt(out_unopt),
+        .load_new(load_new),
+        .state(state),
+        .test_vector(test_vector),
+        .wait_cycles(wait_cycles),
+        .errors(errors),
+        .total_cycles(total_cycles),
+        .done(done)
+    );
+
+    always @(posedge clk) begin
+        if (!rst) begin
+            if (state == LOAD_VECTOR) begin
+                $display("Time=%0t | Loading test vector %0d", $time, test_vector);
             end
-            
-            LOAD_VECTOR: begin
-                next_state = WAIT_MATCH;
+
+            if (state == WAIT_MATCH && wait_cycles == 0) begin
+                $display("Time=%0t | Vector %0d applied | in1=%d | in2=%d | in3=%d | in4=%d | op=%b", 
+                         $time, test_vector, in1, in2, in3, in4, operation);
             end
-            
-            WAIT_MATCH: begin
-                if (tb_match) begin
-                    next_state = VECTOR_DONE;
-                end else if (wait_cycles >= MAX_WAIT_CYCLES) begin
-                    next_state = VECTOR_DONE;  
-                end
+
+            if (state == WAIT_MATCH && tb_match) begin
+                $display("Time=%0t | Vector %0d | op=%b | opt_out=%d | unopt_out=%d | MATCH after %0d cycles", 
+                         $time, test_vector, operation, out_opt, out_unopt, wait_cycles);
             end
-            
-            VECTOR_DONE: begin
-                if (test_vector < TOTAL_VECTORS) begin
-                    next_state = LOAD_VECTOR;
-                end else begin
-                    next_state = IDLE; 
-                end
+
+            if (state == WAIT_MATCH && !tb_match && wait_cycles >= MAX_WAIT_CYCLES) begin
+                $display("Time=%0t | Vector %0d | op=%b | opt_out=%d | unopt_out=%d | TIMEOUT after %0d cycles", 
+                         $time, test_vector, operation, out_opt, out_unopt, wait_cycles);
             end
-        endcase
+        end
     end
 
     always @(posedge clk) begin
-        if (~resetn) begin
-            state <= IDLE;
-            test_vector <= 0;
-            wait_cycles <= 0;
-            errors <= 0;
-            load_new <= 0;
-            total_cycles <= 0;
-        end else begin
-            state <= next_state;
-            total_cycles <= total_cycles + 1;
-            
-            case (state)
-                IDLE: begin
-                    wait_cycles <= 0;
-                    load_new <= 0;
-                end
-                
-                LOAD_VECTOR: begin
-                    load_new <= 1;
-                    wait_cycles <= 0;
-                    test_vector <= test_vector + 1;
-                    $display("Time=%0t | Loading test vector %0d | in1=%d | in2=%d | in3=%d | in4=%d | op=%b", 
-                        $time, test_vector + 1, in1, in2, in3, in4, operation);
-                end
-                
-                WAIT_MATCH: begin
-                    load_new <= 0;
-                    wait_cycles <= wait_cycles + 1;
-                    
-                    if (tb_match) begin
-                        $display("Time=%0t | Vector %0d | op=%b | opt_out=%d | unopt_out=%d | MATCH after %0d cycles", 
-                            $time, test_vector, operation, out_opt, out_unopt, wait_cycles);
-                    end else if (wait_cycles >= MAX_WAIT_CYCLES) begin
-                        $display("Time=%0t | Vector %0d | op=%b | opt_out=%d | unopt_out=%d | TIMEOUT after %0d cycles", 
-                            $time, test_vector, operation, out_opt, out_unopt, wait_cycles);
-                        errors <= errors + 1;
-                    end
-                end
-                
-                VECTOR_DONE: begin
-                    if (test_vector >= TOTAL_VECTORS) begin
-                        $display("=====================================");
-                        $display("Simulation completed.");
-                        $display("Total test vectors: %0d", TOTAL_VECTORS);
-                        $display("Failed vectors (timeouts): %0d", errors);
-                        $display("Success rate: %0.1f%%", (TOTAL_VECTORS - errors) * 100.0 / TOTAL_VECTORS);
-                        $display("Total simulation cycles: %0d", total_cycles);
-                        $display("Total mismatches: %0d out of %0d samples", errors, TOTAL_VECTORS);
-                        $display("Simulation finished at %0d ps", $time);
-                        $display("=====================================");
-                        $finish;
-                    end
-                end
-            endcase
+        if (!rst && done) begin
+            $display("Simulation completed.");
+            $display("Total mismatches: %0d out of %0d samples", errors, TOTAL_VECTORS);
+            $display("Simulation finished at %0d ps", $time);
+            $finish;
         end
     end
 
     initial begin
         #10000000  
-        $display("GLOBAL TIMEOUT - Simulation took too long");
-        $display("Completed %0d out of %0d vectors", test_vector, TOTAL_VECTORS);
-        $display("Failed vectors: %0d", errors);
+        $display("TIMEOUT");
         $finish();
     end
 

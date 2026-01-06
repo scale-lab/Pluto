@@ -3,26 +3,21 @@
 //
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
-`timescale 1 ps/1 ps
+`timescale 1 ps / 1 ps
 
 module stimulus_gen (
-    input clk,
-    input match_done,
-    output reg rst_n,
-    output reg [7:0] din
+    input  wire        clk,
+    input  wire        rst,
+    input  wire        load_new,
+    input  wire [31:0] vec_index,
+    output reg  [7:0]  din
 );
     integer i;
     reg [7:0] test_patterns [0:49];
-    integer pattern_index = 0;
-    reg wait_for_match = 0;
 
     initial begin
-        rst_n = 0;
-        #20;
-        rst_n = 1;
-    end
+        din = 8'h00;
 
-    initial begin
         test_patterns[0] = 8'h00;
         test_patterns[1] = 8'h01;
         test_patterns[2] = 8'h03;
@@ -45,29 +40,121 @@ module stimulus_gen (
     end
 
     always @(posedge clk) begin
-        if (!rst_n) begin
+        if (rst) begin
             din <= 8'h00;
-            pattern_index <= 0;
-            wait_for_match <= 0;
-        end else if (!wait_for_match) begin
-            if (pattern_index < 50) begin
-                din <= test_patterns[pattern_index];
-                wait_for_match <= 1;
-            end else begin
+        end else if (load_new) begin
+            if (vec_index < 50)
+                din <= test_patterns[vec_index];
+            else
                 din <= $random;
-                wait_for_match <= 1;
-            end
-        end else if (match_done) begin
-            pattern_index <= pattern_index + 1;
-            wait_for_match <= 0;
         end
     end
 endmodule
 
+
+module stimulus_control_fsm #(
+    parameter integer MAX_WAIT_CYCLES = 100,
+    parameter integer TOTAL_VECTORS   = 200
+)(
+    input  wire        clk,
+    input  wire        rst,
+    input  wire        tb_match,
+    input  wire [7:0]  in_s,
+    input  wire        out_opt,
+    input  wire        out_ref,
+
+    output reg         load_new,
+    output reg [1:0]   state,
+
+    output reg [31:0]  test_vector,
+    output reg [31:0]  wait_cycles,
+    output reg [31:0]  errors,
+    output reg [31:0]  total_cycles,
+
+    output reg         done,
+    output reg [31:0]  vec_index
+);
+
+    localparam IDLE        = 2'b00;
+    localparam LOAD_VECTOR = 2'b01;
+    localparam WAIT_MATCH  = 2'b10;
+    localparam VECTOR_DONE = 2'b11;
+
+    reg [1:0] next_state;
+
+    always @(*) begin
+        next_state = state;
+        case (state)
+            IDLE:
+                if (!rst && test_vector < TOTAL_VECTORS)
+                    next_state = LOAD_VECTOR;
+
+            LOAD_VECTOR:
+                next_state = WAIT_MATCH;
+
+            WAIT_MATCH:
+                if (tb_match || wait_cycles >= MAX_WAIT_CYCLES)
+                    next_state = VECTOR_DONE;
+
+            VECTOR_DONE:
+                if (test_vector < TOTAL_VECTORS)
+                    next_state = LOAD_VECTOR;
+                else
+                    next_state = IDLE;
+        endcase
+    end
+
+    always @(posedge clk) begin
+        if (rst) begin
+            state        <= IDLE;
+            test_vector  <= 0;
+            wait_cycles  <= 0;
+            errors       <= 0;
+            load_new     <= 0;
+            total_cycles <= 0;
+            done         <= 0;
+            vec_index    <= 0;
+        end else begin
+            state        <= next_state;
+            total_cycles <= total_cycles + 1;
+            done         <= 0;
+
+            case (state)
+                IDLE: begin
+                    load_new    <= 0;
+                    wait_cycles <= 0;
+                    if (test_vector >= TOTAL_VECTORS)
+                        done <= 1;
+                end
+
+                LOAD_VECTOR: begin
+                    load_new    <= 1;
+                    wait_cycles <= 0;
+                    test_vector <= test_vector + 1;
+                end
+
+                WAIT_MATCH: begin
+                    load_new    <= 0;
+                    wait_cycles <= wait_cycles + 1;
+                    if (!tb_match && wait_cycles >= MAX_WAIT_CYCLES)
+                        errors <= errors + 1;
+                end
+
+                VECTOR_DONE: begin
+                    load_new  <= 0;
+                    vec_index <= vec_index + 1;
+                end
+            endcase
+        end
+    end
+
+endmodule
+
+
 module tb();
-    reg [7:0] din;
-    wire rst_n;
+    wire [7:0] din;
     reg clk = 0;
+    reg rst = 0;
     initial forever #5 clk = ~clk;
 
     wire dout_opt, dout_unopt;
@@ -80,34 +167,29 @@ module tb();
     initial begin 
         $dumpfile("parity_8bit_wave.vcd");
         $dumpvars(1, din, dout_opt, dout_unopt);
-        $display("Time | Input | Tree | Area | Match");
-        $display("------------------------------");
     end
 
-    localparam WINDOW = 10;
-    reg [WINDOW-1:0] tree_buf, area_buf;
-    integer i;
-    reg tb_match_window;
+    wire tb_match;
+    assign tb_match = (dout_opt === dout_unopt);
 
-    always @(posedge clk) begin
-        tree_buf <= {tree_buf[WINDOW-2:0], dout_opt};
-        area_buf <= {area_buf[WINDOW-2:0], dout_unopt};
-    end
+    wire load_new;
+    wire [1:0] state;
+    wire [31:0] test_vector;
+    wire [31:0] wait_cycles_fsm;
+    wire [31:0] errors_fsm;
+    wire [31:0] total_cycles_fsm;
+    wire done;
+    wire [31:0] vec_index;
 
-    always @(*) begin
-        tb_match_window = 0;
-        if (dout_opt === dout_unopt) tb_match_window = 1;
-        for (i = 0; i < WINDOW; i = i + 1) begin
-            if ((dout_opt === area_buf[i]) || (dout_unopt === tree_buf[i]))
-                tb_match_window = 1;
-        end
-    end
+    parameter integer MAX_WAIT_CYCLES = 50;
+    parameter integer TOTAL_VECTORS   = 200;
 
     stimulus_gen stimulus (
         .clk(clk),
-        .match_done(tb_match_window),
-        .din(din),
-        .rst_n(rst_n)
+        .rst(rst),
+        .load_new(load_new),
+        .vec_index(vec_index),
+        .din(din)
     );
 
     opt_model parity_tree (
@@ -122,14 +204,39 @@ module tb();
         .out(dout_unopt)
     );
 
+    stimulus_control_fsm #(
+        .MAX_WAIT_CYCLES(MAX_WAIT_CYCLES),
+        .TOTAL_VECTORS(TOTAL_VECTORS)
+    ) fsm (
+        .clk(clk),
+        .rst(rst),
+        .tb_match(tb_match),
+        .in_s(din),
+        .out_opt(dout_opt),
+        .out_ref(dout_unopt),
+        .load_new(load_new),
+        .state(state),
+        .test_vector(test_vector),
+        .wait_cycles(wait_cycles_fsm),
+        .errors(errors_fsm),
+        .total_cycles(total_cycles_fsm),
+        .done(done),
+        .vec_index(vec_index)
+    );
+
+    initial begin
+        rst = 1;
+        #20 rst = 0;
+    end
+
     always @(posedge clk) begin
         #1;
         clocks = clocks + 1;
         
-        $display("%0t | %h | %b | %b | %b", 
-            $time, din, dout_opt, dout_unopt, tb_match_window);
+        $display("Time=%0d | in=%h | opt_out=%b | unopt_out=%b | match=%b", 
+            $time, din, dout_opt, dout_unopt, tb_match);
         
-        if (!tb_match_window) begin
+        if (!tb_match) begin
             if (errors == 0) errortime = $time;
             errors = errors + 1;
             $display("MISMATCH: din = %h, opt = %b, unopt = %b", din, dout_opt, dout_unopt);
@@ -150,4 +257,3 @@ module tb();
         $finish();
     end
 endmodule
-

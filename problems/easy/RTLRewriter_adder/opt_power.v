@@ -9,7 +9,7 @@ module opt_model(
     output reg [32:0] Z
 );
 
-reg [31:0] Z1, Z2;  // Intermediate values
+reg [31:0] Z1, Z2;  
 
 always @(s, A, B, C, D) begin
     if (s) begin

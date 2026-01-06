@@ -85,7 +85,6 @@ module tb();
     wire        zero_unopt, carry_unopt, neg_unopt, ovf_unopt, flag_unopt;
 
     integer errors = 0;
-    integer errortime = 0;
     integer clocks = 0;
     integer total_cycles = 200;
 
@@ -123,7 +122,6 @@ module tb();
     always @(posedge clk) begin
         clocks = clocks + 1;
         if (!tb_match) begin
-            if (errors == 0) errortime = $time;
             errors = errors + 1;
         end
 
@@ -139,8 +137,6 @@ module tb();
         if (clocks >= total_cycles) begin
             $display("Simulation completed.");
             $display("Total mismatches: %1d out of %1d samples", errors, clocks);
-            if (errors)
-                $display("First mismatch at %0d ps", errortime);
             $display("Simulation finished at %0d ps", $time);
             $finish;
         end

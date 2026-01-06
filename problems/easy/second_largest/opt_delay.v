@@ -12,7 +12,6 @@ module opt_model #(
   output logic [DATA_WIDTH-1:0]  dout
 );
 
-  // State
   logic [DATA_WIDTH-1:0] max_value;
   logic [DATA_WIDTH-1:0] second_max;
   logic                  have_second;

@@ -3,7 +3,20 @@
 //
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
-`timescale 1 ps/1 ps
+
+`timescale 1 ps / 1 ps
+
+module stimulus_gen (
+    input  wire        clk,
+    output reg [31:0]   din
+);
+    initial din = 0;
+
+    always @(posedge clk) begin
+        din <= $random;
+    end
+endmodule
+
 
 module tb();
 
@@ -11,21 +24,21 @@ module tb();
     initial forever #5 clk = ~clk;
 
     wire [5:0] dout_opt, dout_unopt;
-    reg [31:0] din;
+    wire [31:0] din;
 
     integer errors = 0;
-    integer errortime = 0;
     integer clocks = 0;
     integer total_cycles = 200;
 
     initial begin 
         $dumpfile("wave.vcd");
         $dumpvars(1, clk, din, dout_opt, dout_unopt);
-        
-        din = 0;
-        
-        repeat(total_cycles) @(posedge clk) din = $random;
     end
+
+    stimulus_gen stimulus (
+        .clk(clk),
+        .din(din)
+    );
 
     wire tb_match;
     assign tb_match = (dout_opt === dout_unopt);
@@ -43,7 +56,6 @@ module tb();
     always @(posedge clk) begin
         clocks = clocks + 1;
         if (!tb_match) begin
-            if (errors == 0) errortime = $time;
             errors = errors + 1;
         end
         

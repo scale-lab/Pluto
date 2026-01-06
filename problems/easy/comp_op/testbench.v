@@ -25,7 +25,7 @@ endmodule
 module tb();
 
     reg clk = 0;
-    initial forever #5 clk = ~clk; // 10 ps period
+    initial forever #5 clk = ~clk; 
 
     wire [7:0] a, b;
     wire       greater_opt;
@@ -50,21 +50,18 @@ module tb();
         .b   (b)
     );
 
-    // ------------- DUTs -------------
     opt_model dut_opt (
         .a(a),
         .b(b),
         .greater(greater_opt)
     );
 
-    // NOTE: Provide your own unoptimized version for comparison
     unopt_model dut_unopt (
         .a(a),
         .b(b),
         .greater(greater_unopt)
     );
 
-    // ------------- Monitor & finish conditions -------------
     always @(posedge clk) begin
         clocks = clocks + 1;
 
@@ -85,7 +82,6 @@ module tb();
         end
     end
 
-    // ------------- Hard timeout guard -------------
     initial begin
         #1000000
         $display("TIMEOUT");
