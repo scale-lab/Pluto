@@ -55,7 +55,6 @@ module tb();
     assign tb_match = (out_opt === out_unopt);
 
     integer errors = 0;
-    integer errortime = 0;
     integer clocks = 0;
     integer total_cycles = 200;
 
@@ -88,7 +87,6 @@ module tb();
     always @(posedge clk) begin
         clocks = clocks + 1;
         if (!tb_match) begin
-            if (errors == 0) errortime = $time;
             errors = errors + 1;
         end
 

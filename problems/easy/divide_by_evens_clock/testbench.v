@@ -25,7 +25,6 @@ module tb();
 	wire div2_unopt, div4_unopt, div6_unopt;
 
 	integer errors = 0;
-	integer errortime = 0;
 	integer clocks = 0;
 	integer total_cycles = 200;
 
@@ -56,7 +55,6 @@ module tb();
 	always @(posedge clk) begin
 		clocks = clocks + 1;
 		if (!tb_match) begin
-			if (errors == 0) errortime = $time;
 			errors = errors + 1;
 		end
         $display("Time=%0t | Cycle=%0d | resetn=%b | opt: div2=%b div4=%b div6=%b | unopt: div2=%b div4=%b div6=%b | match=%b",

@@ -160,7 +160,6 @@ module tb();
     wire dout_opt, dout_unopt;
 
     integer errors = 0;
-    integer errortime = 0;
     integer clocks = 0;
     integer total_cycles = 200;
 
@@ -237,7 +236,6 @@ module tb();
             $time, din, dout_opt, dout_unopt, tb_match);
         
         if (!tb_match) begin
-            if (errors == 0) errortime = $time;
             errors = errors + 1;
             $display("MISMATCH: din = %h, opt = %b, unopt = %b", din, dout_opt, dout_unopt);
         end
@@ -245,7 +243,6 @@ module tb();
         if (clocks >= total_cycles) begin
             $display("Simulation completed.");
             $display("Total mismatches: %1d out of %1d samples", errors, clocks);
-            $display("First error at: %0d ps (if any)", errortime);
             $display("Simulation finished at %0d ps", $time);
             $finish;
         end

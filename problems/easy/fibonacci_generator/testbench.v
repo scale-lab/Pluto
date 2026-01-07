@@ -29,7 +29,6 @@ module tb();
 	wire [31:0] dout_opt, dout_unopt;
 
 	integer errors = 0;
-	integer errortime = 0;
 	integer clocks = 0;
 	integer total_cycles = 200;
 

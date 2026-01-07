@@ -79,7 +79,6 @@ module tb();
     wire       full_unopt, empty_unopt;
 
     integer errors       = 0;
-    integer errortime    = 0;
     integer clocks       = 0;
     integer total_cycles = 200;
     
@@ -140,7 +139,6 @@ module tb();
 
         if (!tb_match) begin
             if (errors == 0) begin
-                errortime = $time;
                 $display("*** FIRST MISMATCH at cycle %0d, time %0t ***", clocks, $time);
             end
             errors = errors + 1;

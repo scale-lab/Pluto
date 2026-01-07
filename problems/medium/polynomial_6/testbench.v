@@ -54,7 +54,6 @@ module tb();
     wire signed [16:0] out_unopt;
 
     integer errors       = 0;
-    integer errortime    = 0;
     integer clocks       = 0;
     integer total_inputs = 0;
     integer total_cycles = 200;
@@ -102,7 +101,6 @@ module tb();
         clocks = clocks + 1;
 
         if (!(tb_match_pair)) begin
-            if (errors == 0) errortime = $time;
             errors = errors + 1;
         end
 
@@ -115,7 +113,6 @@ module tb();
         if (total_inputs >= total_cycles) begin
             $display("Simulation completed.");
             $display("Total mismatches: %0d out of %0d samples", errors, total_inputs);
-            $display("Total mismatches vs ref: %1d out of %1d samples", errors, total_inputs);
             $display("Simulation finished at %0d ps", $time);
             $finish;
         end

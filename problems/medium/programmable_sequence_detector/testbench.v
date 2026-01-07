@@ -16,7 +16,6 @@ module tb;
   wire       seen_unopt;
 
   integer errors;
-  integer errortime;
   integer clocks;     
 
   integer tc;                
@@ -90,7 +89,6 @@ module tb;
     init = 5'b0;
     din = 1'b0;
     errors = 0;
-    errortime = 0;
     clocks = 0;
     din_sequence = 32'h0;
     tc = 0;
@@ -191,7 +189,6 @@ module tb;
         end else if (!saw_opt_pulse && !saw_unopt_pulse) begin
           $display("  ✗ FAIL: Neither detected pattern %b", init);
           errors = errors + 1;
-          if (errors == 1) errortime = $time;
         end else begin
           if (saw_opt_pulse) begin
             $display("  ✗ FAIL: Only OPT detected @%0d", opt_detect_cycle);
@@ -199,7 +196,6 @@ module tb;
             $display("  ✗ FAIL: Only UNOPT detected @%0d", unopt_detect_cycle);
           end
           errors = errors + 1;
-          if (errors == 1) errortime = $time;
         end
         
         for (random_cnt = 0; random_cnt < 10; random_cnt = random_cnt + 1) begin
@@ -216,10 +212,6 @@ module tb;
     $display("  Total cycles: %0d", clocks);
     $display("  Total errors: %0d", errors);
     $display("Total mismatches: %0d out of %0d samples", errors, clocks);
-    if (errors == 0)
-      $display("  ✓ ALL TESTS PASSED!");
-    else
-      $display("  ✗ TESTS FAILED (first error at %0t)", errortime);
     $display("========================================\n");
     $finish;
   end

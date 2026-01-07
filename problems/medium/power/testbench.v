@@ -272,7 +272,6 @@ module tb();
     always @(posedge clk) begin
         if (!rst && done) begin
             $display("Simulation completed.");
-            $display("Total simulation cycles: %0d", total_cycles);
             $display("Total mismatches: %0d out of %0d samples", errors, TOTAL_VECTORS);
             $display("Simulation finished at %0t ps", $time);
             $finish;

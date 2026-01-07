@@ -56,7 +56,6 @@ module tb();
     wire onehot_opt, onehot_unopt;
 
     integer errors = 0;
-    integer errortime = 0;
     integer clocks = 0;
     integer total_cycles = 200;
 
@@ -86,7 +85,6 @@ module tb();
         clocks = clocks + 1;
         #1;
         if (!tb_match) begin
-            if (errors == 0) errortime = $time;
             errors = errors + 1;
         end
 
