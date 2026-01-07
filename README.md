@@ -46,7 +46,7 @@ python core/synth/synth.py --design <path-to-rtl-code> --tool <yosys/genus> --li
 
 ## Citation 
 ```
-@INPROCEEDINGS{abdelatty2025metrex,
+@INPROCEEDINGS{abdelatty2025pluto,
     author={M. {Abdelatty} and M. {Nouh} and J.{Rosenstein} and S. {Reda}},
     booktitle={Preprint},
     title={Pluto: A Benchmark for Evaluating Efficiency of LLM-generated Hardware Code},
