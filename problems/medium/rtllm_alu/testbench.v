@@ -129,7 +129,7 @@ module tb();
                  $time, clocks, aluc, a, b);
         $display(" opt: r=%8h Z=%0b C=%0b N=%0b V=%0b F=%0b",
                  r_opt, zero_opt, carry_opt, neg_opt, ovf_opt, flag_opt);
-        $display("unpt: r=%8h Z=%0b C=%0b N=%0b V=%0b F=%0b",
+        $display("unopt: r=%8h Z=%0b C=%0b N=%0b V=%0b F=%0b",
                  r_unopt, zero_unopt, carry_unopt, neg_unopt, ovf_unopt, flag_unopt);
         $display(" match=%b", tb_match);
         $display("------------------------------");

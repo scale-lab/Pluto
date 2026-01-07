@@ -30,7 +30,6 @@ module tb();
     wire [15:0] product_unopt;
 
     integer errors = 0;
-    integer errortime = 0;
     integer clocks = 0;
     integer total_cycles = 200;
 
@@ -64,15 +63,10 @@ module tb();
         clocks = clocks + 1;
 
         if (!tb_match) begin
-            if (errors == 0) errortime = $time;
             errors = errors + 1;
         end
 
-        $display("Time=%0t | Cycle=%0d | A=%02h B=%02h", $time, clocks, A, B);
-        $display(" opt:  product=%04h",  product_opt);
-        $display(" unpt: product=%04h",  product_unopt);
-        $display(" match=%b", tb_match);
-        $display("------------------------------");
+        $display("Time=%0t | Cycle=%0d | A=%02h B=%02h | opt_product=%04h | unopt_product=%04h | match=%b ", $time, clocks, A, B, product_opt, product_unopt, tb_match);
 
         if (clocks >= total_cycles) begin
             $display("Simulation completed.");

@@ -33,7 +33,6 @@ module tb();
     reg         C32_ref;
 
     integer errors = 0;
-    integer errortime = 0;
     integer clocks = 0;
     integer total_cycles = 200;
 
@@ -65,22 +64,15 @@ module tb();
         clocks = clocks + 1;
 
         if (!tb_match) begin
-            if (errors == 0) errortime = $time;
             errors = errors + 1;
-            $display("MISMATCH @ Time=%0t | Cycle=%0d", $time, clocks);
-            $display(" A=%032b  B=%032b", A, B);
-            $display(" DUT:  C32=%b  S=%032b", C32_dut, S_dut);
-            $display(" REF:  C32=%b  S=%032b", C32_ref, S_ref);
-            $display("------------------------------");
-        end else begin
-            $display("Time=%0t | Cycle=%0d | A=%08h B=%08h | DUT={C32=%b,S=%08h} | match=1",
-                     $time, clocks, A, B, C32_dut, S_dut);
         end
+
+        $display("Time=%0t | Cycle=%0d | A=%08h B=%08h | Ref={C32=%b,S=%08h} | DUT={C32=%b,S=%08h} | match=1",
+                     $time, clocks, A, B, C32_ref, S_ref, C32_dut, S_dut);
 
         if (clocks >= total_cycles) begin
             $display("Simulation completed.");
             $display("Total mismatches: %0d out of %0d samples", errors, clocks);
-            $display("First error time: %0d ps", errortime);
             $display("Simulation finished at %0d ps", $time);
             $finish;
         end

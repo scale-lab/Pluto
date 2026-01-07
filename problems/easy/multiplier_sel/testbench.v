@@ -124,9 +124,9 @@ module stimulus_control_fsm #(
                 end
 
                 LOAD_VECTOR: begin
-                    load_new    <= 1;              // one-cycle pulse
+                    load_new    <= 1;              
                     wait_cycles <= 0;
-                    test_vector <= test_vector + 1; // counts 1..TOTAL_VECTORS
+                    test_vector <= test_vector + 1; 
                 end
 
                 WAIT_MATCH: begin

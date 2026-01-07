@@ -45,7 +45,6 @@ module tb();
     wire       Cout_opt,  Cout_unopt;
 
     integer errors = 0;
-    integer errortime = 0;
     integer clocks = 0;
     integer total_cycles = 200;
 
@@ -85,17 +84,12 @@ module tb();
         clocks = clocks + 1;
 
         if (!tb_match) begin
-            if (errors == 0) errortime = $time;
             errors = errors + 1;
         end
 
-        $display("Time=%0t | Cycle=%0d | A=%1d B=%1d Cin=%b",
-                 $time, clocks, A, B, Cin);
-        $display(" opt:  Sum=%1d Cout=%b",  Sum_opt,   Cout_opt);
-        $display(" unpt: Sum=%1d Cout=%b",  Sum_unopt,  Cout_unopt);
-        $display(" match=%b", tb_match);
-        $display("------------------------------");
-
+        $display("Time=%0t | Cycle=%0d | A=%1d B=%1d Cin=%b | opt:  Sum=%1d Cout=%b | unopt: Sum=%1d Cout=%b | match=%b",
+                 $time, clocks, A, B, Cin, Sum_opt, Cout_opt, Sum_unopt, Cout_unopt, tb_match);
+    
         if (clocks >= total_cycles) begin
             $display("Simulation completed.");
             $display("Total mismatches: %0d out of %0d samples", errors, clocks);

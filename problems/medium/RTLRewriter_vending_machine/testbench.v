@@ -165,7 +165,6 @@ module tb();
     wire sell_signal_opt, sell_signal_unopt;
 
     integer errors = 0;
-    integer errortime = 0;
     integer clocks = 0;
     integer total_cycles = 300;  
     integer phase = 0;      
@@ -242,17 +241,15 @@ module tb();
     always @(posedge clk) begin
         clocks = clocks + 1;
 
-        $display("T=%0t C=%0d P%0d-%0d | r=%b c=%b s=%b | A=...%8h | B=...%8h | C=...%8h | D=...%8h | OPT=...%8h/%b | REF=...%8h/%b | %s",
+        $display("T=%0t C=%0d P%0d-%0d | r=%b c=%b s=%b | A=...%8h | B=...%8h | C=...%8h | D=...%8h | OPT=...%8h/%b | REF=...%8h/%b | match=%b",
          $time, clocks, phase, pattern_sel, resetn, condition, sel,
          discountA[31:0], discountB[31:0], discountC[31:0], discountD[31:0],
          total_discount_opt[31:0], sell_signal_opt,
          total_discount_unopt[31:0], sell_signal_unopt,
-         tb_match ? "MATCH" : "ERROR");
+         tb_match);
 
         if (!tb_match) begin
-            if (errors == 0) errortime = $time;
             errors = errors + 1;
-            $display("ERROR: Mismatch detected in Phase %0d, Pattern %0d", phase, pattern_sel);
         end
 
         if (clocks >= total_cycles) begin

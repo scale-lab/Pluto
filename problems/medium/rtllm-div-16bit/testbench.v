@@ -37,7 +37,6 @@ module tb();
     wire [15:0] r_opt, r_unopt;   
 
     integer errors      = 0;
-    integer errortime   = 0;
     integer clocks      = 0;
     integer total_cycles = 200;
 
@@ -77,7 +76,6 @@ module tb();
 
         $display("Time=%0t | Cycle=%0d | A=%04h B=%02h | opt={Q=%04h,R=%04h} unopt={Q=%04h,R=%04h} | match=%b",
                  $time, clocks, A, B, q_opt, r_opt, q_unopt, r_unopt, tb_match);
-        $display("------------------------------");
 
         if (clocks >= total_cycles) begin
             $display("Simulation completed.");

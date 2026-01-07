@@ -43,7 +43,6 @@ module tb();
     wire [15:0] result_opt, result_unopt;
 
     integer errors      = 0;
-    integer errortime   = 0;
     integer cycles      = 0;
     integer ops_issued  = 0;
     integer ops_done    = 0;
@@ -132,7 +131,6 @@ module tb();
 
         if (both_valid && res_ready) begin
             if (!match_results) begin
-                if (errors == 0) errortime = $time;
                 errors = errors + 1;
             end
             ops_done <= ops_done + 1;
@@ -144,7 +142,6 @@ module tb();
                  $signed(dividend), dividend, $signed(divisor), divisor, sign,
                  res_valid_opt, res_valid_unopt, res_ready,
                  result_opt, result_unopt, match_results);
-        $display("------------------------------");
 
         if (ops_done >= TOTAL_OPS) begin
             $display("Simulation completed.");

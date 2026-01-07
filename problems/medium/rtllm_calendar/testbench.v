@@ -38,7 +38,6 @@ module tb();
     wire [5:0] hours_unopt, mins_unopt, secs_unopt;
     
     integer errors = 0;
-    integer errortime = 0;
     integer clocks = 0;
     integer total_cycles = 100000;  
 
@@ -83,7 +82,6 @@ module tb();
         clocks = clocks + 1;
         
         if (!tb_match && !test_rst) begin  
-            if (errors == 0) errortime = $time;
             errors = errors + 1;
             $display("ERROR at time %0t: Mismatch detected!", $time);
         end
@@ -135,14 +133,8 @@ module tb();
         end
         
         if (clocks >= total_cycles) begin
-            $display("\nSimulation completed.");
+            $display("Simulation completed.");
             $display("Total mismatches: %1d out of %1d samples", errors, clocks);
-            if (errors == 0) begin
-                $display("SUCCESS: Both implementations match perfectly!");
-            end else begin
-                $display("FAILURE: First error occurred at %0d ps", errortime);
-            end
-            $display("Final time: %02d:%02d:%02d", hours_opt, mins_opt, secs_opt);
             $display("Simulation finished at %0d ps", $time);
             $finish;
         end

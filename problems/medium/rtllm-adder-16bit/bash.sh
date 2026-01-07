@@ -3,11 +3,11 @@
 #
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree.
-singularity exec sing.sif iverilog -g2012 core/benchmarks/medium/rtllm-adder-16bit/opt_delay.v core/benchmarks/medium/rtllm-adder-16bit/unopt.v core/benchmarks/medium/rtllm-adder-16bit/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/medium/rtllm-adder-16bit/opt_delay.v problems/medium/rtllm-adder-16bit/unopt.v problems/medium/rtllm-adder-16bit/testbench.v 
 singularity exec sing.sif vvp a.out
 
-singularity exec sing.sif iverilog -g2012 core/benchmarks/medium/rtllm-adder-16bit/opt_area.v core/benchmarks/medium/rtllm-adder-16bit/unopt.v core/benchmarks/medium/rtllm-adder-16bit/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/medium/rtllm-adder-16bit/opt_area.v problems/medium/rtllm-adder-16bit/unopt.v problems/medium/rtllm-adder-16bit/testbench.v 
 singularity exec sing.sif vvp a.out
 
-singularity exec sing.sif iverilog -g2012 core/benchmarks/medium/rtllm-adder-16bit/opt_power.v core/benchmarks/medium/rtllm-adder-16bit/unopt.v core/benchmarks/medium/rtllm-adder-16bit/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/medium/rtllm-adder-16bit/opt_power.v problems/medium/rtllm-adder-16bit/unopt.v problems/medium/rtllm-adder-16bit/testbench.v 
 singularity exec sing.sif vvp a.out
