@@ -5,7 +5,6 @@
 // LICENSE file in the root directory of this source tree.
 `timescale 1 ps/1 ps
 
-
 module stimulus_gen (
     input  wire              clk,
     input  wire              rst,
@@ -34,9 +33,6 @@ module stimulus_gen (
 endmodule
 
 
-// ---------------------------
-// Control FSM (same style as your reference TB)
-// ---------------------------
 module stimulus_control_fsm #(
     parameter integer MAX_WAIT_CYCLES = 50,
     parameter integer TOTAL_VECTORS   = 200
@@ -45,7 +41,6 @@ module stimulus_control_fsm #(
     input  wire              rst,
     input  wire              tb_match,
 
-    // (passed in for logging / waveform parity)
     input  wire              enable,
     input  wire signed [3:0] in_0_0, in_0_1, in_0_2, in_0_3,
     input  wire signed [3:0] in_1_0, in_1_1, in_1_2, in_1_3,
@@ -142,9 +137,6 @@ module stimulus_control_fsm #(
 endmodule
 
 
-// ---------------------------
-// Top-level TB
-// ---------------------------
 module tb();
 
     reg clk = 0;
@@ -203,7 +195,7 @@ module tb();
 
     opt_model u_opt (
         .clk(clk),
-        .rst_n(!rst),   // keep DUT interface if it expects rst_n
+        .rst_n(!rst),   
         .enable(enable),
         .in_0_0(in_0_0), .in_0_1(in_0_1), .in_0_2(in_0_2), .in_0_3(in_0_3),
         .in_1_0(in_1_0), .in_1_1(in_1_1), .in_1_2(in_1_2), .in_1_3(in_1_3),
@@ -212,7 +204,7 @@ module tb();
 
     unopt_model u_ref (
         .clk(clk),
-        .rst_n(!rst),   // keep DUT interface if it expects rst_n
+        .rst_n(!rst),   
         .enable(enable),
         .in_0_0(in_0_0), .in_0_1(in_0_1), .in_0_2(in_0_2), .in_0_3(in_0_3),
         .in_1_0(in_1_0), .in_1_1(in_1_1), .in_1_2(in_1_2), .in_1_3(in_1_3),
@@ -244,9 +236,6 @@ module tb();
         .done(done)
     );
 
-    // ---------------------------
-    // Logging (same style as your reference TB)
-    // ---------------------------
     always @(posedge clk) begin
         if (!rst) begin
             if (state == LOAD_VECTOR) begin

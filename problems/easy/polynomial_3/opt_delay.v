@@ -12,14 +12,12 @@ module opt_model (
     reg signed [7:0] in_reg1;
     reg signed [15:0] x_squared;
 
-    reg signed [7:0] in_reg2;
     reg signed [15:0] x_squared_reg2;
     reg signed [15:0] neg_x;
 
     always @(posedge clk) begin
         if (rst) begin
             in_reg1         <= 0;
-            in_reg2         <= 0;
             x_squared       <= 0;
             x_squared_reg2  <= 0;
             neg_x           <= 0;
@@ -28,7 +26,6 @@ module opt_model (
             in_reg1   <= in_0;
             x_squared <= in_0 * in_0;
 
-            in_reg2        <= in_reg1;
             x_squared_reg2 <= x_squared;
             neg_x          <= -in_reg1;
 

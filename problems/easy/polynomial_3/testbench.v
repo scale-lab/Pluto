@@ -3,14 +3,13 @@
 //
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
-
-`timescale 1 ps/1 ps
+`timescale 1 ps / 1 ps
 
 module stimulus_gen (
     input  wire              clk,
     input  wire              rst,
     input  wire              load_new,
-    output reg signed [7:0]   in
+    output reg signed [7:0]  in
 );
     initial in = 0;
 
@@ -28,22 +27,22 @@ module stimulus_control_fsm #(
     parameter integer MAX_WAIT_CYCLES = 100,
     parameter integer TOTAL_VECTORS   = 200
 )(
-    input  wire              clk,
-    input  wire              rst,
-    input  wire              tb_match,
-    input  wire signed [7:0]  in_s,
-    input  wire signed [15:0] out_opt,
-    input  wire signed [15:0] out_ref,
+    input  wire                   clk,
+    input  wire                   rst,
+    input  wire                   tb_match,
+    input  wire signed [7:0]      in_s,
+    input  wire signed [15:0]     out_opt,
+    input  wire signed [15:0]     out_ref,
 
-    output reg               load_new,
-    output reg [1:0]         state,
+    output reg                    load_new,
+    output reg [1:0]              state,
 
-    output reg [31:0]        test_vector,
-    output reg [31:0]        wait_cycles,
-    output reg [31:0]        errors,
-    output reg [31:0]        total_cycles,
+    output reg [31:0]             test_vector,
+    output reg [31:0]             wait_cycles,
+    output reg [31:0]             errors,
+    output reg [31:0]             total_cycles,
 
-    output reg               done
+    output reg                    done
 );
 
     localparam IDLE        = 2'b00;
@@ -175,14 +174,14 @@ module tb();
         .in(in_s)
     );
 
-    opt_model u_opt (
+    opt_model opt_model (
         .clk(clk),
         .rst(rst),
         .in_0(in_s),
         .out(out_opt)
     );
 
-    unopt_model u_ref (
+    unopt_model unopt_model (
         .clk(clk),
         .rst(rst),
         .in_0(in_s),

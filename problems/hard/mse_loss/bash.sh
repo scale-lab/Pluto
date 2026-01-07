@@ -3,11 +3,11 @@
 #
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree.
-singularity exec sing.sif iverilog -g2012 core/benchmarks/hard/mse_loss/opt_delay.v core/benchmarks/hard/mse_loss/unopt.v core/benchmarks/hard/mse_loss/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/hard/mse_loss/opt_delay.v problems/hard/mse_loss/unopt.v problems/hard/mse_loss/testbench.v 
 singularity exec sing.sif vvp a.out
 
-singularity exec sing.sif iverilog -g2012 core/benchmarks/hard/mse_loss/opt_area.v core/benchmarks/hard/mse_loss/unopt.v core/benchmarks/hard/mse_loss/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/hard/mse_loss/opt_area.v problems/hard/mse_loss/unopt.v problems/hard/mse_loss/testbench.v 
 singularity exec sing.sif vvp a.out
 
-singularity exec sing.sif iverilog -g2012 core/benchmarks/hard/mse_loss/opt_power.v core/benchmarks/hard/mse_loss/unopt.v core/benchmarks/hard/mse_loss/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/hard/mse_loss/opt_power.v problems/hard/mse_loss/unopt.v problems/hard/mse_loss/testbench.v 
 singularity exec sing.sif vvp a.out

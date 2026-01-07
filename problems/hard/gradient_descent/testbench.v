@@ -38,6 +38,108 @@ module stimulus_gen (
     
 endmodule
 
+
+module stimulus_control_fsm #(
+    parameter integer MAX_WAIT_CYCLES = 100,
+    parameter integer TOTAL_VECTORS   = 200
+)(
+    input  wire                   clk,
+    input  wire                   rst,
+    input  wire                   tb_match,
+
+    output reg                    load_new,
+    output reg [1:0]              state,
+
+    output reg [31:0]             test_vector,
+    output reg [31:0]             wait_cycles,
+    output reg [31:0]             errors,
+    output reg [31:0]             total_cycles,
+
+    output reg                    done
+);
+
+    localparam IDLE        = 2'b00;
+    localparam LOAD_VECTOR = 2'b01;
+    localparam WAIT_MATCH  = 2'b10;
+    localparam VECTOR_DONE = 2'b11;
+
+    reg [1:0] next_state;
+
+    always @(*) begin
+        next_state = state;
+        case (state)
+            IDLE: begin
+                if (!rst && test_vector < TOTAL_VECTORS)
+                    next_state = LOAD_VECTOR;
+            end
+
+            LOAD_VECTOR: begin
+                next_state = WAIT_MATCH;
+            end
+
+            WAIT_MATCH: begin
+                if (tb_match || wait_cycles >= MAX_WAIT_CYCLES)
+                    next_state = VECTOR_DONE;
+            end
+
+            VECTOR_DONE: begin
+                if (test_vector < TOTAL_VECTORS)
+                    next_state = LOAD_VECTOR;
+                else
+                    next_state = IDLE;
+            end
+        endcase
+    end
+
+    always @(posedge clk) begin
+        if (rst) begin
+            state        <= IDLE;
+            test_vector  <= 0;
+            wait_cycles  <= 0;
+            errors       <= 0;
+            load_new     <= 0;
+            total_cycles <= 0;
+            done         <= 0;
+        end else begin
+            state        <= next_state;
+            total_cycles <= total_cycles + 1;
+            done         <= 0;
+
+            case (state)
+                IDLE: begin
+                    load_new    <= 0;
+                    wait_cycles <= 0;
+
+                    if (test_vector >= TOTAL_VECTORS) begin
+                        done <= 1;
+                    end
+                end
+
+                LOAD_VECTOR: begin
+                    load_new    <= 1;
+                    wait_cycles <= 0;
+                    test_vector <= test_vector + 1;
+                end
+
+                WAIT_MATCH: begin
+                    load_new    <= 0;
+                    wait_cycles <= wait_cycles + 1;
+
+                    if (!tb_match && wait_cycles >= MAX_WAIT_CYCLES) begin
+                        errors <= errors + 1;
+                    end
+                end
+
+                VECTOR_DONE: begin
+                    load_new <= 0;
+                end
+            endcase
+        end
+    end
+
+endmodule
+
+
 module tb();
 
     reg clk = 0;
@@ -57,24 +159,25 @@ module tb();
     wire signed [15:0] current_weight;
     wire signed [15:0] updated_weight_opt;
     wire signed [15:0] updated_weight_ref;
-    reg load_new = 0;
+    
+    wire load_new;
+    wire [1:0] state;
+    integer test_vector;
+    integer wait_cycles;
+    integer errors;
+    integer total_cycles;
+    wire done;
 
-    integer errors = 0;
-    integer test_vector = 0;
-    integer wait_cycles = 0;
-    integer total_cycles = 0;
-
-    localparam IDLE = 2'b00;
+    localparam IDLE        = 2'b00;
     localparam LOAD_VECTOR = 2'b01;
-    localparam WAIT_MATCH = 2'b10;
+    localparam WAIT_MATCH  = 2'b10;
     localparam VECTOR_DONE = 2'b11;
-
-    reg [1:0] state = IDLE;
-    reg [1:0] next_state;
 
     initial begin 
         $dumpfile("wave.vcd");
-        $dumpvars(1, clk, rst, enable, gradient, learning_rate, current_weight, updated_weight_opt, updated_weight_ref, state, test_vector, wait_cycles);
+        $dumpvars(1, clk, rst, enable, gradient, learning_rate, current_weight, 
+                  updated_weight_opt, updated_weight_ref, state, test_vector, 
+                  wait_cycles, errors, total_cycles, done, load_new);
     end
 
     wire tb_match;
@@ -118,87 +221,53 @@ module tb();
         .updated_weight(updated_weight_ref)
     );
 
-    always @(*) begin
-        next_state = state;
-        case (state)
-            IDLE: begin
-                if (!rst && test_vector < TOTAL_VECTORS) begin
-                    next_state = LOAD_VECTOR;
-                end
+    stimulus_control_fsm #(
+        .MAX_WAIT_CYCLES(MAX_WAIT_CYCLES),
+        .TOTAL_VECTORS(TOTAL_VECTORS)
+    ) fsm (
+        .clk(clk),
+        .rst(rst),
+        .tb_match(tb_match),
+        .load_new(load_new),
+        .state(state),
+        .test_vector(test_vector),
+        .wait_cycles(wait_cycles),
+        .errors(errors),
+        .total_cycles(total_cycles),
+        .done(done)
+    );
+
+    always @(posedge clk) begin
+        if (!rst) begin
+            if (state == LOAD_VECTOR) begin
+                $display("Time=%0t | Loading test vector %0d | enable=%b | gradient=%h | lr=%h | curr_wt=%h", 
+                    $time, test_vector, enable, gradient, learning_rate, current_weight);
             end
-            
-            LOAD_VECTOR: begin
-                next_state = WAIT_MATCH;
+
+            if (state == WAIT_MATCH && wait_cycles == 0) begin
+                $display("Time=%0t | Vector %0d applied | enable=%b | gradient=%h | lr=%h | curr_wt=%h",
+                         $time, test_vector, enable, gradient, learning_rate, current_weight);
             end
-            
-            WAIT_MATCH: begin
-                if (tb_match) begin
-                    next_state = VECTOR_DONE;
-                end else if (wait_cycles >= MAX_WAIT_CYCLES) begin
-                    next_state = VECTOR_DONE;  
-                end
+
+            if (state == WAIT_MATCH && tb_match) begin
+                $display("Time=%0t | Vector %0d | enable=%b | gradient=%h | lr=%h | curr_wt=%h | opt_wt=%h | ref_wt=%h | MATCH after %0d cycles", 
+                    $time, test_vector, enable, gradient, learning_rate, current_weight, updated_weight_opt, updated_weight_ref, wait_cycles);
             end
-            
-            VECTOR_DONE: begin
-                if (test_vector < TOTAL_VECTORS) begin
-                    next_state = LOAD_VECTOR;
-                end else begin
-                    next_state = IDLE; 
-                end
+
+            if (state == WAIT_MATCH && !tb_match && wait_cycles >= MAX_WAIT_CYCLES) begin
+                $display("Time=%0t | Vector %0d | enable=%b | gradient=%h | lr=%h | curr_wt=%h | opt_wt=%h | ref_wt=%h | TIMEOUT after %0d cycles", 
+                    $time, test_vector, enable, gradient, learning_rate, current_weight, updated_weight_opt, updated_weight_ref, wait_cycles);
             end
-        endcase
+        end
     end
 
     always @(posedge clk) begin
-        if (rst) begin
-            state <= IDLE;
-            test_vector <= 0;
-            wait_cycles <= 0;
-            errors <= 0;
-            load_new <= 0;
-            total_cycles <= 0;
-        end else begin
-            state <= next_state;
-            total_cycles <= total_cycles + 1;
-            
-            case (state)
-                IDLE: begin
-                    wait_cycles <= 0;
-                    load_new <= 0;
-                end
-                
-                LOAD_VECTOR: begin
-                    load_new <= 1;
-                    wait_cycles <= 0;
-                    test_vector <= test_vector + 1;
-                    $display("Time=%0t | Loading test vector %0d | enable=%b | gradient=%h | lr=%h | curr_wt=%h", 
-                        $time, test_vector + 1, enable, gradient, learning_rate, current_weight);
-                end
-                
-                WAIT_MATCH: begin
-                    load_new <= 0;
-                    wait_cycles <= wait_cycles + 1;
-                    
-                    if (tb_match) begin
-                        $display("Time=%0t | Vector %0d | enable=%b | gradient=%h | lr=%h | curr_wt=%h | opt_wt=%h | ref_wt=%h | MATCH after %0d cycles", 
-                            $time, test_vector, enable, gradient, learning_rate, current_weight, updated_weight_opt, updated_weight_ref, wait_cycles);
-                    end else if (wait_cycles >= MAX_WAIT_CYCLES) begin
-                        $display("Time=%0t | Vector %0d | enable=%b | gradient=%h | lr=%h | curr_wt=%h | opt_wt=%h | ref_wt=%h | TIMEOUT after %0d cycles", 
-                            $time, test_vector, enable, gradient, learning_rate, current_weight, updated_weight_opt, updated_weight_ref, wait_cycles);
-                        errors <= errors + 1;
-                    end
-                end
-                
-                VECTOR_DONE: begin
-                    if (test_vector >= TOTAL_VECTORS) begin
-                        $display("Simulation completed.");
-                        $display("Total simulation cycles: %0d", total_cycles);
-                        $display("Total mismatches: %0d out of %0d samples", errors, TOTAL_VECTORS);
-                        $display("Simulation finished at %0d ps", $time);
-                        $finish;
-                    end
-                end
-            endcase
+        if (!rst && done) begin
+            $display("Simulation completed.");
+            $display("Total simulation cycles: %0d", total_cycles);
+            $display("Total mismatches: %0d out of %0d samples", errors, TOTAL_VECTORS);
+            $display("Simulation finished at %0d ps", $time);
+            $finish;
         end
     end
 

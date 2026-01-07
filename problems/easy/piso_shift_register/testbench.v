@@ -5,13 +5,40 @@
 // LICENSE file in the root directory of this source tree.
 `timescale 1ns / 1ps
 
+module stimulus_gen #(
+    parameter DATA_WIDTH = 32
+)(
+    input clk,
+    input resetn,
+    output reg [DATA_WIDTH-1:0] din,
+    output reg din_en
+);
+    initial begin
+        din = 0;
+        din_en = 0;
+    end
+
+    always @(posedge clk) begin
+        if (!resetn) begin
+            din <= 0;
+            din_en <= 0;
+        end
+        else begin
+            din <= $random;
+            din_en <= $random;
+        end
+    end
+endmodule
+
 module tb();
     parameter DATA_WIDTH = 32;
     
     reg clk = 0;
     reg resetn = 0;
-    reg [DATA_WIDTH-1:0] din;
-    reg din_en;
+    initial forever #5 clk = ~clk;
+    
+    wire [DATA_WIDTH-1:0] din;
+    wire din_en;
     
     wire dout_opt, dout_unopt;
     
@@ -19,26 +46,21 @@ module tb();
     integer clocks = 0;
     integer total_cycles = 200;
     
-    initial forever #5 clk = ~clk; 
-    
     initial begin
         $dumpfile("wave.vcd");
         $dumpvars(1, clk, resetn, din, din_en, dout_opt, dout_unopt);
     end
     
-    initial begin
-        #10 resetn = 1;
-    end
+    wire tb_match = (dout_opt === dout_unopt);
     
-    initial begin
-        repeat(total_cycles) begin
-            @(posedge clk);
-            din <= $random;
-            din_en <= $random;
-        end
-    end
+    stimulus_gen #(.DATA_WIDTH(DATA_WIDTH)) stim (
+        .clk(clk),
+        .resetn(resetn),
+        .din(din),
+        .din_en(din_en)
+    );
     
-    opt_model #(DATA_WIDTH) opt_model_inst (
+    opt_model #(.DATA_WIDTH(DATA_WIDTH)) opt_model_inst (
         .clk(clk),
         .resetn(resetn),
         .din(din),
@@ -46,7 +68,7 @@ module tb();
         .dout(dout_opt)
     );
     
-    unopt_model #(DATA_WIDTH) unopt_model_inst (
+    unopt_model #(.DATA_WIDTH(DATA_WIDTH)) unopt_model_inst (
         .clk(clk),
         .resetn(resetn),
         .din(din),
@@ -54,9 +76,15 @@ module tb();
         .dout(dout_unopt)
     );
     
+    initial begin
+        resetn = 0;
+        #20 resetn = 1;
+    end
+    
     always @(posedge clk) begin
         clocks = clocks + 1;
-        if (dout_opt !== dout_unopt) begin
+        
+        if (!tb_match) begin
             $display("Mismatch detected at cycle %0d: dout_opt=%b, dout_unopt=%b", clocks, dout_opt, dout_unopt);
             errors = errors + 1;
         end
