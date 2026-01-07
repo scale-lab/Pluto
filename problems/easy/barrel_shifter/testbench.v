@@ -73,7 +73,6 @@ module tb();
 
         $display("Time=%0t | Cycle=%0d | in=%02h ctrl=%03b | opt=%02h unopt=%02h | match=%b",
                  $time, clocks, in, ctrl, out_opt, out_unopt, tb_match);
-        $display("------------------------------");
 
         if (clocks >= total_cycles) begin
             $display("Simulation completed.");

@@ -33,7 +33,6 @@ module tb();
 	wire [31:0] a_plus_b_unopt, a_minus_b_unopt, not_a_unopt, a_and_b_unopt, a_or_b_unopt, a_xor_b_unopt;
 
 	integer errors = 0;
-	integer errortime = 0;
 	integer clocks = 0;
 	integer total_cycles = 200;
 
@@ -77,14 +76,13 @@ module tb();
 	always @(posedge clk) begin
 		clocks = clocks + 1;
 		if (!tb_match) begin
-			if (errors == 0) errortime = $time;
 			errors = errors + 1;
 		end
         $display("Time=%0t | Cycle=%0d | a=%8h b=%8h",
                  $time, clocks, a, b);
         $display(" opt: plus=%8h minus=%8h not_a=%8h and=%8h or=%8h xor=%8h",
                  a_plus_b_opt, a_minus_b_opt, not_a_opt, a_and_b_opt, a_or_b_opt, a_xor_b_opt);
-        $display("unpt: plus=%8h minus=%8h not_a=%8h and=%8h or=%8h xor=%8h",
+        $display("unopt: plus=%8h minus=%8h not_a=%8h and=%8h or=%8h xor=%8h",
                  a_plus_b_unopt, a_minus_b_unopt, not_a_unopt, a_and_b_unopt, a_or_b_unopt, a_xor_b_unopt);
         $display(" match=%b", tb_match);
         $display("------------------------------");
