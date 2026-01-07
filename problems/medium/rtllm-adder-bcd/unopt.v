@@ -1,8 +1,9 @@
 // Copyright (c) 2025, Pluto Benchmark, SCALE Lab, Brown University
-// All rights reserved.
+// Portions derived from RTLLM, Copyright (c) 2024 Nora Lu
 //
-// This source code is licensed under the BSD-style license found in the
-// LICENSE file in the root directory of this source tree.
+// This file contains code under multiple licenses:
+// - BSD-style license (see LICENSE file)
+// - MIT License for RTLLM-derived portions (see LICENSE file)
 module unopt_model (
     input  [3:0] A,  
     input  [3:0] B, 
