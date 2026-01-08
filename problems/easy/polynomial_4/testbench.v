@@ -219,9 +219,6 @@ module tb_polynomial_4();
 
     always @(posedge clk) begin
         if (!rst && done) begin
-            $display("Simulation completed.");
-            $display("Total simulation cycles: %0d", total_cycles);
-            $display("Total mismatches: %0d out of %0d samples", errors, TOTAL_VECTORS);
             $finish;
         end
     end
@@ -230,6 +227,12 @@ module tb_polynomial_4();
         #1000000
         $display("TIMEOUT");
         $finish;
+    end
+
+    final begin
+        $display("Simulation completed.");
+        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+        $display("Simulation finished at %0d ps", $time);
     end
 
 endmodule

@@ -87,9 +87,6 @@ module tb_polynomial_5();
         total_inputs = total_inputs + 1;
 
         if (total_inputs >= total_cycles) begin
-            $display("Simulation completed.");
-            $display("Total mismatches: %1d out of %1d samples", errors, total_inputs);
-            $display("Simulation finished at %0d ps", $time);
             $finish;
         end
     end
@@ -98,6 +95,12 @@ module tb_polynomial_5();
         #1000000
         $display("TIMEOUT");
         $finish;
+    end
+
+    final begin
+        $display("Simulation completed.");
+        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+        $display("Simulation finished at %0d ps", $time);
     end
 
 endmodule

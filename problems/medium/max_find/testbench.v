@@ -110,9 +110,6 @@ module tb();
             $time, clocks, resetn, x0_d2, x1_d2, x2_d2, x3_d2, out_opt, out_unopt, expected_max, tb_match);
 
         if (clocks >= total_cycles) begin
-            $display("Simulation completed.");
-            $display("Total mismatches: %1d out of %1d samples", errors, clocks);
-            $display("Simulation finished at %0d ps", $time);
             $finish;
         end
     end
@@ -121,6 +118,12 @@ module tb();
         #1000000
         $display("TIMEOUT");
         $finish();
+    end
+
+    final begin
+        $display("Simulation completed.");
+        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+        $display("Simulation finished at %0d ps", $time);
     end
 
 endmodule

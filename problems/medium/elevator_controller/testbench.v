@@ -166,9 +166,6 @@ module tb();
         endcase
         
         if (clocks >= total_cycles) begin
-            $display("Simulation completed.");
-            $display("Total mismatches: %1d out of %1d samples", errors, clocks);
-            $display("Simulation finished at %0d ns", $time);
             $finish;
         end
     end
@@ -179,4 +176,9 @@ module tb();
         $finish();
     end
 
+    final begin
+        $display("Simulation completed.");
+        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+        $display("Simulation finished at %0d ps", $time);
+    end
 endmodule

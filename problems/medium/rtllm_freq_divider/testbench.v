@@ -87,10 +87,6 @@ module tb;
                $time, cycles, o_CLK50, o_CLK10, o_CLK1, u_CLK50, u_CLK10, u_CLK1);
 
       if (cycles >= total_cycles) begin
-        $display("--------------------------------------------------");
-        $display("Simulation complete after %0d input cycles", cycles);
-        $display("Total mismatches: %1d out of %1d samples", errors_total, total_cycles);
-        $display("Breakdown: /2=%0d  /10=%0d  /100=%0d", err_50, err_10, err_1);
         $finish;
       end
     end
@@ -100,6 +96,12 @@ module tb;
     #5_000_000;
     $display("TIMEOUT");
     $finish;
+  end
+
+  final begin
+    $display("Simulation completed.");
+    $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+    $display("Simulation finished at %0d ps", $time);
   end
 
 endmodule

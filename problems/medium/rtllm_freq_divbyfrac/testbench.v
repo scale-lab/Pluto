@@ -91,12 +91,6 @@ module tb();
         end
 
         if (clocks >= total_cycles) begin
-            $display("Simulation completed.");
-            $display("Total mismatches: %1d out of %1d samples", errors, clocks);
-            $display("Opt edges: %0d, Unopt edges: %0d", opt_edges, unopt_edges);
-            $display("Expected frequency ratio: input_clk/6 = divided_clk");
-            $display("Total mismatches: %0d out of %0d samples", errors, clocks);
-            $display("Simulation finished at %0d ps", $time);
             $finish;
         end
     end
@@ -107,4 +101,10 @@ module tb();
         $finish();
     end
 
+    final begin
+        $display("Simulation completed.");
+        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+        $display("Simulation finished at %0d ps", $time);
+    end
+    
 endmodule

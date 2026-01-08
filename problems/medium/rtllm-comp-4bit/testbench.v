@@ -99,4 +99,10 @@ module tb();
         $finish();
     end
 
+    final begin
+        $display("Simulation completed.");
+        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+        $display("Simulation finished at %0d ps", $time);
+    end
+    
 endmodule

@@ -5,7 +5,6 @@
 // LICENSE file in the root directory of this source tree.
 `timescale 1ns / 1ps
 
-// Stimulus generation module
 module stimulus_gen (
     input  wire       clk,
     output reg  [7:0] a,
@@ -73,9 +72,6 @@ module testbench;
                  $time, clocks, do_sub, a, b, unopt_out, opt_out, unopt_zero, opt_zero, tb_match);
 
         if (clocks >= total_cycles) begin
-            $display("Simulation completed.");
-            $display("Total mismatches: %0d out of %0d samples", errors, clocks);
-            $display("Simulation finished at %0t", $time);
             $finish;
         end
     end
@@ -85,4 +81,11 @@ module testbench;
         $display("TIMEOUT");
         $finish();
     end
+
+    final begin
+        $display("Simulation completed.");
+        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+        $display("Simulation finished at %0d ps", $time);
+    end
+
 endmodule

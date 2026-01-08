@@ -207,12 +207,6 @@ module tb;
     end
 
     #100;
-    $display("\n========================================");
-    $display("Final Report:");
-    $display("  Total cycles: %0d", clocks);
-    $display("  Total errors: %0d", errors);
-    $display("Total mismatches: %0d out of %0d samples", errors, clocks);
-    $display("========================================\n");
     $finish;
   end
 
@@ -220,6 +214,12 @@ module tb;
     #5000000;
     $display("\nTIMEOUT");
     $finish;
+  end
+
+  final begin
+    $display("Simulation completed.");
+    $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+    $display("Simulation finished at %0d ps", $time);
   end
 
 endmodule

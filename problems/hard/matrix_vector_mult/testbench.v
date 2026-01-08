@@ -261,9 +261,6 @@ module tb;
 
     always @(posedge clk) begin
         if (rst_n && done) begin
-            $display("Simulation completed.");
-            $display("Total mismatches: %0d out of %0d samples", errors, TOTAL_VECTORS);
-            $display("Simulation finished at %0t ps", $time);
             $finish;
         end
     end
@@ -272,6 +269,12 @@ module tb;
         #10_000_000;
         $display("TIMEOUT");
         $finish();
+    end
+
+    final begin
+        $display("Simulation completed.");
+        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+        $display("Simulation finished at %0d ps", $time);
     end
 
 endmodule

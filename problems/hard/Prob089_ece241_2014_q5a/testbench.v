@@ -8,8 +8,6 @@
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
 `timescale 1 ps/1 ps
-`define OK 12
-`define INCORRECT 13
 
 
 module stimulus_gen_areset_x (

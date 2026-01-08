@@ -5,7 +5,7 @@
 // LICENSE file in the root directory of this source tree.
 `timescale 1 ps/1 ps 
 
-module stimulus_gen_div (
+module stimulus_gen (
     input  wire        clk,
     output reg  [15:0] A,
     output reg  [7:0]  B
@@ -48,7 +48,7 @@ module tb();
     wire tb_match;
     assign tb_match = ({q_opt, r_opt} === {q_unopt, r_unopt});
 
-    stimulus_gen_div stim1 (
+    stimulus_gen stim1 (
         .clk (clk),
         .A   (A),
         .B   (B)
@@ -90,4 +90,9 @@ module tb();
         $finish();
     end
 
+    final begin
+        $display("Simulation completed.");
+        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+        $display("Simulation finished at %0d ps", $time);
+    end
 endmodule
