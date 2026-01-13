@@ -4,49 +4,49 @@
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
 module opt_model (
-    input [7:0] din,
-    input clk,
-    input resetn,
-    output reg [17:0] dout,
-    output reg run
+    input  wire [7:0]  din,
+    input  wire        clk,
+    input  wire        resetn,  
+    output reg  [17:0] dout,
+    output reg         run
 );
-
     reg [2:0] cnt;
-    reg [7:0] mem [5:0];
-    reg [15:0] a1b1, a2b2, a3b3;
-
-    always @(posedge clk) begin
-        if (!resetn || cnt == 5) begin
-            cnt <= 0;
-        end else begin
-            cnt <= cnt + 1;
-        end
-    end
+    reg [7:0] a1, a2, a3;
+    reg [17:0] acc;
 
     always @(posedge clk) begin
         if (!resetn) begin
-            mem[0] <= 0;
-            mem[1] <= 0;
-            mem[2] <= 0;
-            mem[3] <= 0;
-            mem[4] <= 0;
-            mem[5] <= 0;
+            cnt  <= 3'd0;
+            a1   <= 8'd0;
+            a2   <= 8'd0;
+            a3   <= 8'd0;
+            acc  <= 18'd0;
+            dout <= 18'd0;
+            run  <= 1'b1;          
         end else begin
-            mem[cnt] <= din;
+            run <= 1'b0;           
+
+            if (cnt == 3'd5)
+                cnt <= 3'd0;
+            else
+                cnt <= cnt + 3'd1;
+
+            case (cnt)
+                3'd0: begin
+                    a1  <= din;
+                    acc <= 18'd0;         
+                end
+                3'd1: a2 <= din;
+                3'd2: a3 <= din;
+
+                3'd3: acc <= acc + (a1 * din);   
+                3'd4: acc <= acc + (a2 * din);   
+
+                3'd5: begin                     
+                    dout <= acc + (a3 * din);
+                    run  <= 1'b1;
+                end
+            endcase
         end
     end
-
-    always @(*) begin
-        if (cnt == 0) begin
-            a1b1 = mem[0] * mem[3];
-            a2b2 = mem[1] * mem[4];
-            a3b3 = mem[2] * mem[5];
-            dout = a1b1 + a2b2 + a3b3;
-            run = 1;
-        end else begin
-            run = 0;
-        end
-    end
-
-    
 endmodule

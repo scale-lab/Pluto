@@ -7,42 +7,37 @@
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
 module unopt_model (
-    input [7:0] din,
-    input clk,
-    input resetn,
-    output reg [17:0] dout,
-    output reg run
+    input  wire [7:0]  din,
+    input  wire        clk,
+    input  wire        resetn,  
+    output reg  [17:0] dout,
+    output reg         run
 );
-
     reg [2:0] cnt;
-    reg [7:0] mem [5:0];
-    reg [15:0] a1b1, a2b2, a3b3;
+    reg [7:0] mem [0:5];
+    integer i;
 
-    always_ff @(posedge clk) begin
-        if (!resetn || cnt == 5) begin
-            cnt <= 0;
-        end else begin 
-            cnt <= cnt + 1;
-        end
-    end
-
-    always_ff @(posedge clk) begin
+    always @(posedge clk) begin
         if (!resetn) begin
-            mem[0] <= 0;
-            mem[1] <= 0;
-            mem[2] <= 0;
-            mem[3] <= 0;
-            mem[4] <= 0;
-            mem[5] <= 0;
+            cnt <= 3'd0;
+            for (i = 0; i < 6; i = i + 1)
+                mem[i] <= 8'd0;
+            dout <= 18'd0;
+            run  <= 1'b1;         
         end else begin
+            run <= 1'b0;
+
             mem[cnt] <= din;
+
+            if (cnt == 3'd5) begin
+                dout <= (mem[0] * mem[3]) +
+                        (mem[1] * mem[4]) +
+                        (mem[2] * din);
+                run  <= 1'b1;
+                cnt  <= 3'd0;
+            end else begin
+                cnt <= cnt + 3'd1;
+            end
         end
     end
-
-    assign run = (cnt == 0);
-    assign a1b1 = (run) ? mem[0] * mem[3] : a1b1;
-    assign a2b2 = (run) ? mem[1] * mem[4] : a2b2;
-    assign a3b3 = (run) ? mem[2] * mem[5] : a3b3;
-    assign dout = a1b1 + a2b2 + a3b3;
-
 endmodule
