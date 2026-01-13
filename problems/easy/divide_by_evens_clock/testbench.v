@@ -19,6 +19,8 @@ module tb();
 	initial forever #5 clk = ~clk;
 	initial begin
 		#10 resetn = 1;
+		#20 resetn = 0; 
+		#20 resetn = 1;
 	end
 
 	wire div2_opt, div4_opt, div6_opt;
@@ -57,7 +59,7 @@ module tb();
 		if (!tb_match) begin
 			errors = errors + 1;
 		end
-        $display("Time=%0t | Cycle=%0d | resetn=%b | opt: div2=%b div4=%b div6=%b | unopt: div2=%b div4=%b div6=%b | match=%b",
+        $strobe("Time=%0t | Cycle=%0d | resetn=%b | opt: div2=%b div4=%b div6=%b | unopt: div2=%b div4=%b div6=%b | match=%b",
                  $time, clocks, resetn,
                  div2_opt, div4_opt, div6_opt,
                  div2_unopt, div4_unopt, div6_unopt, tb_match);

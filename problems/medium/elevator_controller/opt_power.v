@@ -13,7 +13,6 @@ module opt_model (
     parameter MOVING_UP = 2'b01;
     parameter MOVING_DOWN = 2'b10;
     
-    // Single state register
     reg [1:0] current_state;
     
     assign state = current_state;

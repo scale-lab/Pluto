@@ -3,11 +3,11 @@
 #
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree.
-singularity exec sing.sif iverilog -g2012 core/benchmarks/medium/elevator_controller/opt_delay.v core/benchmarks/medium/elevator_controller/unopt.v core/benchmarks/medium/elevator_controller/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/medium/elevator_controller/opt_delay.v problems/medium/elevator_controller/unopt.v problems/medium/elevator_controller/testbench.v 
 singularity exec sing.sif vvp a.out
 
-singularity exec sing.sif iverilog -g2012 core/benchmarks/medium/elevator_controller/opt_area.v core/benchmarks/medium/elevator_controller/unopt.v core/benchmarks/medium/elevator_controller/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/medium/elevator_controller/opt_area.v problems/medium/elevator_controller/unopt.v problems/medium/elevator_controller/testbench.v 
 singularity exec sing.sif vvp a.out
 
-singularity exec sing.sif iverilog -g2012 core/benchmarks/medium/elevator_controller/opt_power.v core/benchmarks/medium/elevator_controller/unopt.v core/benchmarks/medium/elevator_controller/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/medium/elevator_controller/opt_power.v problems/medium/elevator_controller/unopt.v problems/medium/elevator_controller/testbench.v 
 singularity exec sing.sif vvp a.out

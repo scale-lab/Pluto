@@ -3,11 +3,11 @@
 #
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree.
-singularity exec sing.sif iverilog -g2012 core/benchmarks/medium/divisible_by_five/opt_delay.v core/benchmarks/medium/divisible_by_five/unopt.v core/benchmarks/medium/divisible_by_five/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/medium/divisible_by_five/opt_delay.v problems/medium/divisible_by_five/unopt.v problems/medium/divisible_by_five/testbench.v 
 singularity exec sing.sif vvp a.out
 
-singularity exec sing.sif iverilog -g2012 core/benchmarks/medium/divisible_by_five/opt_area.v core/benchmarks/medium/divisible_by_five/unopt.v core/benchmarks/medium/divisible_by_five/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/medium/divisible_by_five/opt_area.v problems/medium/divisible_by_five/unopt.v problems/medium/divisible_by_five/testbench.v 
 singularity exec sing.sif vvp a.out
 
-singularity exec sing.sif iverilog -g2012 core/benchmarks/medium/divisible_by_five/opt_power.v core/benchmarks/medium/divisible_by_five/unopt.v core/benchmarks/medium/divisible_by_five/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/medium/divisible_by_five/opt_power.v problems/medium/divisible_by_five/unopt.v problems/medium/divisible_by_five/testbench.v 
 singularity exec sing.sif vvp a.out

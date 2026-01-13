@@ -42,6 +42,4 @@ module opt_model (
         end
     end
     
-
-
 endmodule
