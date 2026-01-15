@@ -3,11 +3,11 @@
 #
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree.
-singularity exec sing.sif iverilog -g2012 core/benchmarks/easy/fizzbuzz/opt_area.v core/benchmarks/easy/fizzbuzz/unopt.v core/benchmarks/easy/fizzbuzz/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/easy/fizzbuzz/opt_area.v problems/easy/fizzbuzz/unopt.v problems/easy/fizzbuzz/testbench.v 
 singularity exec sing.sif vvp a.out
 
-singularity exec sing.sif iverilog -g2012 core/benchmarks/easy/fizzbuzz/opt_delay.v core/benchmarks/easy/fizzbuzz/unopt.v core/benchmarks/easy/fizzbuzz/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/easy/fizzbuzz/opt_delay.v problems/easy/fizzbuzz/unopt.v problems/easy/fizzbuzz/testbench.v 
 singularity exec sing.sif vvp a.out
 
-singularity exec sing.sif iverilog -g2012 core/benchmarks/easy/fizzbuzz/opt_power.v core/benchmarks/easy/fizzbuzz/unopt.v core/benchmarks/easy/fizzbuzz/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/easy/fizzbuzz/opt_power.v problems/easy/fizzbuzz/unopt.v problems/easy/fizzbuzz/testbench.v 
 singularity exec sing.sif vvp a.out

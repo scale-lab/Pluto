@@ -3,54 +3,52 @@
 //
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
+
 module opt_model #(
-    parameter int FIZZ = 3,
-    parameter int BUZZ = 5,
+    parameter int FIZZ       = 3,
+    parameter int BUZZ       = 5,
     parameter int MAX_CYCLES = 100
 ) (
     input  logic clk,
-    input  logic resetn,
+    input  logic resetn,     
     output logic fizz,
     output logic buzz,
     output logic fizzbuzz
 );
 
-    localparam int MAXW = (MAX_CYCLES <= 1) ? 1 : $clog2(MAX_CYCLES);
-    
-    logic [MAXW-1:0] cycle_cnt;
-    logic [FIZZ-1:0] fizz_oh;
-    logic [BUZZ-1:0] buzz_oh;
-    
-    logic fizz_temp, buzz_temp;
-    
-    always_ff @(posedge clk or negedge resetn) begin
+    localparam int CW = $clog2(MAX_CYCLES);
+    localparam int FW = $clog2(FIZZ);
+    localparam int BW = $clog2(BUZZ);
+
+    logic [CW-1:0] counter;
+
+    logic [FW-1:0] fizz_rem;
+    logic [BW-1:0] buzz_rem;
+
+    wire wrap = (counter == MAX_CYCLES-1);
+
+    always_ff @(posedge clk) begin
         if (!resetn) begin
-            cycle_cnt <= '0;
-            fizz_oh <= FIZZ'(1);
-            buzz_oh <= BUZZ'(1);
+            counter  <= '0;
+            fizz_rem <= '0;  
+            buzz_rem <= '0;
+        end else if (wrap) begin
+            counter  <= '0;   
+            fizz_rem <= '0;   
+            buzz_rem <= '0;
         end else begin
-            if (cycle_cnt == MAXW'(MAX_CYCLES-1)) begin
-                cycle_cnt <= '0;
-                fizz_oh <= FIZZ'(1);
-                buzz_oh <= BUZZ'(1);
-            end else begin
-                cycle_cnt <= cycle_cnt + 1'b1;
-                fizz_oh <= {fizz_oh[FIZZ-2:0], fizz_oh[FIZZ-1]};
-                buzz_oh <= {buzz_oh[BUZZ-2:0], buzz_oh[BUZZ-1]};
-            end
+            counter <= counter + 1'b1;
+
+            if (fizz_rem == '0) fizz_rem <= FIZZ-1;
+            else                fizz_rem <= fizz_rem - 1'b1;
+
+            if (buzz_rem == '0) buzz_rem <= BUZZ-1;
+            else                buzz_rem <= buzz_rem - 1'b1;
         end
     end
-    
-    always_ff @(posedge clk or negedge resetn) begin
-        if (!resetn) begin
-            fizz <= 1'b1;
-            buzz <= 1'b1;
-            fizzbuzz <= 1'b1;
-        end else begin
-            fizz <= fizz_oh[0];
-            buzz <= buzz_oh[0];
-            fizzbuzz <= fizz_oh[0] & buzz_oh[0];
-        end
-    end
+
+    assign fizz     = (!resetn) ? 1'b1 : (fizz_rem == '0);
+    assign buzz     = (!resetn) ? 1'b1 : (buzz_rem == '0);
+    assign fizzbuzz = (!resetn) ? 1'b1 : ((fizz_rem == '0) && (buzz_rem == '0));
 
 endmodule
