@@ -1,1 +1,22 @@
-Please act as a professional Verilog designer. Create a pipelined module that implements a 3-bit up/down counter with a synchronous load and a carry input. The module should have a 3-bit output (Q) that increments or decrements by one on each positive edge of the clock (CLK), depending on the value of the up/down input (UP_DOWN). When the load input is high, the counter should load the value from the 3-bit input (LOAD_VAL) instead of incrementing or decrementing. The carry input (CARRY_IN) should be added to the counter value when the up/down input is high and subtracted when the up/down input is low. Use pipeline structure to achieve this functionality.
+Create a module that implements a 3-bit up/down counter with a synchronous load and a carry input. 
+
+The module should have a 3-bit output (Q) that increments or decrements by one on each positive edge of the clock (CLK), depending on the value of the up/down input (UP_DOWN).
+When the load input is high, the counter should load the value from the 3-bit input (LOAD_VAL) instead of incrementing or decrementing. 
+The carry input (CARRY_IN) should be added to the counter value when the up/down input is high and subtracted when the up/down input is low. 
+
+Inputs: 
+- CLK: Positive-edge–triggered system clock. All state updates occur on the rising edge of this signal.
+- LOAD: Synchronous load enable.
+    - When LOAD = 1, the counter loads LOAD_VAL on the next rising edge of CLK.
+    - When LOAD = 0, normal counting behavior is performed.
+- LOAD_VAL[2:0]: 3-bit value to be synchronously loaded into the counter when LOAD is asserted.
+- UP_DOWN: Direction control input.
+    - UP_DOWN = 1: count up
+    - UP_DOWN = 0: count down
+
+- CARRY_IN: Single-bit carry input used to modify the count operation.
+    - When counting up, CARRY_IN is added to the counter update.
+    - When counting down, CARRY_IN is subtracted from the counter update.
+
+Output: 
+- Q[2:0]: 3-bit registered counter output representing the current counter value.

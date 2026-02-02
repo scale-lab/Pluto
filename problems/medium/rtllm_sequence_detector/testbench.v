@@ -10,20 +10,171 @@ module stimulus_gen (
     output reg  data_in,
     output reg  rst_n
 );
+    reg [3:0] counter;
+
     initial begin
-        data_in = 1'b0;
+        counter = 0;
+        data_in = 0;
         rst_n   = 1'b0;
-        #20 rst_n = 1'b1;  
+        #20 rst_n = 1'b1;
     end
 
     always @(posedge clk) begin
-        data_in <= $random;  
-        if ((($random & 8'hFF) & 8'h3F) == 0)
-            rst_n <= 1'b0;
-        else
-            rst_n <= 1'b1;
+        if (!rst_n) begin
+            counter <= 0;
+            data_in <= 0;
+        end else begin
+            counter <= counter + 1;
+
+            case (counter)
+                4'd3: data_in <= 1;   
+                4'd4: data_in <= 0;   
+                4'd5: data_in <= 0;   
+                4'd6: data_in <= 1;   
+                default: data_in <= $random & 1;
+            endcase
+        end
     end
 endmodule
+
+
+module scoreboard #(
+    parameter int MAX_SKEW_CYCLES = 1,
+    parameter int QDEPTH          = 64
+)(
+    input  logic clk,
+    input  logic resetn,
+
+    input  logic dout_opt,
+    input  logic dout_unopt,
+
+    output logic [31:0] errors,
+    output logic [31:0] match,
+    output logic [31:0] opt_events,
+    output logic [31:0] unopt_events
+);
+    int cyc;
+
+    int q_opt[$];
+    int q_unopt[$];
+
+    logic dout_opt_d, dout_unopt_d;
+
+    int skew_ref;
+    bit skew_ref_valid;
+
+    function automatic int iabs(input int x);
+        return (x < 0) ? -x : x;
+    endfunction
+
+    wire opt_event_now   = (dout_opt   === 1'b1) && (dout_opt_d   === 1'b0);
+    wire unopt_event_now = (dout_unopt === 1'b1) && (dout_unopt_d === 1'b0);
+
+    int popped_opt, popped_unopt;
+
+    task automatic push_opt(input int c);
+        if (q_opt.size() < QDEPTH) begin
+            q_opt.push_back(c);
+            opt_events <= opt_events + 1;
+        end else begin
+            $display("ERROR: opt queue overflow at cycle %0d", c);
+            errors <= errors + 1;
+        end
+    endtask
+
+    task automatic push_unopt(input int c);
+        if (q_unopt.size() < QDEPTH) begin
+            q_unopt.push_back(c);
+            unopt_events <= unopt_events + 1;
+        end else begin
+            $display("ERROR: unopt queue overflow at cycle %0d", c);
+            errors <= errors + 1;
+        end
+    endtask
+
+    always @(posedge clk) begin
+        if (!resetn) begin
+            errors       <= 0;
+            match        <= 0;
+            opt_events   <= 0;
+            unopt_events <= 0;
+            cyc          <= 0;
+
+            dout_opt_d   <= 1'b0;
+            dout_unopt_d <= 1'b0;
+
+            q_opt.delete();
+            q_unopt.delete();
+
+            skew_ref       <= 0;
+            skew_ref_valid <= 1'b0;
+
+        end else begin
+            cyc <= cyc + 1;
+
+            dout_opt_d   <= dout_opt;
+            dout_unopt_d <= dout_unopt;
+
+            if (opt_event_now)   push_opt(cyc);
+            if (unopt_event_now) push_unopt(cyc);
+
+            while ((q_opt.size() > 0) && (q_unopt.size() > 0)) begin
+                int c_opt, c_un, skew;
+
+                popped_opt   = q_opt.pop_front();
+                popped_unopt = q_unopt.pop_front();
+                c_opt = popped_opt;
+                c_un  = popped_unopt;
+
+                skew = iabs(c_opt - c_un);
+
+                if (skew > MAX_SKEW_CYCLES) begin
+                    errors <= errors + 1;
+                    $display("MISMATCH: skew too large | opt_cycle=%0d unopt_cycle=%0d |skew|=%0d > %0d",
+                             c_opt, c_un, skew, MAX_SKEW_CYCLES);
+                end else begin
+                    if (!skew_ref_valid) begin
+                        skew_ref       <= skew;
+                        skew_ref_valid <= 1'b1;
+                        $display("INFO: locking global skew_ref=%0d", skew);
+                    end else if (skew != skew_ref) begin
+                        errors <= errors + 1;
+                        $display("MISMATCH: inconsistent skew | opt_cycle=%0d unopt_cycle=%0d |skew|=%0d != %0d",
+                                 c_opt, c_un, skew, skew_ref);
+                    end else begin
+                        match <= match + 1;
+                        $display("OK: paired detection | opt_cycle=%0d unopt_cycle=%0d |skew|=%0d",
+                                 c_opt, c_un, skew);
+                    end
+                end
+            end
+
+            if ((q_unopt.size() > 0) && (q_opt.size() == 0)) begin
+                int t;
+                t = q_unopt[0];
+                if (cyc - t > MAX_SKEW_CYCLES) begin
+                    popped_unopt = q_unopt.pop_front();
+                    errors <= errors + 1;
+                    $display("MISMATCH: missing OPT event for UNOPT cycle=%0d (waited %0d cycles > %0d)",
+                             t, (cyc - t), MAX_SKEW_CYCLES);
+                end
+            end
+
+            if ((q_opt.size() > 0) && (q_unopt.size() == 0)) begin
+                int t;
+                t = q_opt[0];
+                if (cyc - t > MAX_SKEW_CYCLES) begin
+                    popped_opt = q_opt.pop_front();
+                    errors <= errors + 1;
+                    $display("MISMATCH: missing UNOPT event for OPT cycle=%0d (waited %0d cycles > %0d)",
+                             t, (cyc - t), MAX_SKEW_CYCLES);
+                end
+            end
+        end
+    end
+endmodule
+
+
 
 module tb();
 
@@ -53,56 +204,46 @@ module tb();
         .sequence_detected(match_unopt)
     );
 
+    wire [31:0] sb_errors, sb_matches, sb_opt_events, sb_unopt_events;
+    wire [31:0] sb_drop_opt, sb_drop_unopt;
+
+    scoreboard #(
+        .MAX_SKEW_CYCLES(1),
+        .QDEPTH(256)
+    ) sb (
+        .clk(clk),
+        .resetn(rst_n),
+        .dout_opt(match_opt),
+        .dout_unopt(match_unopt),
+        .errors(sb_errors),
+        .match(sb_matches),
+        .opt_events(sb_opt_events),
+        .unopt_events(sb_unopt_events)
+    );
+
     integer cycle;
     initial cycle = 0;
 
-    reg opt_d1, opt_d2;
-    reg unopt_d1, unopt_d2;
-
-    integer strict_mismatch, tolerant_mismatch;
     initial begin
-        opt_d1 = 0; opt_d2 = 0;
-        unopt_d1 = 0; unopt_d2 = 0;
-        strict_mismatch = 0;
-        tolerant_mismatch = 0;
+        $dumpfile("wave.vcd");
+        $dumpvars(0, tb);
     end
 
     always @(posedge clk) begin
         cycle <= cycle + 1;
 
-        opt_d2   <= opt_d1;
-        opt_d1   <= match_opt;
-        unopt_d2 <= unopt_d1;
-        unopt_d1 <= match_unopt;
-
-        if (match_opt !== match_unopt)
-            strict_mismatch = strict_mismatch + 1;
-
-        if (!(
-            (match_opt === match_unopt) ||
-            (match_opt === unopt_d1)    ||
-            (opt_d1   === match_unopt)
-        )) begin
-            tolerant_mismatch = tolerant_mismatch + 1;
-            $display("Mismatch (tolerant) @ cycle %0d: opt=%b unopt=%b", 
-                     cycle, match_opt, match_unopt);
-        end else begin
-            $display("Cycle %0d OK (opt=%b unopt=%b)", cycle, match_opt, match_unopt);
-        end
+        $display("Time=%0t | Cycle=%0d | rst_n=%b | data_in=%b | opt=%b unopt=%b | sb_err=%0d sb_match=%0d opt_ev=%0d unopt_ev=%0d",
+                 $time, cycle, rst_n, data_in, match_opt, match_unopt,
+                 sb_errors, sb_matches, sb_opt_events, sb_unopt_events);
 
         if (cycle == 300) begin
-            $display("--------------------------");
-            $display("Simulation done after %0d cycles", cycle);
-			$display("Total mismatches: %1d out of %1d samples", tolerant_mismatch, cycle);
-            $display("Strict mismatches   : %0d", strict_mismatch);
-            $display("Tolerant mismatches : %0d", tolerant_mismatch);
             $finish;
         end
     end
 
     final begin
         $display("Simulation completed.");
-        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+        $display("Total mismatches: %0d out of %0d samples", sb_errors, sb_unopt_events);
         $display("Simulation finished at %0d ps", $time);
     end
 

@@ -14,5 +14,7 @@ Input and Output Signals
 clk - Clock signal
 resetn - Synchronous reset-low signal
 out - Current Fibonacci number
+valid — Indicates when out is a new Fibonacci value
 Output signals during reset
 out - 1 when resetn is active (the first 1 of the Fibonacci sequence)
+valid - 0 when resetn is active

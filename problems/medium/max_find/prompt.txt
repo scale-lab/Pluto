@@ -1,7 +1,14 @@
-Implement a pipelined module to find the maximum value in a stream of 8-bit integers over 4 clock cycles, so it takes four 8-bit inputs. Use a 2-stage pipeline for comparison and selection.
+Implement a hardware module that computes the maximum of four 8-bit unsigned input values (x0, x1, x2, x3) and produces a registered 8-bit output max_value.
 
 Input and Output Signals:
-clk - Primary system clock signal (positive edge triggered for synchronous pipeline operation, frequency-independent design)
-rst - Synchronous reset signal (active high logic, forces deterministic initialization of all pipeline stages)
+clk: Primary system clock (positive-edge triggered).
+rst: Synchronous active-high reset; must deterministically initialize internal state and outputs.
 x0, x1, x2, x3 - Four independent 8-bit unsigned input values for parallel maximum detection (operational range: 0 to 255 each)
-max_value - Registered 8-bit unsigned output representing the maximum value among the four inputs (2 clock cycle latency, continuous throughput)
+max_value - Registered 8-bit unsigned output representing the maximum value among the four inputs 
+
+Reset Requirements
+
+When rst=1 at a rising clock edge:
+max_value must be set to a deterministic value (e.g., 8'd0).
+Any internal pipeline/state registers must also be deterministically initialized.
+After reset is deasserted, normal streaming operation begins.

@@ -173,16 +173,6 @@ module tb();
 
                 VECTOR_DONE: begin
                     if (test_vector >= TOTAL_VECTORS) begin
-                        $display("=====================================");
-                        $display("Simulation completed.");
-                        $display("Total test vectors: %0d", TOTAL_VECTORS);
-                        $display("Failed vectors (timeouts/mismatches): %0d", errors);
-                        $display("Total mismatches: %0d out of %0d samples", errors, TOTAL_VECTORS);
-                        $display("Success rate: %0.1f%%",
-                                 (TOTAL_VECTORS - errors) * 100.0 / TOTAL_VECTORS);
-                        $display("Total simulation cycles: %0d", total_cycles);
-                        $display("Simulation finished at %0d ps", $time);
-                        $display("=====================================");
                         $finish;
                     end
                 end
@@ -192,15 +182,13 @@ module tb();
 
     initial begin
         #10000000
-        $display("GLOBAL TIMEOUT - Simulation took too long");
-        $display("Completed %0d out of %0d vectors", test_vector, TOTAL_VECTORS);
-        $display("Failed vectors: %0d", errors);
+        $display("TIMEOUT");
         $finish();
     end
 
     final begin
         $display("Simulation completed.");
-        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+        $display("Total mismatches: %0d out of %0d samples", errors, TOTAL_VECTORS);
         $display("Simulation finished at %0d ps", $time);
     end
 

@@ -32,7 +32,7 @@ module opt_model #(
     wire coll_wr1 = wen1 & ren1 & addr_eq(wad1, rad1);  
     wire coll_wr2 = wen1 & ren2 & addr_eq(wad1, rad2);
     
-    always @(posedge clk or negedge resetn) begin
+    always @(posedge clk) begin
         if (!resetn) begin
             dout1 <= '0;
             dout2 <= '0;

@@ -318,7 +318,7 @@ module tb();
 
     final begin
         $display("Simulation completed.");
-        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+        $display("Total mismatches: %0d out of %0d samples", errors, TOTAL_OPS);
         $display("Simulation finished at %0d ps", $time);
     end
 

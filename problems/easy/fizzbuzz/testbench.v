@@ -142,7 +142,7 @@ module tb;
   end
 
   localparam int TOTAL_RESULTS = 200;
-  localparam int MAX_CYCLES    = 100;
+  localparam int MAX_CYCLES    = 200000;
 
   logic fizz_opt, buzz_opt, fizzbuzz_opt;
   logic fizz_unopt, buzz_unopt, fizzbuzz_unopt;

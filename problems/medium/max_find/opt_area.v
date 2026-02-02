@@ -9,22 +9,13 @@ module opt_model (
     output reg [7:0] max_value
 );
 
-    reg [7:0] stage1_result;
-    
-    always @(posedge clk ) begin
-        if (rst)
-            stage1_result <= 8'd0;
-        else
-            stage1_result <= ((x0 > x1) ? x0 : x1) > ((x2 > x3) ? x2 : x3) ? 
-                              ((x0 > x1) ? x0 : x1) : 
-                              ((x2 > x3) ? x2 : x3);
-    end
-
-    always @(posedge clk ) begin
+    always @(posedge clk) begin
         if (rst)
             max_value <= 8'd0;
         else
-            max_value <= stage1_result;
+            max_value <= ((x0 > x1) ? x0 : x1) > ((x2 > x3) ? x2 : x3) ? 
+                              ((x0 > x1) ? x0 : x1) : 
+                              ((x2 > x3) ? x2 : x3);
     end
 
 endmodule

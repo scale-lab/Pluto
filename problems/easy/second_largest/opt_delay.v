@@ -16,31 +16,32 @@ module opt_model #(
   logic [DATA_WIDTH-1:0] second_max;
   logic                  have_second;
 
-  wire din_gt_max    = (din > max_value);       
-  wire din_gt_second = (din > second_max);       
-  wire din_eq_max    = ~|(din ^ max_value);
+  wire din_ge_max = (din >= max_value);
+  wire din_gt_second = (din > second_max);
 
   always_ff @(posedge clk) begin
     if (!resetn) begin
       max_value   <= '0;
       second_max  <= '0;
       have_second <= 1'b0;
+      dout        <= '0;
     end else begin
-      if (din_gt_max) begin
+      dout <= have_second ? second_max : '0;
+
+      if (din_ge_max) begin
         second_max  <= max_value;
         max_value   <= din;
         have_second <= 1'b1;
-      end else begin
-      
-        if ((have_second && din_gt_second) ||
-            (!have_second && !din_eq_max)) begin
-          second_max  <= din;
-          have_second <= 1'b1;
-        end
+        dout <= max_value;  
+      end else if (!have_second) begin
+        second_max  <= din;
+        have_second <= 1'b1;
+        dout        <= din;
+      end else if (din_gt_second) begin
+        second_max  <= din;
+        dout        <= din;
       end
     end
   end
-
-  assign dout = second_max;
 
 endmodule

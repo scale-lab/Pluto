@@ -14,7 +14,7 @@ When the reset-low signal (resetn) goes to 0, the Gray code sequence should rest
 Input and Output Signals
 
 clk - Clock signal
-resetn - reset-low signal
+resetn - synchronous reset-low signal
 out - 8-bit Gray code counter value [7:0]
 
 Output signals during reset

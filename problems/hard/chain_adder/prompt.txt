@@ -1,0 +1,29 @@
+Design a Verilog module that computes a weighted sum-of-products over 8 signed inputs:
+
+y = 1*x0 + 3*x1 + 5*x2 + 7*x3 + 9*x4 + 11*x5 + 13*x6 + 15*x7
+
+where each xi is a signed 16-bit integer and y is a signed 32-bit integer. 
+
+Input and Output Signals:
+
+clk      - Primary system clock (positive-edge triggered for synchronous operation, frequency-independent design)
+rst_n    - Asynchronous active-low reset (forces deterministic initialization of internal state and outputs)
+in_valid - Input-valid strobe; when asserted high for a cycle, x_flat must be sampled as one input vector
+x_flat   - Packed signed input vector containing 8 lanes of 16-bit signed values:
+           x_flat[16*0 +: 16] = x0
+           x_flat[16*1 +: 16] = x1
+           x_flat[16*2 +: 16] = x2
+           x_flat[16*3 +: 16] = x3
+           x_flat[16*4 +: 16] = x4
+           x_flat[16*5 +: 16] = x5
+           x_flat[16*6 +: 16] = x6
+           x_flat[16*7 +: 16] = x7
+out_valid - Output-valid strobe; asserted high for one cycle when y corresponds to a previously accepted input vector
+y        - Registered signed 32-bit output result for the weighted sum (full precision; must not overflow for 16-bit inputs)
+
+Functional Requirements:
+
+1) When in_valid=1 on a rising clock edge, the module must accept the input vector (x0..x7) and eventually produce exactly one output y for that vector.
+2) out_valid must pulse high exactly when y is valid for a previously accepted vector. The internal latency between in_valid and out_valid may be 1 cycle or more (variable allowed), but ordering must be preserved (FIFO order).
+3) When in_valid=0, the module must not accept a new input vector; out_valid behavior must remain correct for any in-flight computations.
+4) On reset assertion (rst_n=0), the module must deterministically reset out_valid to 0 and initialize y to a known value (e.g., 0), and it must clear any internal pipeline/state such that no stale outputs are produced after reset deassertion.

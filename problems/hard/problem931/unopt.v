@@ -31,9 +31,9 @@ always @(posedge CLK) begin
         Q <= LOAD_VAL;
     end else begin
         if (UP_DOWN) begin
-            Q <= Q_reg1 + CARRY_IN;
+            Q <= Q_reg1 + CARRY_IN + 3'b001;
         end else begin
-            Q <= Q_reg1 - CARRY_IN;
+            Q <= Q_reg1 - CARRY_IN - 3'b001;
         end
     end
 end

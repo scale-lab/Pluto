@@ -8,7 +8,8 @@ module opt_model #(
 ) (
     input  wire                   clk,
     input  wire                   resetn,  
-    output logic [DATA_WIDTH-1:0] out      
+    output logic [DATA_WIDTH-1:0] out,
+    output logic                  valid
 );
     logic [DATA_WIDTH-1:0] a;
 
@@ -19,9 +20,11 @@ module opt_model #(
         if (!resetn) begin
             a   <= 'd0;    
             out <= 'd1;   
+            valid <= 1'b0;
         end else begin
             a   <= out;   
             out <= next;  
+            valid <= 1'b1;
         end
     end
 endmodule

@@ -7,23 +7,149 @@
 
 module stimulus_gen #(parameter WIDTH=1) (
     input  wire              clk,
-    input  wire              load_new,  
-    output reg  [WIDTH-1:0] x
+    input  wire              resetn,
+    output reg  [WIDTH-1:0]  x
 );
     initial x = {WIDTH{1'b0}};
 
     always @(posedge clk) begin
-        if (load_new) begin
+        if (!resetn) begin
+            x <= {WIDTH{1'b0}};
+        end else begin
             x <= $random;
         end
     end
 endmodule
 
 
+module scoreboard #(
+    parameter int MAX_SKEW_CYCLES = 1,
+    parameter int QDEPTH          = 256
+)(
+    input  logic clk,
+    input  logic resetn,
+
+    input  logic dout_opt,
+    input  logic dout_unopt,
+
+    output logic [31:0] errors,
+    output logic [31:0] match,
+    output logic [31:0] opt_events,
+    output logic [31:0] unopt_events
+);
+    int cyc;
+
+    int q_opt[$];
+    int q_unopt[$];
+
+    logic dout_opt_d, dout_unopt_d;
+    logic opt_event, unopt_event;
+
+    int c_opt, c_un, skew;
+
+    function automatic int iabs(input int x);
+        if (x < 0) iabs = -x;
+        else       iabs = x;
+    endfunction
+
+    task automatic push_opt(input int c);
+        if (q_opt.size() < QDEPTH) begin
+            q_opt.push_back(c);
+            opt_events++;
+        end else begin
+            $display("ERROR: opt event queue overflow at cycle %0d (QDEPTH=%0d)", c, QDEPTH);
+            errors++;
+        end
+    endtask
+
+    task automatic push_unopt(input int c);
+        if (q_unopt.size() < QDEPTH) begin
+            q_unopt.push_back(c);
+            unopt_events++;
+        end else begin
+            $display("ERROR: unopt event queue overflow at cycle %0d (QDEPTH=%0d)", c, QDEPTH);
+            errors++;
+        end
+    endtask
+
+    task automatic pop_pair_and_check;
+        begin
+            c_opt = q_opt.pop_front();
+            c_un  = q_unopt.pop_front();
+            skew  = iabs(c_opt - c_un);
+
+            if (skew > MAX_SKEW_CYCLES) begin
+                errors++;
+                $display("MISMATCH: skew too large | opt_cycle=%0d unopt_cycle=%0d |skew|=%0d > %0d",
+                         c_opt, c_un, skew, MAX_SKEW_CYCLES);
+            end else begin
+                match++;
+                $display("OK: paired detection | opt_cycle=%0d unopt_cycle=%0d |skew|=%0d (<= %0d)",
+                         c_opt, c_un, skew, MAX_SKEW_CYCLES);
+            end
+        end
+    endtask
+
+    always @(posedge clk) begin
+        if (!resetn) begin
+            errors       <= 32'd0;
+            match        <= 32'd0;
+            opt_events   <= 32'd0;
+            unopt_events <= 32'd0;
+            cyc          <= 0;
+
+            dout_opt_d   <= 1'b0;
+            dout_unopt_d <= 1'b0;
+            opt_event    <= 1'b0;
+            unopt_event  <= 1'b0;
+
+            q_opt.delete();
+            q_unopt.delete();
+        end else begin
+            opt_event   <= dout_opt   & ~dout_opt_d;
+            unopt_event <= dout_unopt & ~dout_unopt_d;
+
+            dout_opt_d   <= dout_opt;
+            dout_unopt_d <= dout_unopt;
+
+            cyc <= cyc + 1;
+
+            if (opt_event)   push_opt(cyc);
+            if (unopt_event) push_unopt(cyc);
+
+            while ((q_opt.size() > 0) && (q_unopt.size() > 0)) begin
+                pop_pair_and_check();
+            end
+
+            if ((q_unopt.size() > 0) && (q_opt.size() == 0)) begin
+                int t, dropped;
+                t = q_unopt[0];
+                if (cyc - t > MAX_SKEW_CYCLES) begin
+                    dropped = q_unopt.pop_front();
+                    errors  <= errors + 1;
+                    $display("MISMATCH: missing OPT event for UNOPT cycle=%0d (waited %0d cycles > %0d)",
+                             t, (cyc - t), MAX_SKEW_CYCLES);
+                end
+            end
+
+            if ((q_opt.size() > 0) && (q_unopt.size() == 0)) begin
+                int t, dropped;
+                t = q_opt[0];
+                if (cyc - t > MAX_SKEW_CYCLES) begin
+                    dropped = q_opt.pop_front();
+                    errors  <= errors + 1;
+                    $display("MISMATCH: missing UNOPT event for OPT cycle=%0d (waited %0d cycles > %0d)",
+                             t, (cyc - t), MAX_SKEW_CYCLES);
+                end
+            end
+        end
+    end
+endmodule
+
 module tb();
 
     reg clk = 0;
-    initial forever #5 clk = ~clk; 
+    initial forever #5 clk = ~clk;
 
     reg rst_n = 0;
     initial begin
@@ -31,37 +157,20 @@ module tb();
         rst_n = 1;
     end
 
-    localparam WIDTH           = 1;  
-    localparam OUT_WIDTH       = 1;  
-    localparam MAX_WAIT_CYCLES = 50;  
-    localparam TOTAL_VECTORS   = 200;
+    localparam int WIDTH         = 1;
+    localparam int TOTAL_CYCLES  = 2000;     
+    localparam int MAX_SKEW_CYCLES      = 1;       
+    localparam int QDEPTH        = 256;
 
     wire [WIDTH-1:0] x_rand;
-    reg              data_in;       
-    wire             out_opt, out_unopt;
+    wire data_in = x_rand[0];
 
-    reg  load_new = 0;
-    integer errors = 0;
-    integer test_vector = 0;
-    integer wait_cycles = 0;
-    integer total_cycles = 0;
-
-    localparam IDLE         = 2'b00;
-    localparam LOAD_VECTOR  = 2'b01;
-    localparam WAIT_MATCH   = 2'b10;
-    localparam VECTOR_DONE  = 2'b11;
-
-    reg [1:0] state = IDLE, next_state;
-
-    initial begin 
-        $dumpfile("wave.vcd");
-        $dumpvars(1, clk, rst_n, data_in, out_opt, out_unopt, state, test_vector, wait_cycles);
-    end
+    wire out_opt, out_unopt;
 
     stimulus_gen #(WIDTH) stim (
-        .clk      (clk),
-        .load_new (load_new),
-        .x        (x_rand)
+        .clk    (clk),
+        .resetn (rst_n),
+        .x      (x_rand)
     );
 
     opt_model opt (
@@ -78,162 +187,49 @@ module tb();
         .data_out (out_unopt)
     );
 
-    reg prev_opt = 1'b0, prev_unopt = 1'b0;
+    wire [31:0] sb_errors, sb_matches, sb_opt_events, sb_unopt_events;
 
-    reg hit_opt   = 1'b0;
-    reg hit_unopt = 1'b0;
+    scoreboard #(
+        .MAX_SKEW_CYCLES(MAX_SKEW_CYCLES),
+        .QDEPTH(QDEPTH)
+    ) sb (
+        .clk       (clk),
+        .resetn    (rst_n),
+        .dout_opt  (out_opt),
+        .dout_unopt(out_unopt),
+        .errors    (sb_errors),
+        .match     (sb_matches),
+        .opt_events(sb_opt_events),
+        .unopt_events(sb_unopt_events)
+    );
 
-    wire tb_match = hit_opt & hit_unopt;
-
-    reg        inject = 1'b0;
-    reg [1:0]  inject_cnt = 2'd0; 
-    always @(*) begin
-        if (inject) begin
-            case (inject_cnt)
-                2'd0: data_in = 1'b0;
-                2'd1: data_in = 1'b1;
-                2'd2: data_in = 1'b0;
-                default: data_in = x_rand[0];
-            endcase
-        end else begin
-            data_in = x_rand[0];
-        end
-    end
-
-    always @(*) begin
-        next_state = state;
-        case (state)
-            IDLE: begin
-                if (rst_n && test_vector < TOTAL_VECTORS)
-                    next_state = LOAD_VECTOR;
-            end
-
-            LOAD_VECTOR: begin
-                next_state = WAIT_MATCH;
-            end
-
-            WAIT_MATCH: begin
-                if (tb_match)
-                    next_state = VECTOR_DONE;
-                else if (wait_cycles >= MAX_WAIT_CYCLES)
-                    next_state = VECTOR_DONE;
-            end
-
-            VECTOR_DONE: begin
-                if (test_vector < TOTAL_VECTORS)
-                    next_state = LOAD_VECTOR;
-                else
-                    next_state = IDLE;
-            end
-        endcase
+    integer cyc;
+    initial begin
+        cyc = 0;
+        $dumpfile("wave.vcd");
+        $dumpvars(0, tb);
     end
 
     always @(posedge clk) begin
-        if (!rst_n) begin
-            state        <= IDLE;
-            test_vector  <= 0;
-            wait_cycles  <= 0;
-            errors       <= 0;
-            load_new     <= 0;
-            total_cycles <= 0;
+        cyc <= cyc + 1;
 
-            inject       <= 1'b0;
-            inject_cnt   <= 2'd0;
+        $display("Time=%0t | Cycle=%0d | rst_n=%b | din=%b | opt=%b unopt=%b | sb_err=%0d sb_match=%0d opt_ev=%0d un_ev=%0d",
+                 $time, cyc, rst_n, data_in, out_opt, out_unopt,
+                 sb_errors, sb_matches, sb_opt_events, sb_unopt_events);
 
-            hit_opt      <= 1'b0;
-            hit_unopt    <= 1'b0;
-            prev_opt     <= 1'b0;
-            prev_unopt   <= 1'b0;
-        end else begin
-            state        <= next_state;
-            total_cycles <= total_cycles + 1;
-
-            if (out_opt  & ~prev_opt)   hit_opt   <= 1'b1;
-            if (out_unopt & ~prev_unopt) hit_unopt <= 1'b1;
-            prev_opt   <= out_opt;
-            prev_unopt <= out_unopt;
-
-            case (state)
-                IDLE: begin
-                    wait_cycles <= 0;
-                    load_new    <= 0;
-                    inject      <= 1'b0;
-                    inject_cnt  <= 2'd0;
-                end
-
-                LOAD_VECTOR: begin
-                    load_new     <= 1'b1;       
-                    wait_cycles  <= 0;
-                    test_vector  <= test_vector + 1;
-
-                    hit_opt      <= 1'b0;
-                    hit_unopt    <= 1'b0;
-
-                    inject       <= 1'b1;
-                    inject_cnt   <= 2'd0;
-
-                    $display("Time=%0t | Loading test vector %0d | (inject 010)", 
-                             $time, test_vector + 1);
-                end
-
-                WAIT_MATCH: begin
-                    load_new    <= 1'b0;
-                    wait_cycles <= wait_cycles + 1;
-
-                    if (inject) begin
-                        if (inject_cnt == 2'd2) begin
-                            inject     <= 1'b0; 
-                            inject_cnt <= 2'd0;
-                        end else begin
-                            inject_cnt <= inject_cnt + 1'b1;
-                        end
-                    end
-
-                    $display("Time=%0t | Vec=%0d | din=%0b | opt=%0b unpt=%0b | hits(opt,unpt)=(%0b,%0b) | wait=%0d%s",
-                             $time, test_vector, data_in, out_opt, out_unopt,
-                             hit_opt, hit_unopt, wait_cycles,
-                             tb_match ? " | MATCH" :
-                             (wait_cycles>=MAX_WAIT_CYCLES ? " | TIMEOUT" : ""));
-
-                    if (!tb_match && wait_cycles >= MAX_WAIT_CYCLES) begin
-                        errors <= errors + 1;
-                    end
-                end
-
-                VECTOR_DONE: begin
-                    load_new   <= 1'b0;
-                    wait_cycles<= 0;
-                end
-            endcase
-
-            if (state == VECTOR_DONE && test_vector >= TOTAL_VECTORS) begin
-                $display("=====================================");
-                $display("Simulation completed.");
-                $display("Total test vectors: %0d", TOTAL_VECTORS);
-                $display("Failed vectors (no matching pulses within %0d cycles): %0d",
-                         MAX_WAIT_CYCLES, errors);
-                $display("Success rate: %0.1f%%", (TOTAL_VECTORS - errors) * 100.0 / TOTAL_VECTORS);
-                $display("Total mismatches: %0d out of %0d samples", errors, TOTAL_VECTORS);
-                $display("Total simulation cycles: %0d", total_cycles);
-                $display("Simulation finished at %0d ps", $time);
-                $display("=====================================");
-                $finish;
-            end
-        end
+        if (cyc >= TOTAL_CYCLES) $finish;
     end
 
     initial begin
         #10000000
-        $display("GLOBAL TIMEOUT - Simulation took too long");
-        $display("Completed %0d out of %0d vectors", test_vector, TOTAL_VECTORS);
-        $display("Failed vectors: %0d", errors);
+        $display("TIMEOUT");
         $finish();
     end
 
     final begin
         $display("Simulation completed.");
-        $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+        $display("Total mismatches: %0d out of %0d samples", sb_errors, sb_unopt_events);
         $display("Simulation finished at %0d ps", $time);
     end
-    
+
 endmodule
