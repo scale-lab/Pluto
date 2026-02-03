@@ -17,6 +17,3 @@ Two counters, cnt1 and cnt2, are used for tracking the rising and falling edges 
 Two separate clock dividers, clk_div1 and clk_div2, are used for positive and negative edges of the clock, respectively. These are toggled when the counters reach half of NUM_DIV.
 The final divided clock output, clk_div, is derived by logically OR-ing clk_div1 and clk_div2 to account for both clock edges.
 The active low reset signal rst_n initializes the counters and the clock divider outputs.
-
-
-Give me the complete code.

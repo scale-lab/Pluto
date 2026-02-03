@@ -30,5 +30,3 @@ Implementation:
 
 4. Overflow Handling:
     - Overflow is managed internally by observing the MSB to ensure the result fits within the N-bit range.
-
-Give me the complete code.

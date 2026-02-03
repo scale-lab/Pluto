@@ -17,5 +17,3 @@ Multiplication: The module performs multiplication of A and B using the shift-an
 Shifting: After each addition, the multiplicand is logically shifted left by one bit to prepare for the next addition, simulating the traditional multiplication process.
 
 The final product is stored in the output port, which is 16 bits wide to accommodate the maximum possible product of two 8-bit numbers.
-
-Give me the complete code.

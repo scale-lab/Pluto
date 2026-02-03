@@ -31,5 +31,3 @@ Handling Zero:
 
 Precision: 
     The fixed-point precision is defined by the parameters Q (fractional bits) and N (total bits). This ensures that the subtraction is performed accurately while maintaining the necessary precision for both integer and fractional parts.
-
-Give me the complete code.

@@ -9,5 +9,3 @@ Input ports:
 Output ports:
     result: 16-bit quotient.
     odd: 16-bit remainder.
-
-Give me the complete code.

@@ -20,6 +20,4 @@ Comparison Logic: The module compares the two 4-bit binary numbers A and B using
 
 Output Encoding: The outputs (A_greater, A_equal, A_less) are mutually exclusive, ensuring only one of the three outputs is high (1) at any given time.
 
-Give me the complete code.
-
  

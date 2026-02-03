@@ -18,5 +18,3 @@ Implementation:
 
 Counter:
     - The counter is a 4-bit register (`cnt`) that tracks the number of clock cycles.
-
-Give me the complete code.

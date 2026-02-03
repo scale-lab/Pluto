@@ -32,5 +32,3 @@ When the shift count register (i) is 0, the multiplicand (ain) and multiplier (b
 For shift counts greater than 0 and less than 17, if the bit at position i-1 in the multiplicand register (areg) is high, the product register (yout_r) accumulates the shifted value of the multiplier register (breg) by shifting it left by i-1 positions and appending zeros at the least significant bit positions.
 Output assignment:
 The product output (yout) is assigned the value of the product register (yout_r).
-
-Give me the complete code.

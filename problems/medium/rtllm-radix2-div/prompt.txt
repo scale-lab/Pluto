@@ -32,5 +32,3 @@ Updates SR by shifting left and inserting the carry-out.
 
 Result Validity:
 res_valid is managed based on the reset signal, the counter, and whether the result has been consumed.
-
-Give me the complete code.

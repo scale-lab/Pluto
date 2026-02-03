@@ -16,5 +16,3 @@ Overflow Detection: The module checks for overflow conditions by examining the s
 - Negative overflow occurs when a negative number (A) is subtracted by a positive number (B) and the result is positive.
 
 The overflow flag is set to 1 if an overflow condition is detected; otherwise, it is set to 0.
-
-Give me the complete code.

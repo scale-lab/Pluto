@@ -12,5 +12,3 @@ Output ports:
 
 Implementation:
 The top module adder_32bit consists of several instances of the 16 bit CLA block you design.
-
-Give me the complete code.

@@ -24,5 +24,3 @@ CLK_1 generation:
 On every positive edge of CLK_in or RST, if RST is active, CLK_1 is set to 0, and the counter cnt_100 is reset to 0.
 If the counter cnt_100 reaches a value of 49, CLK_1 is toggled by inverting its current value, and the counter cnt_100 is reset to 0.
 Otherwise, the counter cnt_100 is incremented by 1.
-
-Give me the complete code.

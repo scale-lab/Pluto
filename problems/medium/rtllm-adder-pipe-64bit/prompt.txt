@@ -18,5 +18,3 @@ Implementation:
 The module includes several registers to enable the pipeline stages and synchronize the input enable signal (i_en). These registers are controlled by the clock (clk) and reset (rst_n) signals.
 The sum values for each pipeline stage are calculated by adding the corresponding input operands and carry signals.
 The output enable signal (o_en) is updated based on the pipeline stages and synchronized with the clock (clk) and reset (rst_n) signals.
-
-Give me the complete code.

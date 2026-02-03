@@ -13,5 +13,3 @@ Output ports:
 
 Implementation:
 In the adder_16bit module, you need to design a small bit-width adder(8-bit adder), which will be instantiated multiple times.
-
-Give me the complete code.
