@@ -14,19 +14,18 @@ from datasets import load_dataset
 
 
 def main():
-
     access_token = os.getenv('HF_ACCESS_TOKEN')
     login(token=access_token)
 
     api = HfApi(token=access_token)
-
-    api.upload_folder(
+    api.upload_file(
+        path_or_fileobj="core/data/problemstb0.2.jsonl",   
+        path_in_repo="problemstb0.2.json",           
         repo_id="scale-lab/Pluto",
-        folder_path="eval/evaluation_set/",
         repo_type="dataset"
     )
- 
-    dataset = load_dataset("scale-lab/Pluto", data_files="met_merged.jsonl", token=access_token)
+
+    dataset = load_dataset("scale-lab/Pluto", token=access_token)
     print(len(dataset))
     print(dataset)
 

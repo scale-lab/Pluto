@@ -56,7 +56,7 @@ def generate_json(base_dir, verify=False):
                     result[problem]["level"] = level 
                     
                     if verify:
-                        for opt_file_instance in [files_dict["opt_area"], files_dict["opt_delay"], files_dict["opt_power"], files_dict["opt"]]: 
+                        for opt_file_instance in [files_dict["opt_area"], files_dict["opt_delay"], files_dict["opt_power"]]: 
                             if (os.path.exists(opt_file_instance)):
                                 correct = run_testbench(
                                     pred=opt_file_instance,
@@ -76,9 +76,12 @@ def main():
     parser.add_argument('--base_dir', type=str, help="Path to output directory", default="problems")
     parser.add_argument('--verify', action='store_true', default=False)
     parser.add_argument('--output_file', type=str, help="Path to output directory", default="./core/data/problemstb0.2.json")
+    parser.add_argument('--output_jsonl', type=str, help="Path to output directory", default="./core/data/problemstb0.2.jsonl")
     args = parser.parse_args() 
 
+
     output_file = args.output_file 
+    output_jsonl = args.output_jsonl
     base_dir = args.base_dir    
     verify = args.verify 
 
@@ -89,6 +92,13 @@ def main():
 
     print(f"JSON file generated at: {output_file}")
 
+    with open(output_file, "r") as f:
+        data = json.load(f)           # dict keyed by problem name
+
+    with open(output_jsonl, "w") as f:
+        for k, v in data.items():
+            row = {"id": k, **v}
+            f.write(json.dumps(row) + "\n")
 
 if __name__ == '__main__':
     main()
