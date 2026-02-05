@@ -1,43 +1,38 @@
+// Copyright (c) 2025, Pluto Benchmark, SCALE Lab, Brown University
+// All rights reserved.
+//
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree.
 module opt_model (
-    input  wire       CLK,
-    input  wire       LOAD,
-    input  wire [2:0] LOAD_VAL,
-    input  wire       UP_DOWN,
-    input  wire       CARRY_IN,
-    output reg  [2:0] Q
+    input        CLK,
+    input        RST_N,
+    input        LOAD,
+    input  [2:0] LOAD_VAL,
+    input        UP_DOWN,
+    input        CARRY_IN,
+    output reg [2:0] Q
 );
-    reg [2:0] q_s0;
-    reg       load_s0, updn_s0, cin_s0;
-    reg [2:0] load_val_s0;
 
-    always @(posedge CLK) begin
-        q_s0        <= Q;         
-        load_s0     <= LOAD;
-        updn_s0     <= UP_DOWN;
-        cin_s0      <= CARRY_IN;
-        load_val_s0 <= LOAD_VAL;
+    reg [2:0] next_Q;
+
+    always @(*) begin
+        if (LOAD) begin
+            next_Q = LOAD_VAL;
+        end else if (UP_DOWN) begin
+            next_Q = Q + 3'b001 + {2'b00, CARRY_IN};
+        end else begin
+            next_Q = Q - 3'b001 - {2'b00, CARRY_IN};
+        end
     end
 
-    wire [2:0] delta_s1 = 3'b001 + {2'b00, cin_s0}; 
+    wire ce = (next_Q != Q); 
 
-    reg [2:0] inc_s1, dec_s1;
-    reg       load_s1, updn_s1;
-    reg [2:0] load_val_s1;
-
-    always @(posedge CLK) begin
-        inc_s1      <= q_s0 + delta_s1;
-        dec_s1      <= q_s0 - delta_s1;
-        load_s1     <= load_s0;
-        updn_s1     <= updn_s0;
-        load_val_s1 <= load_val_s0;
+    always @(posedge CLK or negedge RST_N) begin
+        if (!RST_N) begin
+            Q <= 3'b000;
+        end else if (ce) begin
+            Q <= next_Q;
+        end
     end
 
-    wire [2:0] nxt_s2 = updn_s1 ? inc_s1 : dec_s1;
-
-    always @(posedge CLK) begin
-        if (load_s1)
-            Q <= load_val_s1;
-        else
-            Q <= nxt_s2;
-    end
 endmodule

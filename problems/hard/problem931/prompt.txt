@@ -6,6 +6,9 @@ The carry input (CARRY_IN) should be added to the counter value when the up/down
 
 Inputs: 
 - CLK: Positive-edge–triggered system clock. All state updates occur on the rising edge of this signal.
+- RST_N: Active-low asynchronous reset. 
+    -When RST_N = 0, the counter is immediately reset to 3'b000, regardless of the clock.
+    -When RST_N = 1, normal operation resumes, and all state updates occur on the rising edge of CLK.
 - LOAD: Synchronous load enable.
     - When LOAD = 1, the counter loads LOAD_VAL on the next rising edge of CLK.
     - When LOAD = 0, normal counting behavior is performed.

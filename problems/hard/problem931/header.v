@@ -5,6 +5,7 @@
 // LICENSE file in the root directory of this source tree.
 module opt_model (
     input  wire       CLK,
+    input  wire       RST_N,
     input  wire       LOAD,
     input  wire [2:0] LOAD_VAL,
     input  wire       UP_DOWN,

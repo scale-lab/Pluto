@@ -5,6 +5,7 @@
 // LICENSE file in the root directory of this source tree.
 module opt_model (
     input CLK,
+    input RST_N,    
     input LOAD,
     input [2:0] LOAD_VAL,
     input UP_DOWN,
@@ -24,8 +25,13 @@ always @(*) begin
     end
 end
 
-always @(posedge CLK) begin
-    Q <= next_Q;
+always @(posedge CLK or negedge RST_N) begin
+    if (!RST_N) begin
+        Q <= 3'b000;
+    end 
+    else begin
+        Q <= next_Q;
+    end
 end
 
 endmodule

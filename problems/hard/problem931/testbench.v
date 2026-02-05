@@ -5,138 +5,219 @@
 // LICENSE file in the root directory of this source tree.
 `timescale 1 ps/1 ps
 
-module stimulus_gen_counter (
+module stimulus_gen #(
+    parameter integer HOLD_CYCLES = 10
+)(
     input  wire       clk,
-    input  wire       rst,
-    input  wire       load_new,
+    input  wire       resetn,
+    output reg        vec_fire,
 
     output reg        LOAD,
     output reg [2:0]  LOAD_VAL,
     output reg        UP_DOWN,
     output reg        CARRY_IN
 );
+    integer hold_cnt;
+
     initial begin
         LOAD     = 1'b0;
         LOAD_VAL = 3'b000;
         UP_DOWN  = 1'b0;
         CARRY_IN = 1'b0;
+        hold_cnt = 0;
+        vec_fire = 0;
     end
 
     always @(posedge clk) begin
-        if (rst) begin
+        if (!resetn) begin
             LOAD     <= 1'b0;
             LOAD_VAL <= 3'b000;
             UP_DOWN  <= 1'b0;
             CARRY_IN <= 1'b0;
-        end else if (load_new) begin
-            LOAD     <= ($random % 4 == 0);
-            LOAD_VAL <= $random;
-            UP_DOWN  <= $random;
-            CARRY_IN <= $random;
+            hold_cnt <= 0;
+            vec_fire <= 1'b0;
+        end else begin
+            vec_fire <= 1'b0;
+            if (hold_cnt == 0) begin
+                LOAD     <= (($random % 4) == 0);
+                LOAD_VAL <= $random;
+                UP_DOWN  <= $random;
+                CARRY_IN <= $random;
+
+                vec_fire <= 1'b1;          
+                hold_cnt <= HOLD_CYCLES-1;
+            end else begin
+                hold_cnt <= hold_cnt - 1;
+            end
         end
     end
 endmodule
 
-
-module stimulus_control_fsm_counter #(
-    parameter integer MAX_WAIT_CYCLES = 50,
-    parameter integer TOTAL_VECTORS   = 200
+module scoreboard #(
+    parameter int MAX_SKEW_CYCLES = 10,
+    parameter int QDEPTH          = 256,
+    parameter int WIDTH           = 3
 )(
-    input  wire       clk,
-    input  wire       rst,
-    input  wire       tb_match,
+    input  logic             clk,
+    input  logic             resetn,
 
-    input  wire       LOAD_s,
-    input  wire [2:0] LOAD_VAL_s,
-    input  wire       UP_DOWN_s,
-    input  wire       CARRY_IN_s,
-    input  wire [2:0] Q_opt,
-    input  wire [2:0] Q_ref,
+    input  logic [WIDTH-1:0] dout_opt,
+    input  logic [WIDTH-1:0] dout_unopt,
 
-    output reg        load_new,
-    output reg [1:0]  state,
-
-    output reg [31:0] test_vector,
-    output reg [31:0] wait_cycles,
-    output reg [31:0] errors,
-    output reg [31:0] total_cycles,
-
-    output reg        done
+    output logic [31:0]      errors,
+    output logic [31:0]      match,
+    output logic [31:0]      opt_events,
+    output logic [31:0]      unopt_events
 );
-    localparam IDLE        = 2'b00;
-    localparam LOAD_VECTOR = 2'b01;
-    localparam WAIT_MATCH  = 2'b10;
-    localparam VECTOR_DONE = 2'b11;
+    int cyc;
 
-    reg [1:0] next_state;
+    int q_opt_cyc[$];
+    int q_un_cyc[$];
+    int q_opt_val[$];
+    int q_un_val[$];
 
-    always @(*) begin
-        next_state = state;
-        case (state)
-            IDLE: begin
-                if (!rst && test_vector < TOTAL_VECTORS)
-                    next_state = LOAD_VECTOR;
+    logic [WIDTH-1:0] opt_d, un_d;
+    logic opt_event, un_event;
+
+    int c_opt, c_un, skew_abs;
+    int v_opt, v_un;
+
+    int  skew_ref_signed;
+    bit  skew_locked;
+
+    function automatic int iabs(input int x);
+        if (x < 0) iabs = -x;
+        else       iabs = x;
+    endfunction
+
+    function automatic bit known_vec(input logic [WIDTH-1:0] v);
+        if ((^v === 1'bx)) known_vec = 1'b0;
+        else               known_vec = 1'b1;
+    endfunction
+
+    task automatic push_opt(input int c, input int v);
+        if (q_opt_cyc.size() < QDEPTH) begin
+            q_opt_cyc.push_back(c);
+            q_opt_val.push_back(v);
+            opt_events++;
+        end else begin
+            $display("ERROR: opt queue overflow at cycle %0d (QDEPTH=%0d)", c, QDEPTH);
+            errors++;
+        end
+    endtask
+
+    task automatic push_unopt(input int c, input int v);
+        if (q_un_cyc.size() < QDEPTH) begin
+            q_un_cyc.push_back(c);
+            q_un_val.push_back(v);
+            unopt_events++;
+        end else begin
+            $display("ERROR: unopt queue overflow at cycle %0d (QDEPTH=%0d)", c, QDEPTH);
+            errors++;
+        end
+    endtask
+
+    task automatic pop_pair_and_check;
+        int skew_signed;
+        begin
+            c_opt = q_opt_cyc.pop_front();
+            v_opt = q_opt_val.pop_front();
+            c_un  = q_un_cyc.pop_front();
+            v_un  = q_un_val.pop_front();
+
+            skew_signed = c_un - c_opt;     
+            skew_abs    = iabs(skew_signed);
+
+            if (skew_abs > MAX_SKEW_CYCLES) begin
+                errors++;
+                $display("MISMATCH: skew too large | opt(cyc=%0d,val=%0b) unopt(cyc=%0d,val=%0b) skew=%0d > %0d",
+                         c_opt, v_opt[WIDTH-1:0], c_un, v_un[WIDTH-1:0], skew_abs, MAX_SKEW_CYCLES);
+                return;
             end
 
-            LOAD_VECTOR: begin
-                next_state = WAIT_MATCH;
+            if (!skew_locked) begin
+                skew_locked     = 1'b1;
+                skew_ref_signed = skew_signed;
+                $display("LOCK: skew_ref_signed=%0d using VALUE match opt(cyc=%0d,val=%0b) unopt(cyc=%0d,val=%0b)",
+                         skew_ref_signed, c_opt, v_opt[WIDTH-1:0], c_un, v_un[WIDTH-1:0]);
+            end else begin
+                if (skew_signed !== skew_ref_signed) begin
+                    errors++;
+                    $display("MISMATCH: inconsistent skew | opt(cyc=%0d,val=%0b) unopt(cyc=%0d,val=%0b) skew=%0d != skew_ref=%0d",
+                             c_opt, v_opt[WIDTH-1:0], c_un, v_un[WIDTH-1:0], skew_signed, skew_ref_signed);
+                    return;
+                end
             end
 
-            WAIT_MATCH: begin
-                if (tb_match || wait_cycles >= MAX_WAIT_CYCLES)
-                    next_state = VECTOR_DONE;
+            if (v_opt !== v_un) begin
+                errors++;
+                $display("MISMATCH: value | opt(cyc=%0d,val=%0b) unopt(cyc=%0d,val=%0b) skew_ref=%0d",
+                         c_opt, v_opt[WIDTH-1:0], c_un, v_un[WIDTH-1:0], skew_ref_signed);
+            end else begin
+                match++;
+                $display("OK: opt(cyc=%0d,val=%0b) unopt(cyc=%0d,val=%0b) skew_ref=%0d",
+                         c_opt, v_opt[WIDTH-1:0], c_un, v_un[WIDTH-1:0], skew_ref_signed);
             end
-
-            VECTOR_DONE: begin
-                if (test_vector < TOTAL_VECTORS)
-                    next_state = LOAD_VECTOR;
-                else
-                    next_state = IDLE;
-            end
-        endcase
-    end
+        end
+    endtask
 
     always @(posedge clk) begin
-        if (rst) begin
-            state        <= IDLE;
-            test_vector  <= 0;
-            wait_cycles  <= 0;
-            errors       <= 0;
-            load_new     <= 0;
-            total_cycles <= 0;
-            done         <= 0;
+        if (!resetn) begin
+            errors       <= 32'd0;
+            match        <= 32'd0;
+            opt_events   <= 32'd0;
+            unopt_events <= 32'd0;
+            cyc          <= 0;
+
+            opt_d        <= '0;
+            un_d         <= '0;
+            opt_event    <= 1'b0;
+            un_event     <= 1'b0;
+
+            skew_locked  <= 1'b0;
+            skew_ref_signed <= 0;
+
+            q_opt_cyc.delete(); q_opt_val.delete();
+            q_un_cyc.delete();  q_un_val.delete();
         end else begin
-            state        <= next_state;
-            total_cycles <= total_cycles + 1;
-            done         <= 0;
+            cyc <= cyc + 1;
 
-            case (state)
-                IDLE: begin
-                    load_new    <= 0;
-                    wait_cycles <= 0;
+            opt_event <= (known_vec(dout_opt) && known_vec(opt_d) && (dout_opt !== opt_d));
+            un_event  <= (known_vec(dout_unopt) && known_vec(un_d) && (dout_unopt !== un_d));
 
-                    if (test_vector >= TOTAL_VECTORS)
-                        done <= 1;
+            opt_d <= dout_opt;
+            un_d  <= dout_unopt;
+
+            if (opt_event)   push_opt(cyc, dout_opt);
+            if (un_event)    push_unopt(cyc, dout_unopt);
+
+            while ((q_opt_cyc.size() > 0) && (q_un_cyc.size() > 0)) begin
+                pop_pair_and_check();
+            end
+
+            if ((q_un_cyc.size() > 0) && (q_opt_cyc.size() == 0)) begin
+                int t, dropped_c, dropped_v;
+                t = q_un_cyc[0];
+                if (cyc - t > MAX_SKEW_CYCLES) begin
+                    dropped_c = q_un_cyc.pop_front();
+                    dropped_v = q_un_val.pop_front();
+                    errors  <= errors + 1;
+                    $display("MISMATCH: missing OPT event for UNOPT head (cyc=%0d,val=%0b) waited %0d > %0d",
+                             dropped_c, dropped_v[WIDTH-1:0], (cyc - t), MAX_SKEW_CYCLES);
                 end
+            end
 
-                LOAD_VECTOR: begin
-                    load_new    <= 1;
-                    wait_cycles <= 0;
-                    test_vector <= test_vector + 1;
+            if ((q_opt_cyc.size() > 0) && (q_un_cyc.size() == 0)) begin
+                int t, dropped_c, dropped_v;
+                t = q_opt_cyc[0];
+                if (cyc - t > MAX_SKEW_CYCLES) begin
+                    dropped_c = q_opt_cyc.pop_front();
+                    dropped_v = q_opt_val.pop_front();
+                    errors  <= errors + 1;
+                    $display("MISMATCH: missing UNOPT event for OPT head (cyc=%0d,val=%0b) waited %0d > %0d",
+                             dropped_c, dropped_v[WIDTH-1:0], (cyc - t), MAX_SKEW_CYCLES);
                 end
-
-                WAIT_MATCH: begin
-                    load_new    <= 0;
-                    wait_cycles <= wait_cycles + 1;
-
-                    if (!tb_match && wait_cycles >= MAX_WAIT_CYCLES)
-                        errors <= errors + 1;
-                end
-
-                VECTOR_DONE: begin
-                    load_new <= 0;
-                end
-            endcase
+            end
         end
     end
 endmodule
@@ -144,169 +225,104 @@ endmodule
 
 
 module tb_counter;
+    logic clk = 1'b0;
+    always #5 clk = ~clk;
 
-    reg clk = 0;
-    initial forever #5 clk = ~clk;
-
-    reg rst = 1;
+    logic resetn = 1'b0;
     initial begin
-        repeat (3) @(posedge clk);
-        rst = 0;
+        resetn = 1'b0;
+        #30 resetn = 1'b1;
     end
 
-    localparam integer MAX_WAIT_CYCLES = 50;
-    localparam integer TOTAL_VECTORS   = 200;
+    localparam int TOTAL_CYCLES    = 200;
+    localparam int MAX_SKEW_CYCLES = 10;
 
-    wire load_new;
+    logic       LOAD;
+    logic [2:0] LOAD_VAL;
+    logic       UP_DOWN;
+    logic       CARRY_IN;
 
-    wire       LOAD_rand;
-    wire [2:0] LOAD_VAL_rand;
-    wire       UP_DOWN_rand;
-    wire       CARRY_IN_rand;
+    logic [2:0] Q_opt, Q_ref;
+    logic       done_opt, done_ref;
 
-    reg        LOAD;
-    reg [2:0]  LOAD_VAL;
-    reg        UP_DOWN;
-    reg        CARRY_IN;
-
-    wire [2:0] Q_opt, Q_ref;
-
-    stimulus_gen_counter stim (
-        .clk(clk),
-        .rst(rst),
-        .load_new(load_new),
-        .LOAD(LOAD_rand),
-        .LOAD_VAL(LOAD_VAL_rand),
-        .UP_DOWN(UP_DOWN_rand),
-        .CARRY_IN(CARRY_IN_rand)
-    );
-
-    opt_model   uut_opt   (
-        .CLK(clk),
-        .LOAD(LOAD),
-        .LOAD_VAL(LOAD_VAL),
-        .UP_DOWN(UP_DOWN),
-        .CARRY_IN(CARRY_IN),
-        .Q(Q_opt)
-    );
-
-    unopt_model uut_ref (
-        .CLK(clk),
-        .LOAD(LOAD),
-        .LOAD_VAL(LOAD_VAL),
-        .UP_DOWN(UP_DOWN),
-        .CARRY_IN(CARRY_IN),
-        .Q(Q_ref)
-    );
-
-    wire tb_match = (Q_opt === Q_ref);
-
-    wire [1:0] state;
-    integer test_vector;
-    integer wait_cycles;
-    integer errors;
-    integer total_cycles;
-    wire done;
-
-    localparam IDLE        = 2'b00;
-    localparam LOAD_VECTOR = 2'b01;
-    localparam WAIT_MATCH  = 2'b10;
-    localparam VECTOR_DONE = 2'b11;
-
-    stimulus_control_fsm_counter #(
-        .MAX_WAIT_CYCLES(MAX_WAIT_CYCLES),
-        .TOTAL_VECTORS(TOTAL_VECTORS)
-    ) fsm (
-        .clk(clk),
-        .rst(rst),
-        .tb_match(tb_match),
-
-        .LOAD_s(LOAD),
-        .LOAD_VAL_s(LOAD_VAL),
-        .UP_DOWN_s(UP_DOWN),
-        .CARRY_IN_s(CARRY_IN),
-        .Q_opt(Q_opt),
-        .Q_ref(Q_ref),
-
-        .load_new(load_new),
-        .state(state),
-
-        .test_vector(test_vector),
-        .wait_cycles(wait_cycles),
-        .errors(errors),
-        .total_cycles(total_cycles),
-
-        .done(done)
-    );
-
-    
-    always @(posedge clk) begin
-        if (rst) begin
-            LOAD     <= 1'b0;
-            LOAD_VAL <= 3'b000;
-            UP_DOWN  <= 1'b0;
-            CARRY_IN <= 1'b0;
-        end else if (state == WAIT_MATCH && wait_cycles == 0) begin
-            if (test_vector == 1) begin
-                LOAD     <= 1'b1;
-                LOAD_VAL <= 3'b101;
-                UP_DOWN  <= 1'b0;
-                CARRY_IN <= 1'b0;
-            end else begin
-                LOAD     <= LOAD_rand;
-                LOAD_VAL <= LOAD_VAL_rand;
-                UP_DOWN  <= UP_DOWN_rand;
-                CARRY_IN <= CARRY_IN_rand;
-            end
-        end
-    end
+    logic [31:0] sb_errors, sb_matches, sb_opt_events, sb_unopt_events;
 
     initial begin
         $dumpfile("wave.vcd");
-        $dumpvars(1, clk, rst, load_new,
-                  state, test_vector, wait_cycles, errors, total_cycles, done,
-                  LOAD, LOAD_VAL, UP_DOWN, CARRY_IN,
-                  Q_opt, Q_ref);
+        $dumpvars(0, tb_counter);
     end
 
+    wire vec_fire;
 
+    stimulus_gen #(
+        .HOLD_CYCLES(MAX_SKEW_CYCLES)
+    ) stim (
+        .clk(clk),
+        .resetn(resetn),
+        .vec_fire(vec_fire),
+        .LOAD(LOAD),
+        .LOAD_VAL(LOAD_VAL),
+        .UP_DOWN(UP_DOWN),
+        .CARRY_IN(CARRY_IN)
+    );
+
+    scoreboard #(
+        .MAX_SKEW_CYCLES(MAX_SKEW_CYCLES),
+        .QDEPTH(256),
+        .WIDTH(3)
+    ) sb (
+        .clk(clk),
+        .resetn(resetn),
+        .dout_opt(Q_opt),
+        .dout_unopt(Q_ref),
+        .errors(sb_errors),
+        .match(sb_matches),
+        .opt_events(sb_opt_events),
+        .unopt_events(sb_unopt_events)
+    );
+
+    opt_model uut_opt (
+        .CLK      (clk),
+        .RST_N    (resetn),
+        .LOAD     (LOAD),
+        .LOAD_VAL (LOAD_VAL),
+        .UP_DOWN  (UP_DOWN),
+        .CARRY_IN (CARRY_IN),
+        .Q        (Q_opt)
+    );
+
+    unopt_model uut_ref (
+        .CLK      (clk),
+        .RST_N    (resetn),
+        .LOAD     (LOAD),
+        .LOAD_VAL (LOAD_VAL),
+        .UP_DOWN  (UP_DOWN),
+        .CARRY_IN (CARRY_IN),
+        .Q        (Q_ref)
+    );
+
+    int clocks = 0;
     always @(posedge clk) begin
-        if (!rst) begin
-            if (state == LOAD_VECTOR) begin
-                $display("Time=%0t | Loading test vector %0d", $time, test_vector);
-            end
+        clocks <= clocks + 1;
 
-            if (state == WAIT_MATCH && wait_cycles == 0) begin
-                $display("Time=%0t | Vector %0d applied | LOAD=%0b LOAD_VAL=%0h UP_DOWN=%0b CARRY_IN=%0b",
-                         $time, test_vector, LOAD, LOAD_VAL, UP_DOWN, CARRY_IN);
-            end
+        $display("Time=%0t | Cycle=%0d | resetn=%b | LOAD=%b LOAD_VAL=%0h UP_DOWN=%b CARRY_IN=%b | opt=%0b done_o=%b | ref=%0b done_r=%b | sb_err=%0d sb_match=%0d opt_ev=%0d un_ev=%0d",
+                 $time, clocks, resetn, LOAD, LOAD_VAL, UP_DOWN, CARRY_IN,
+                 Q_opt, done_opt, Q_ref, done_ref,
+                 sb_errors, sb_matches, sb_opt_events, sb_unopt_events);
 
-            if (state == WAIT_MATCH && tb_match) begin
-                $display("Time=%0t | Vector %0d | LOAD=%0b LOAD_VAL=%0h UP_DOWN=%0b CARRY_IN=%0b | opt_Q=%0b | ref_Q=%0b | MATCH after %0d cycles",
-                         $time, test_vector, LOAD, LOAD_VAL, UP_DOWN, CARRY_IN, Q_opt, Q_ref, wait_cycles);
-            end
-
-            if (state == WAIT_MATCH && !tb_match && wait_cycles >= MAX_WAIT_CYCLES) begin
-                $display("Time=%0t | Vector %0d | LOAD=%0b LOAD_VAL=%0h UP_DOWN=%0b CARRY_IN=%0b | opt_Q=%0b | ref_Q=%0b | TIMEOUT after %0d cycles",
-                         $time, test_vector, LOAD, LOAD_VAL, UP_DOWN, CARRY_IN, Q_opt, Q_ref, wait_cycles);
-            end
-        end
-    end
-
-    always @(posedge clk) begin
-        if (!rst && done) begin
-            $display("Simulation completed.");
-            $display("Total simulation cycles: %0d", total_cycles);
-            $display("Total mismatches: %0d out of %0d samples", errors, TOTAL_VECTORS);
-            $display("Simulation finished at %0t ps", $time);
-            $finish;
-        end
+        if (clocks >= TOTAL_CYCLES) $finish;
     end
 
     initial begin
-        #10000000
+        #1000000
         $display("TIMEOUT");
         $finish();
     end
 
+    final begin
+        $display("Simulation completed.");
+        $display("Total mismatches: %0d (events checked=%0d)", sb_errors, sb_matches + sb_errors);
+        $display("opt_events=%0d unopt_events=%0d", sb_opt_events, sb_unopt_events);
+        $display("Simulation finished at %0t ps", $time);
+    end
 endmodule
