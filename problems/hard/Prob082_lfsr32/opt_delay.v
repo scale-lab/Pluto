@@ -12,7 +12,6 @@ module opt_model (
   wire fb            = q[0];
   wire [31:0] q_shift = {fb, q[31:1]};
 
-
   wire [31:0] tap_mask = 32'h0020_0003;
 
   wire [31:0] q_next = q_shift ^ ({32{fb}} & tap_mask);

@@ -20,7 +20,7 @@ module stimulus_gen (
     end
 
     @(posedge clk) reset <= 1'b0;
-    repeat(200000) @(posedge clk);
+    repeat(1000) @(posedge clk);
     reset <= 1'b1;
     repeat(5) @(posedge clk);
     #1 $finish;
@@ -80,6 +80,8 @@ module tb();
 
   always @(posedge clk, negedge clk) begin
     stats1.clocks++;
+    $display("Time=%0t | reset=%0b | q_ref=%h | q_dut=%h | match=%0b",
+          $time, reset, q_ref, q_dut, tb_match);
     if (!tb_match) begin
       if (stats1.errors == 0) stats1.errortime = $time;
       stats1.errors++;

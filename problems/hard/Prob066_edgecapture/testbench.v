@@ -138,6 +138,8 @@ module tb();
 
   always @(posedge clk, negedge clk) begin
     stats1.clocks++;
+    $display("Time=%0t | reset=%0b | in=%h | out_ref=%h | out_dut=%h | match=%0b",
+             $time, reset, in, out_ref, out_dut, tb_match);
     if (!tb_match) begin
       if (stats1.errors == 0) stats1.errortime = $time;
       stats1.errors++;

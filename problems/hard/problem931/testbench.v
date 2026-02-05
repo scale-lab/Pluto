@@ -321,8 +321,7 @@ module tb_counter;
 
     final begin
         $display("Simulation completed.");
-        $display("Total mismatches: %0d (events checked=%0d)", sb_errors, sb_matches + sb_errors);
-        $display("opt_events=%0d unopt_events=%0d", sb_opt_events, sb_unopt_events);
+        $display("Total mismatches: %0d out of %0d samples", sb_errors, sb_unopt_events);
         $display("Simulation finished at %0t ps", $time);
     end
 endmodule
