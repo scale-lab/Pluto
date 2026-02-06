@@ -16,10 +16,12 @@ The dataset is published and maintained at:
 
 Prerequisties: 
 
-You must have a synthesis tool installed. The flow currently supports Yosys or Cadence Genus. 
+You must have a synthesis tool installed. The flow currently supports Yosys & OpenSTA or Cadence Genus. 
 
-- Yosys 
+- [Yosys](https://github.com/YosysHQ/yosys) 
+- [OpenSTA](https://github.com/The-OpenROAD-Project/OpenSTA)
 
+  
 Then, you can install python dependecies using: 
 
 `pip install -r requirements.txt`
