@@ -12,6 +12,22 @@ The dataset is published and maintained at:
 
 🤗 [Pluto@HF](https://huggingface.co/datasets/scale-lab/Pluto)
 
+## Download Dataset
+
+You can directly download the dataset from huggingface using: 
+
+For the dataset synthesized with yosys and Sky130 PDK: 
+
+```python
+data = load_dataset("scale-lab/Pluto", name="yosys-sky130", split="eval")
+```
+
+For the dataset synthesized with yosys and TSMC65 PDK: 
+
+```python
+data = load_dataset("scale-lab/Pluto", name="yosys-tsmc65", split="eval")
+```
+
 ## Running Instructions 
 
 Prerequisties: 
