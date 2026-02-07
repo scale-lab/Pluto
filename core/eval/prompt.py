@@ -3,7 +3,8 @@
 
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree. 
-## Problem Formulation 1: Input (Unoptimized Code) -------> Output (Optimized Code)
+#
+# Problem Formulation 1: Input (Unoptimized Code) -------> Output (Optimized Code)
 SYS_PROMPT_P1 = lambda metric: f"""
 Your objective is to optimize the given Verilog Code to obtain better {metric} synthesis results.
 """
@@ -27,7 +28,24 @@ Give me complete {metric} optimized code.
 """
 
 
+## Problem Formulation 2: Input (Natural Language Prompt) -------> Output (Optimized Code)
+SYS_PROMPT_P2 = lambda metric: f"""
+Your objective is to generate the most {metric} optimized Verilog Code given the natural language description.
+"""
 
+USER_INSTRUCTION_P2 = lambda metric, problem, header: f"""
+[Instructions]
+- You must name your top module "opt_model"
+
+Generate most efficient Verilog code in terms of {metric} for the given problem following [Instructions]: 
+
+[Problem Description]
+{problem}
+
+Give me complete code. 
+{header}
+
+"""
 
 ## Problem Formulation 1 (with optimization strategies): Input (Unoptimized Code) -------> Output (Optimized Code)
 
@@ -87,27 +105,4 @@ Rewrite given verilog code to be more {metric} efficient following [Instructions
 {chr(10).join(f"  * {strategy}" for strategy in OPTIMIZATION_STRATEGIES.get(metric, []))}
 
 Give me complete {metric} optimized code. 
-"""
-
-
-
-
-
-## Problem Formulation 2: Input (Natural Language Prompt) -------> Output (Optimized Code)
-SYS_PROMPT_P2 = lambda metric: f"""
-Your objective is to generate the most {metric} optimized Verilog Code given the natural language description.
-"""
-
-USER_INSTRUCTION_P2 = lambda metric, problem, header: f"""
-[Instructions]
-- You must name your top module "opt_model"
-
-Generate most efficient Verilog code in terms of {metric} for the given problem following [Instructions]: 
-
-[Problem Description]
-{problem}
-
-Give me complete code. 
-{header}
-
 """

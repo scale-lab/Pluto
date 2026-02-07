@@ -11,6 +11,30 @@ import yaml
 
 from core.eval.tb import run_testbench 
 
+def strip_verilog_header(text: str) -> str:
+    lines = text.splitlines()
+    i = 0
+    n = len(lines)
+
+    while i < n and lines[i].strip() == "":
+        i += 1
+
+    while i < n and lines[i].lstrip().startswith("//"):
+        i += 1
+
+    if i < n and lines[i].lstrip().startswith("/*"):
+        i += 1
+        while i < n and "*/" not in lines[i]:
+            i += 1
+        if i < n:
+            i += 1 
+
+    while i < n and lines[i].strip() == "":
+        i += 1
+
+    return "\n".join(lines[i:])
+
+
 def generate_json(base_dir, verify=False):
     result = {}
 
@@ -47,6 +71,8 @@ def generate_json(base_dir, verify=False):
                             else: 
                                 with open(file, "r") as f:
                                     content = f.read()
+                                    if file.endswith(".v"):
+                                        content = strip_verilog_header(content)
                         else:
                             print("[ERROR] Can't find file: ", file)
                             sys.exit(0)
@@ -79,7 +105,6 @@ def main():
     parser.add_argument('--output_jsonl', type=str, help="Path to output directory", default="./core/data/problemstb0.2.jsonl")
     args = parser.parse_args() 
 
-
     output_file = args.output_file 
     output_jsonl = args.output_jsonl
     base_dir = args.base_dir    
@@ -93,7 +118,7 @@ def main():
     print(f"JSON file generated at: {output_file}")
 
     with open(output_file, "r") as f:
-        data = json.load(f)           # dict keyed by problem name
+        data = json.load(f)          
 
     with open(output_jsonl, "w") as f:
         for k, v in data.items():

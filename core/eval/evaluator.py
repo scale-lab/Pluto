@@ -405,8 +405,8 @@ def main():
     parser.add_argument(
         "--eval",
         type=str,
-        help="Path to evaluation set",
-        default="./core/eval/evaluation_set/problems_augmented.json",
+        help="Path to evaluation set json -- if not specified the dataset is pulled from huggingface",
+        default=None,
     )
     parser.add_argument(
         "--output_dir", type=str, help="Path to output directory", default="./output-eval"
@@ -464,7 +464,7 @@ def main():
 
     dataloader = DataLoader(wrapped_dataset, batch_size=batch_size, num_workers=0)
 
-    for metric in ["adp", "pdp", "app","adpp"]:
+    for metric in ["area", "delay", "power", "adp", "pdp", "app","adpp"]:
         result = evaluator.evaluate(
             dataloader=dataloader,
             model=model,

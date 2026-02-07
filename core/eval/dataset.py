@@ -16,6 +16,7 @@ import argparse
 from datasets import DatasetDict, Dataset
 from huggingface_hub import login
 from torch.utils.data import Dataset as TorchDataset
+from datasets import load_dataset
 
 
 from core.utils import get_logger
@@ -38,6 +39,52 @@ def read_json_file(file_path):
         print(f"An unexpected error occurred: {e}")
 
 
+def load_eval_source(json_path=None, hf_repo="scale-lab/Pluto", hf_config="yosys-sky130", hf_split="eval"):
+    """
+    Returns either:
+      - dict/list loaded from json, OR
+      - HF Dataset loaded from hub
+    """
+    if json_path:
+        return read_json_file(json_path)
+    return load_dataset(hf_repo, name=hf_config, split=hf_split)
+
+
+def iter_problem_records(data):
+    """
+    Yields (problem_id, record_dict) for:
+      - dict-of-problem_id -> record
+      - list-of-records (must contain problem_id or problems)
+      - HuggingFace Dataset (must contain problem_id or problems)
+    """
+    if isinstance(data, dict):
+        for pid, rec in data.items():
+            if isinstance(rec, dict):
+                r = dict(rec)
+                r.setdefault("problem_id", pid)
+                yield pid, r
+            else:
+                yield str(pid), {"problem_id": str(pid), "value": rec}
+        return
+
+    if isinstance(data, list):
+        for i, rec in enumerate(data):
+            if not isinstance(rec, dict):
+                yield str(i), {"problem_id": str(i), "value": rec}
+                continue
+            pid = rec.get("problem_id", rec.get("problems", str(i)))
+            yield str(pid), rec
+        return
+
+    try:
+        for i, rec in enumerate(data):
+            pid = rec.get("problem_id", rec.get("problems", str(i)))
+            yield str(pid), rec
+        return
+    except TypeError:
+        raise TypeError(f"Unsupported data type for dataset source: {type(data)}")
+
+
 class HFDatasetWrapper(TorchDataset):
     def __init__(self, hf_dataset):
         self.hf_dataset = hf_dataset
@@ -51,19 +98,27 @@ class HFDatasetWrapper(TorchDataset):
 
 class EvalDataset:
 
-    def __init__(self, json_path, model, p=1, tokenizer=None) -> None:
-        data = read_json_file(json_path)
+    def __init__(self, model, p=1, json_path=None, tokenizer=None) -> None:
+        
+        data = load_eval_source(json_path=json_path, hf_repo="scale-lab/Pluto", hf_config="yosys-sky130", hf_split="eval")
+        # if json_path: 
+        #     data = read_json_file(json_path)
+        # else:
+        #     data = load_dataset("scale-lab/Pluto", name="yosys-sky130", split="eval")
         self.p = p 
 
         if p == 1: 
             self.SYS_PROMPT = SYS_PROMPT_P1
             self.USER_INSTRUCTION = USER_INSTRUCTION_P1
-        if p == 3: 
+        elif p == 3: 
             self.SYS_PROMPT = SYS_PROMPT_P3
             self.USER_INSTRUCTION = USER_INSTRUCTION_P3
-        else:
+        elif p == 2:
             self.SYS_PROMPT = SYS_PROMPT_P2 
             self.USER_INSTRUCTION = USER_INSTRUCTION_P2
+        else:
+            print("Invalid Problem Formulation")
+            sys.exit(0)
 
         test_dataset_area = self.create_test_set(data, model, tokenizer, metric='area')
         test_dataset_delay = self.create_test_set(data, model, tokenizer, metric='delay')
@@ -99,43 +154,57 @@ class EvalDataset:
             metric_redefined = "area, delay, and power"
         else:
             metric_redefined = metric
+        
+        for problem, rec in iter_problem_records(data):
+            prompt = rec["prompt"]
+            unopt  = rec["unopt"]
+            tb     = rec["testbench"]
+            header = rec["header"]
 
-        for problem in data.keys(): 
-            if self.p == 1 or self.p == 3: 
-                user_prompt = self.USER_INSTRUCTION(metric=metric_redefined, problem=data[problem]["prompt"], unopt=data[problem]["unopt"])
-            else: 
-                user_prompt = self.USER_INSTRUCTION(metric=metric_redefined, problem=data[problem]["prompt"], header=data[problem]["header"])
+            if self.p == 1 or self.p == 3:
+                user_prompt = self.USER_INSTRUCTION(
+                    metric=metric_redefined,
+                    problem=prompt,
+                    unopt=unopt
+                )
+            else:
+                user_prompt = self.USER_INSTRUCTION(
+                    metric=metric_redefined,
+                    problem=prompt,
+                    header=header
+                )
 
             full_prompt = model.generate_chat_template(
-                system_prompt=self.SYS_PROMPT(metric=metric_redefined), 
-                user_prompt=user_prompt, 
+                system_prompt=self.SYS_PROMPT(metric=metric_redefined),
+                user_prompt=user_prompt,
                 tokenizer=tokenizer if tokenizer else model.tokenizer
             )
 
             prompts.append(full_prompt)
-            unopts.append(data[problem]["unopt"])
-            testbenches.append(data[problem]["testbench"])
+            unopts.append(unopt)
+            testbenches.append(tb)
             problems.append(problem)
-            descr.append(data[problem]["prompt"])
-            headers.append(data[problem]["header"])
+            descr.append(prompt)
+            headers.append(header)
 
-            opt_synth_metrics_area.append(data[problem]["synth_metrics"]["opt_area"]["area"])
-            opt_synth_metrics_delay.append(data[problem]["synth_metrics"]["opt_delay"]["delay"])
-            opt_synth_metrics_power.append(data[problem]["synth_metrics"]["opt_power"]["total_power"])
+            synth_metrics = rec.get("synth_metrics", {})
+            opt_area_sm  = synth_metrics.get("opt_area", {})
+            opt_delay_sm = synth_metrics.get("opt_delay", {})
+            opt_power_sm = synth_metrics.get("opt_power", {})
 
-            if metric == "area": 
-                opts.append(data[problem]["opt_area"])
-                # opt_synth_metrics.append(data[problem]["synth_metrics"]["opt_area"])
+            opt_synth_metrics_area.append(opt_area_sm["area"])
+            opt_synth_metrics_delay.append(opt_delay_sm["delay"])
+            opt_synth_metrics_power.append(opt_power_sm["power"])
+
+            if metric == "area":
+                opts.append(rec["opt_area"])
             elif metric == "delay":
-                opts.append(data[problem]["opt_delay"])
-                # opt_synth_metrics.append(data[problem]["synth_metrics"]["opt_delay"])
+                opts.append(rec["opt_delay"])
             elif metric == "power":
-                opts.append(data[problem]["opt_power"])
-                # opt_synth_metrics.append(data[problem]["synth_metrics"]["opt_power"])
+                opts.append(rec["opt_power"])
             else:
-                opts.append(data[problem]["opt_area"])
+                opts.append(rec["opt_area"])
                 print("[ERROR] Invalid metric: ", metric)
-                # sys.exit(0)
 
         test_dataset = Dataset.from_dict({
             "prompts": prompts, 
@@ -157,11 +226,15 @@ class EvalDataset:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--model', type=str, help="Model name: mistral, llama3.1:8b, mixtral, gpt3.5", required=False, default="gpt-3.5-turbo")
-    parser.add_argument('--eval', type=str, help="Path to evaluation set", default="./core/evaluation_set/problemstb.json")
+    parser.add_argument('--eval', type=str, help="Path to evaluation set", default="./core/data/problems_yosys_sky130.json")
     args = parser.parse_args()
 
     model_name = args.model 
     eval = args.eval
+
+    access_token = os.getenv('HF_ACCESS_TOKEN')
+    login(token=access_token)
+
 
     batch_size = 1
     logger = get_logger('eval.log')
@@ -172,8 +245,7 @@ def main():
     model = get_model(model_name)
 
     instruct_dataset = EvalDataset(
-        json_path=eval, 
-        metric="area",
+        json_path=None, 
         model=model,
     )    
 
@@ -182,8 +254,8 @@ def main():
         prompts = batch['prompts']
 
     logger.info(f"MAGENTA: Test Prompt: {instruct_dataset.dataset['area']['prompts'][0]}")
-    logger.info(f"YELLOW: Test Metric: {instruct_dataset.dataset['area']['metrics'][0]}")
     logger.info(f"GREEN: Test Output: {instruct_dataset.dataset['area']['opt'][0]}")
+    logger.info(f"GREEN: Test Output: {instruct_dataset.dataset['area']['unopt'][0]}")
 
   
 

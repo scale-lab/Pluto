@@ -476,8 +476,6 @@ def compute_efficiency_score_normalized(
             target_clock_period=20,
             output_dir=os.path.join(os.path.dirname(pred), "synth_pred")
         )
-
-
         print(pred_metrics)
         if ground_truth_metrics: 
             gold_metric_area = ground_truth_metrics["area"]

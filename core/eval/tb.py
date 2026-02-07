@@ -39,6 +39,7 @@ def run_testbench(
 
     compile_result = subprocess.run(compile_cmd, capture_output=True, text=True)
     
+    print(compile_result.stderr)
     correct = False 
     if compile_result.stderr:
         return False 
@@ -49,9 +50,17 @@ def run_testbench(
         print(f"Simulation timed out after {60*2} seconds for {pred}")
         return False
 
+    print(run_result.stdout)
+    if "TIMEOUT" in run_result.stdout: 
+        return False 
+
     match = re.search(r"Total mismatches: (\d+) out of \d+ samples", run_result.stdout)
+    
+    if not match:
+        False 
+
     if match and int(match.group(1)) == 0:
-        correct = True 
+       return True 
 
     return correct
 
@@ -72,7 +81,7 @@ def read_json_file(file_path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--eval', type=str, help="Path to JSON eval set", default="./core/eval/evaluation_set/problemstb0.2.json")
+    parser.add_argument('--eval', type=str, help="Path to JSON eval set", default="./core/data/problemstb0.2.json")
     args = parser.parse_args()
      
     eval = args.eval 
