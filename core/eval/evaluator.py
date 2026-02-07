@@ -225,6 +225,7 @@ class Evaluator:
         model: HFModel,
         num_samples: int,
         k_list: list,
+        alpha: float,
         temperature: float,
         logger,
     ):
@@ -250,10 +251,7 @@ class Evaluator:
                 temperature=temperature,
                 num_samples=num_samples,
             )
-
-
             # print("** Example prompt:", batch["prompts"])
-
             write_text_answers(
                 tmp_dir=self.output_dir,
                 problems=problems,
@@ -334,6 +332,7 @@ class Evaluator:
                     liberty=self.liberty,
                     tool=self.tool,
                     k_list=k_list,
+                    alpha=alpha
                 )
 
                 pass_at_k_by_problem.append(
@@ -417,6 +416,7 @@ def main():
     )
     parser.add_argument("--batch_size", type=int, help="Batch Size", default=8)
     parser.add_argument("--k", type=list, help="K values", default=[1, 5, 10])
+    parser.add_argument("--alpha", type=float, help="alpha value for computing eff@k", default=5)
     parser.add_argument(
         "--p",
         type=int,
@@ -430,6 +430,7 @@ def main():
     eval = args.eval
     liberty = args.liberty
     k = args.k
+    alpha = args.alpha
     num_samples = args.num_samples
     batch_size = args.batch_size
     tool = args.tool
@@ -471,6 +472,7 @@ def main():
             metric=metric,
             num_samples=num_samples,
             k_list=k,
+            alpha=alpha,
             temperature=0.4,
             logger=logger,
         )
