@@ -108,81 +108,77 @@ def has_clk_signal(verilog_path: str):
 # -----------------------------
 
 def parse_area_from_report(area_report_path: str):
-    """
-    Parse report_area output and return total area.
-    Tries to detect 'total' line or sum of per-cell areas.
-    """
-    if not os.path.isfile(area_report_path):
-        return None
+    cells = {}
+    total_area = None
 
-    data = open(area_report_path, "r", encoding="utf-8", errors="ignore").read()
+    with open(area_report_path, "r") as f:
+        data = f.read()
 
-    # Try "total" style line:
-    # Example pattern: "total  1234  5678.90"
-    m = re.search(r"^total\s+\d+\s+([\d\.]+)\s*$", data, flags=re.MULTILINE)
-    if m:
-        try:
-            return float(m.group(1))
-        except Exception:
-            pass
+    # Example line: NAND2_X1  10  23.40
+    pattern = re.compile(r"^(\S+)\s+(\d+)\s+([\d\.]+)", re.MULTILINE)
+    matches = pattern.findall(data)
 
-    # Fallback: sum third column of lines "cell instances area"
-    pat = re.compile(r"^(\S+)\s+(\d+)\s+([\d\.]+)\s*$", re.MULTILINE)
-    total = 0.0
-    any_line = False
-    for cell, inst, area in pat.findall(data):
-        if cell == "total":
-            continue
-        try:
-            total += float(area)
-            any_line = True
-        except Exception:
-            continue
+    area_sum = 0.0
+    for gate_type, instances, area in matches:
+        instances_f = float(instances)
+        area_f = float(area)
 
-    return total if any_line else None
+        if gate_type.lower() == "total":
+            total_area = area_f
+            break
+
+        area_sum += area_f
+        cell_area = (area_f / instances_f) if instances_f != 0 else 0.0
+        cells[gate_type] = {"count": instances_f, "area": cell_area}
+
+    if total_area is not None:
+        assert np.isclose(area_sum, total_area, rtol=1e-4), (area_sum, total_area)
+        return total_area
+
+    # If no explicit "total" line, fall back to sum
+    return area_sum
+
 
 def parse_delay_from_timing(report_path: str):
-    """
-    Extract slack and treat delay := -slack (keeps your prior behavior, but supports float).
-    """
-    if not os.path.isfile(report_path):
-        return None
-    data = open(report_path, "r", encoding="utf-8", errors="ignore").read()
+    with open(report_path, "r") as f:
+        s = f.read()
 
-    # Match "Slack: = -12.34" or "Slack:=12"
-    m = re.search(r"Slack:\s*=\s*(-?\d+(?:\.\d+)?)", data)
+    # Matches: Slack: = -0.123  OR Slack: = 2.0
+    m = re.search(r"Slack:\s*=\s*(-?\d+(?:\.\d+)?)", s)
     if not m:
         return None
-    try:
-        slack = float(m.group(1))
-        return -1.0 * slack
-    except Exception:
-        return None
+
+    slack = float(m.group(1))
+    return -slack  # your convention: delay = -slack
+
 
 def parse_power_total(report_path: str):
-    """
-    Parse report_power -by_libcell output.
-    Tries to get the last 'Total' row with leakage/internal/switching/total.
-    Returns total power (float) or None.
-    """
-    if not os.path.isfile(report_path):
-        return None
-    data = open(report_path, "r", encoding="utf-8", errors="ignore").read()
+    power = {"leakage": None, "internal": None, "switching": None, "total": None}
 
-    num = r"(\d+(?:\.\d+)?(?:e[-+]\d+)?)"
-    pat = re.compile(num + r"\s+" + num + r"\s+" + num + r"\s+" + num + r"\s+Total\b", re.IGNORECASE)
-    matches = pat.findall(data)
+    with open(report_path, "r") as f:
+        s = f.read()
+
+    # Accept either scientific notation or plain decimal
+    num = r"([+-]?\d+(?:\.\d+)?(?:e[+-]?\d+)?)"
+    power_pattern = re.compile(
+        rf"{num}\s+{num}\s+{num}\s+{num}\s+Total\s+N",
+        re.IGNORECASE
+    )
+    matches = power_pattern.findall(s)
+
     if not matches:
-        return None
-    leak, internal, switching, total = matches[-1]
-    try:
-        return float(total)
-    except Exception:
-        try:
-            return float(leak) + float(internal) + float(switching)
-        except Exception:
-            return None
+        return power
 
+    last = matches[-1]
+    power["leakage"]   = float(last[0])
+    power["internal"]  = float(last[1])
+    power["switching"] = float(last[2])
+    power["total"]     = float(last[3])
+
+    total_power = power["leakage"] + power["internal"] + power["switching"]
+    assert np.isclose(power["total"], total_power, rtol=1e-4), (power["total"], total_power)
+
+    return power
 
 # -----------------------------
 # Genus execution
