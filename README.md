@@ -28,6 +28,19 @@ For the dataset synthesized with yosys and TSMC65 PDK:
 data = load_dataset("scale-lab/Pluto", name="yosys-tsmc65", split="eval")
 ```
 
+For the dataset synthesized with Cadence Genus and Sky130 PDK: 
+
+```python
+data = load_dataset("scale-lab/Pluto", name="genus-sky130", split="eval")
+```
+
+For the dataset synthesized with Cadence Genus and TSMC65 PDK: 
+
+```python
+data = load_dataset("scale-lab/Pluto", name="genus-tsmc65", split="eval")
+```
+
+
 ## Running Instructions 
 
 Prerequisties: 
