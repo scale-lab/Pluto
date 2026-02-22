@@ -24,6 +24,7 @@ Assumptions:
 import os
 import sys
 import re
+import numpy as np
 import json
 import time
 import shutil
@@ -178,7 +179,7 @@ def parse_power_total(report_path: str):
     total_power = power["leakage"] + power["internal"] + power["switching"]
     assert np.isclose(power["total"], total_power, rtol=1e-4), (power["total"], total_power)
 
-    return power
+    return total_power
 
 # -----------------------------
 # Genus execution
@@ -381,7 +382,7 @@ def main():
         default="sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
         help="Liberty path relative to $PDK_ROOT or absolute."
     )
-    ap.add_argument("--target_clock_period", type=float, default=20.0, help="Clock period (ns).")
+    ap.add_argument("--target_clock_period", type=float, default=0.0, help="Clock period (ns).")
     ap.add_argument("--variants", default="unopt,opt_area,opt_delay,opt_power", help="Comma-separated variants to synthesize.")
     ap.add_argument("--csv", default="", help="Optional CSV summary path (leave empty to skip).")
 
