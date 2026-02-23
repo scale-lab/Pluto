@@ -40,9 +40,9 @@ def main():
 
     configs_dict = {
         "yosys-sky130": "./core/data/problems_yosys_sky130.json",
-        "yosys-tsmc65": "./core/data/problems_yosys_tsmc65.json"
-        # "genus-sky130": ""
-        # "genus-tsmc65": 
+        "yosys-tsmc65": "./core/data/problems_yosys_tsmc65.json",
+        "genus-sky130": "./core/data/problems_augmented_genus_sky130.json",
+        "genus-tsmc65": "./core/data/problems_augmented_genus_tsmc65.json"
     }
 
     repo_id="scale-lab/Pluto"
@@ -70,6 +70,21 @@ def main():
         split="eval"
     )
     print(ds)
+
+    ds = load_dataset(
+        "scale-lab/Pluto",
+        name="genus-sky130",
+        split="eval"
+    )
+    print(ds)
+
+    ds = load_dataset(
+        "scale-lab/Pluto",
+        name="genus-tsmc65",
+        split="eval"
+    )
+    print(ds)
+
 
 if __name__ == '__main__':
     main()

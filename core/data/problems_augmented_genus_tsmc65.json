@@ -15,24 +15,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19452.0,
-        "power": 5.46732e-06
+        "area": 120.6,
+        "delay": 548.0,
+        "power": 0.000101274894
       },
       "opt_area": {
-        "area": null,
-        "delay": -19477.0,
-        "power": 5.49078e-06
+        "area": 122.04,
+        "delay": 523.0,
+        "power": 0.00010151938399999999
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19477.0,
-        "power": 5.49078e-06
+        "area": 122.04,
+        "delay": 523.0,
+        "power": 0.00010151938399999999
       },
       "opt_power": {
-        "area": null,
-        "delay": -19452.0,
-        "power": 5.46732e-06
+        "area": 120.6,
+        "delay": 548.0,
+        "power": 0.000101274894
       }
     }
   },
@@ -52,24 +52,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -9907.0,
-        "power": 4.09447e-06
+        "area": 77.76,
+        "delay": 93.0,
+        "power": 7.575420800000002e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -9907.0,
-        "power": 4.09447e-06
+        "area": 77.76,
+        "delay": 93.0,
+        "power": 7.575420800000002e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -9907.0,
-        "power": 4.09447e-06
+        "area": 77.76,
+        "delay": 93.0,
+        "power": 7.575420800000002e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -9907.0,
-        "power": 4.09447e-06
+        "area": 77.76,
+        "delay": 93.0,
+        "power": 7.575420800000002e-05
       }
     }
   },
@@ -89,24 +89,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19915.0,
-        "power": 3.78517e-06
+        "area": 64.44,
+        "delay": 85.0,
+        "power": 7.1235167e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19915.0,
-        "power": 3.78517e-06
+        "area": 64.44,
+        "delay": 85.0,
+        "power": 7.1235167e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19915.0,
-        "power": 3.78517e-06
+        "area": 64.44,
+        "delay": 85.0,
+        "power": 7.1235167e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19915.0,
-        "power": 3.78517e-06
+        "area": 64.44,
+        "delay": 85.0,
+        "power": 7.1235167e-05
       }
     }
   },
@@ -126,24 +126,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19680.0,
-        "power": 2.74689e-06
+        "area": 60.84,
+        "delay": 320.0,
+        "power": 5.0623470999999995e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19680.0,
-        "power": 2.74689e-06
+        "area": 60.84,
+        "delay": 320.0,
+        "power": 5.0623470999999995e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19710.0,
-        "power": 2.5154e-06
+        "area": 53.64,
+        "delay": 290.0,
+        "power": 4.6958923e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19680.0,
-        "power": 2.74689e-06
+        "area": 60.84,
+        "delay": 320.0,
+        "power": 5.0623470999999995e-05
       }
     }
   },
@@ -163,24 +163,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -9866.0,
-        "power": 1.1023e-06
+        "area": 17.28,
+        "delay": 134.0,
+        "power": 2.06561541e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -9866.0,
-        "power": 1.1023e-06
+        "area": 17.28,
+        "delay": 134.0,
+        "power": 2.06561541e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -9866.0,
-        "power": 1.1023e-06
+        "area": 17.28,
+        "delay": 134.0,
+        "power": 2.06561541e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -9866.0,
-        "power": 1.1023e-06
+        "area": 17.28,
+        "delay": 134.0,
+        "power": 2.06561541e-05
       }
     }
   },
@@ -200,24 +200,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18128.0,
-        "power": 1.29501e-05
+        "area": 469.08,
+        "delay": 1872.0,
+        "power": 0.00021488690000000002
       },
       "opt_area": {
-        "area": null,
-        "delay": -18128.0,
-        "power": 1.29501e-05
+        "area": 469.08,
+        "delay": 1872.0,
+        "power": 0.00021488690000000002
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18128.0,
-        "power": 1.29501e-05
+        "area": 469.08,
+        "delay": 1872.0,
+        "power": 0.00021488690000000002
       },
       "opt_power": {
-        "area": null,
-        "delay": -18128.0,
-        "power": 1.29501e-05
+        "area": 469.08,
+        "delay": 1872.0,
+        "power": 0.00021488690000000002
       }
     }
   },
@@ -237,24 +237,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19785.0,
-        "power": 6.56047e-07
+        "area": 56.16,
+        "delay": 215.0,
+        "power": 1.0614754999999999e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19785.0,
-        "power": 6.56047e-07
+        "area": 56.16,
+        "delay": 215.0,
+        "power": 1.0614754999999999e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19785.0,
-        "power": 6.56047e-07
+        "area": 56.16,
+        "delay": 215.0,
+        "power": 1.0614754999999999e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19785.0,
-        "power": 6.56047e-07
+        "area": 56.16,
+        "delay": 215.0,
+        "power": 1.0614754999999999e-05
       }
     }
   },
@@ -274,24 +274,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18312.0,
-        "power": 1.92439e-05
+        "area": 822.6,
+        "delay": 1688.0,
+        "power": 0.00030467776
       },
       "opt_area": {
-        "area": null,
-        "delay": -18312.0,
-        "power": 1.92439e-05
+        "area": 822.6,
+        "delay": 1688.0,
+        "power": 0.00030467776
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18221.0,
-        "power": 1.8076e-05
+        "area": 868.68,
+        "delay": 1779.0,
+        "power": 0.00028788452999999997
       },
       "opt_power": {
-        "area": null,
-        "delay": -18315.0,
-        "power": 1.5971e-05
+        "area": 825.48,
+        "delay": 1685.0,
+        "power": 0.00025483931
       }
     }
   },
@@ -311,24 +311,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19381.0,
-        "power": 7.58259e-06
+        "area": 597.6,
+        "delay": 619.0,
+        "power": 0.00012796345999999999
       },
       "opt_area": {
-        "area": null,
-        "delay": -19381.0,
-        "power": 7.58259e-06
+        "area": 597.6,
+        "delay": 619.0,
+        "power": 0.00012796345999999999
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19381.0,
-        "power": 7.58259e-06
+        "area": 597.6,
+        "delay": 619.0,
+        "power": 0.00012796345999999999
       },
       "opt_power": {
-        "area": null,
-        "delay": -19381.0,
-        "power": 7.58259e-06
+        "area": 597.6,
+        "delay": 619.0,
+        "power": 0.00012796345999999999
       }
     }
   },
@@ -348,24 +348,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19572.0,
-        "power": 4.56575e-07
+        "area": 29.88,
+        "delay": 428.0,
+        "power": 7.8061642e-06
       },
       "opt_area": {
-        "area": null,
-        "delay": -19590.0,
-        "power": 5.05292e-07
+        "area": 41.4,
+        "delay": 410.0,
+        "power": 8.172381e-06
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19590.0,
-        "power": 5.05292e-07
+        "area": 41.4,
+        "delay": 410.0,
+        "power": 8.172381e-06
       },
       "opt_power": {
-        "area": null,
-        "delay": -19590.0,
-        "power": 5.05292e-07
+        "area": 41.4,
+        "delay": 410.0,
+        "power": 8.172381e-06
       }
     }
   },
@@ -385,24 +385,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19529.0,
-        "power": 3.0827e-06
+        "area": 117.0,
+        "delay": 471.0,
+        "power": 4.9076393000000004e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19529.0,
-        "power": 3.0827e-06
+        "area": 117.0,
+        "delay": 471.0,
+        "power": 4.9076293e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19508.0,
-        "power": 2.71849e-06
+        "area": 154.44,
+        "delay": 492.0,
+        "power": 4.3848744e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19529.0,
-        "power": 3.0827e-06
+        "area": 117.0,
+        "delay": 471.0,
+        "power": 4.9076293e-05
       }
     }
   },
@@ -422,24 +422,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19750.0,
-        "power": 2.22292e-06
+        "area": 47.88,
+        "delay": 250.0,
+        "power": 4.1090161e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19747.0,
-        "power": 2.15241e-06
+        "area": 43.92,
+        "delay": 253.0,
+        "power": 3.9833747000000006e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19858.0,
-        "power": 5.58926e-06
+        "area": 96.48,
+        "delay": 142.0,
+        "power": 0.00010436075900000001
       },
       "opt_power": {
-        "area": null,
-        "delay": -19747.0,
-        "power": 2.15241e-06
+        "area": 43.92,
+        "delay": 253.0,
+        "power": 3.9833747000000006e-05
       }
     }
   },
@@ -459,24 +459,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19866.0,
-        "power": 8.24425e-07
+        "area": 16.56,
+        "delay": 134.0,
+        "power": 1.5264425e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19827.0,
-        "power": 8.23688e-07
+        "area": 16.56,
+        "delay": 173.0,
+        "power": 1.52636875e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19827.0,
-        "power": 8.23688e-07
+        "area": 16.56,
+        "delay": 173.0,
+        "power": 1.52636875e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19827.0,
-        "power": 8.23688e-07
+        "area": 16.56,
+        "delay": 173.0,
+        "power": 1.52636875e-05
       }
     }
   },
@@ -496,24 +496,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18160.0,
-        "power": 5.8217e-05
+        "area": 750.24,
+        "delay": 1840.0,
+        "power": 0.00109570493
       },
       "opt_area": {
-        "area": null,
-        "delay": -18158.0,
-        "power": 7.1331e-05
+        "area": 752.04,
+        "delay": 1842.0,
+        "power": 0.00135774456
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18025.0,
-        "power": 5.70148e-05
+        "area": 753.48,
+        "delay": 1975.0,
+        "power": 0.00107339839
       },
       "opt_power": {
-        "area": null,
-        "delay": -18160.0,
-        "power": 5.8217e-05
+        "area": 750.24,
+        "delay": 1840.0,
+        "power": 0.00109570493
       }
     }
   },
@@ -533,24 +533,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19502.0,
-        "power": 5.51732e-06
+        "area": 181.08,
+        "delay": 498.0,
+        "power": 9.8708144e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19458.0,
-        "power": 6.91048e-06
+        "area": 140.04,
+        "delay": 542.0,
+        "power": 0.00012857912699999998
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19546.0,
-        "power": 7.07478e-06
+        "area": 148.32,
+        "delay": 454.0,
+        "power": 0.000131669936
       },
       "opt_power": {
-        "area": null,
-        "delay": -19502.0,
-        "power": 5.51732e-06
+        "area": 181.08,
+        "delay": 498.0,
+        "power": 9.8708144e-05
       }
     }
   },
@@ -570,24 +570,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19105.0,
-        "power": 3.25082e-06
+        "area": 54.0,
+        "delay": 895.0,
+        "power": 6.0309572999999995e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19105.0,
-        "power": 3.25082e-06
+        "area": 54.0,
+        "delay": 895.0,
+        "power": 6.0309572999999995e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19105.0,
-        "power": 3.25082e-06
+        "area": 54.0,
+        "delay": 895.0,
+        "power": 6.0309572999999995e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19105.0,
-        "power": 3.25082e-06
+        "area": 54.0,
+        "delay": 895.0,
+        "power": 6.0309572999999995e-05
       }
     }
   },
@@ -607,24 +607,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19938.0,
-        "power": 3.9266e-08
+        "area": 3.96,
+        "delay": 62.0,
+        "power": 6.1392763e-07
       },
       "opt_area": {
-        "area": null,
-        "delay": -19938.0,
-        "power": 3.9266e-08
+        "area": 3.96,
+        "delay": 62.0,
+        "power": 6.1392763e-07
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19938.0,
-        "power": 3.9266e-08
+        "area": 3.96,
+        "delay": 62.0,
+        "power": 6.1392763e-07
       },
       "opt_power": {
-        "area": null,
-        "delay": -19938.0,
-        "power": 3.9266e-08
+        "area": 3.96,
+        "delay": 62.0,
+        "power": 6.1392763e-07
       }
     }
   },
@@ -644,24 +644,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19710.0,
-        "power": 3.12689e-06
+        "area": 74.16,
+        "delay": 290.0,
+        "power": 5.7678548e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19711.0,
-        "power": 2.77007e-06
+        "area": 56.88,
+        "delay": 289.0,
+        "power": 5.1569938e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19749.0,
-        "power": 3.01782e-06
+        "area": 70.2,
+        "delay": 251.0,
+        "power": 5.5390271e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19731.0,
-        "power": 2.3959e-06
+        "area": 54.36,
+        "delay": 269.0,
+        "power": 4.4046522e-05
       }
     }
   },
@@ -681,24 +681,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18911.0,
-        "power": 2.51059e-05
+        "area": 722.52,
+        "delay": 1089.0,
+        "power": 0.00042944267
       },
       "opt_area": {
-        "area": null,
-        "delay": -18911.0,
-        "power": 2.51059e-05
+        "area": 722.52,
+        "delay": 1089.0,
+        "power": 0.00042944267
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18911.0,
-        "power": 2.51059e-05
+        "area": 722.52,
+        "delay": 1089.0,
+        "power": 0.00042944267
       },
       "opt_power": {
-        "area": null,
-        "delay": -18911.0,
-        "power": 2.51059e-05
+        "area": 722.52,
+        "delay": 1089.0,
+        "power": 0.00042944267
       }
     }
   },
@@ -718,24 +718,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19555.0,
-        "power": 3.23757e-06
+        "area": 148.68,
+        "delay": 445.0,
+        "power": 4.8128899e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -18143.0,
-        "power": 5.70912e-07
+        "area": 116.64,
+        "delay": 1857.0,
+        "power": 6.363242e-06
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19301.0,
-        "power": 6.72651e-07
+        "area": 102.24,
+        "delay": 699.0,
+        "power": 9.47669e-06
       },
       "opt_power": {
-        "area": null,
-        "delay": -18143.0,
-        "power": 5.70912e-07
+        "area": 116.64,
+        "delay": 1857.0,
+        "power": 6.363242e-06
       }
     }
   },
@@ -755,24 +755,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19766.0,
-        "power": 8.27591e-07
+        "area": 27.72,
+        "delay": 234.0,
+        "power": 1.4559651e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19766.0,
-        "power": 8.27591e-07
+        "area": 27.72,
+        "delay": 234.0,
+        "power": 1.4559651e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19766.0,
-        "power": 8.27591e-07
+        "area": 27.72,
+        "delay": 234.0,
+        "power": 1.4559651e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19766.0,
-        "power": 8.27591e-07
+        "area": 27.72,
+        "delay": 234.0,
+        "power": 1.4559651e-05
       }
     }
   },
@@ -792,24 +792,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19468.0,
-        "power": 1.91181e-05
+        "area": 495.36,
+        "delay": 532.0,
+        "power": 0.00034873999000000004
       },
       "opt_area": {
-        "area": null,
-        "delay": -19856.0,
-        "power": 1.47617e-05
+        "area": 333.72,
+        "delay": 144.0,
+        "power": 0.00027149255000000005
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19856.0,
-        "power": 1.47617e-05
+        "area": 333.72,
+        "delay": 144.0,
+        "power": 0.00027149255000000005
       },
       "opt_power": {
-        "area": null,
-        "delay": -19856.0,
-        "power": 1.47617e-05
+        "area": 333.72,
+        "delay": 144.0,
+        "power": 0.00027149255000000005
       }
     }
   },
@@ -829,24 +829,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18883.0,
-        "power": 1.10701e-05
+        "area": 353.16,
+        "delay": 1117.0,
+        "power": 0.00018541917
       },
       "opt_area": {
-        "area": null,
-        "delay": -18870.0,
-        "power": 1.05547e-05
+        "area": 336.6,
+        "delay": 1130.0,
+        "power": 0.00017673991999999999
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18993.0,
-        "power": 1.03488e-05
+        "area": 554.4,
+        "delay": 1007.0,
+        "power": 0.00017226407
       },
       "opt_power": {
-        "area": null,
-        "delay": -18870.0,
-        "power": 1.05547e-05
+        "area": 336.6,
+        "delay": 1130.0,
+        "power": 0.00017673991999999999
       }
     }
   },
@@ -866,24 +866,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -17895.0,
-        "power": 9.39673e-05
+        "area": 1672.56,
+        "delay": 2105.0,
+        "power": 0.00170435144
       },
       "opt_area": {
-        "area": null,
-        "delay": -17677.0,
-        "power": 9.01776e-05
+        "area": 1590.12,
+        "delay": 2323.0,
+        "power": 0.0016509905199999998
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18324.0,
-        "power": 0.000163174
+        "area": 2707.56,
+        "delay": 1676.0,
+        "power": 0.0030341554000000003
       },
       "opt_power": {
-        "area": null,
-        "delay": -18324.0,
-        "power": 0.000163174
+        "area": 2707.56,
+        "delay": 1676.0,
+        "power": 0.0030341554000000003
       }
     }
   },
@@ -903,24 +903,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18609.0,
-        "power": 3.44311e-05
+        "area": 735.84,
+        "delay": 1391.0,
+        "power": 0.0006233472399999999
       },
       "opt_area": {
-        "area": null,
-        "delay": -19143.0,
-        "power": 1.74725e-05
+        "area": 420.84,
+        "delay": 857.0,
+        "power": 0.00031391184999999996
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18878.0,
-        "power": 2.67331e-05
+        "area": 852.48,
+        "delay": 1122.0,
+        "power": 0.00046143033
       },
       "opt_power": {
-        "area": null,
-        "delay": -19143.0,
-        "power": 1.74725e-05
+        "area": 420.84,
+        "delay": 857.0,
+        "power": 0.00031391184999999996
       }
     }
   },
@@ -940,24 +940,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18575.0,
-        "power": 3.81982e-05
+        "area": 606.24,
+        "delay": 1425.0,
+        "power": 0.00070266179
       },
       "opt_area": {
-        "area": null,
-        "delay": -18608.0,
-        "power": 3.43554e-05
+        "area": 573.48,
+        "delay": 1392.0,
+        "power": 0.0006299343899999999
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18962.0,
-        "power": 4.85791e-05
+        "area": 798.48,
+        "delay": 1038.0,
+        "power": 0.0008963441799999999
       },
       "opt_power": {
-        "area": null,
-        "delay": -18962.0,
-        "power": 4.85791e-05
+        "area": 798.48,
+        "delay": 1038.0,
+        "power": 0.0008963441799999999
       }
     }
   },
@@ -977,24 +977,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18619.0,
-        "power": 4.00816e-05
+        "area": 891.36,
+        "delay": 1381.0,
+        "power": 0.0007319979599999999
       },
       "opt_area": {
-        "area": null,
-        "delay": -18945.0,
-        "power": 1.51148e-05
+        "area": 543.96,
+        "delay": 1055.0,
+        "power": 0.00024305469
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18945.0,
-        "power": 1.51148e-05
+        "area": 543.96,
+        "delay": 1055.0,
+        "power": 0.00024305469
       },
       "opt_power": {
-        "area": null,
-        "delay": -18945.0,
-        "power": 1.51148e-05
+        "area": 543.96,
+        "delay": 1055.0,
+        "power": 0.00024305469
       }
     }
   },
@@ -1014,24 +1014,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -16230.0,
-        "power": 0.000331114
+        "area": 4785.12,
+        "delay": 3770.0,
+        "power": 0.0062093909
       },
       "opt_area": {
-        "area": null,
-        "delay": -16230.0,
-        "power": 0.000331114
+        "area": 4785.12,
+        "delay": 3770.0,
+        "power": 0.0062093909
       },
       "opt_delay": {
-        "area": null,
-        "delay": -16802.0,
-        "power": 0.00038125
+        "area": 5606.28,
+        "delay": 3198.0,
+        "power": 0.007152688
       },
       "opt_power": {
-        "area": null,
-        "delay": -16802.0,
-        "power": 0.00038125
+        "area": 5606.28,
+        "delay": 3198.0,
+        "power": 0.007152688
       }
     }
   },
@@ -1051,24 +1051,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18397.0,
-        "power": 8.48158e-05
+        "area": 1003.68,
+        "delay": 1603.0,
+        "power": 0.00163311924
       },
       "opt_area": {
-        "area": null,
-        "delay": -18591.0,
-        "power": 7.29e-05
+        "area": 996.12,
+        "delay": 1409.0,
+        "power": 0.00139597815
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18591.0,
-        "power": 7.29e-05
+        "area": 996.12,
+        "delay": 1409.0,
+        "power": 0.00139597815
       },
       "opt_power": {
-        "area": null,
-        "delay": -18591.0,
-        "power": 7.29e-05
+        "area": 996.12,
+        "delay": 1409.0,
+        "power": 0.00139597815
       }
     }
   },
@@ -1088,24 +1088,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19770.0,
-        "power": 1.74226e-06
+        "area": 42.12,
+        "delay": 230.0,
+        "power": 3.1938593e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19866.0,
-        "power": 1.26267e-06
+        "area": 25.2,
+        "delay": 134.0,
+        "power": 2.34312095e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19866.0,
-        "power": 1.26267e-06
+        "area": 25.2,
+        "delay": 134.0,
+        "power": 2.34312095e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19866.0,
-        "power": 1.26267e-06
+        "area": 25.2,
+        "delay": 134.0,
+        "power": 2.34312095e-05
       }
     }
   },
@@ -1125,24 +1125,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19082.0,
-        "power": 9.11996e-06
+        "area": 231.48,
+        "delay": 918.0,
+        "power": 0.000167909452
       },
       "opt_area": {
-        "area": null,
-        "delay": -19084.0,
-        "power": 9.10963e-06
+        "area": 230.76,
+        "delay": 916.0,
+        "power": 0.000167611855
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19082.0,
-        "power": 9.11996e-06
+        "area": 231.48,
+        "delay": 918.0,
+        "power": 0.000167909452
       },
       "opt_power": {
-        "area": null,
-        "delay": -19084.0,
-        "power": 9.10963e-06
+        "area": 230.76,
+        "delay": 916.0,
+        "power": 0.000167611855
       }
     }
   },
@@ -1162,24 +1162,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19762.0,
-        "power": 2.77855e-07
+        "area": 31.32,
+        "delay": 238.0,
+        "power": 4.017872e-06
       },
       "opt_area": {
-        "area": null,
-        "delay": -19764.0,
-        "power": 2.87014e-07
+        "area": 32.76,
+        "delay": 236.0,
+        "power": 4.2644549e-06
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19762.0,
-        "power": 2.77855e-07
+        "area": 31.32,
+        "delay": 238.0,
+        "power": 4.017872e-06
       },
       "opt_power": {
-        "area": null,
-        "delay": -19764.0,
-        "power": 2.87014e-07
+        "area": 32.76,
+        "delay": 236.0,
+        "power": 4.2644549e-06
       }
     }
   },
@@ -1199,24 +1199,24 @@
     "level": "easy",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18236.0,
-        "power": 8.26326e-06
+        "area": 660.96,
+        "delay": 1764.0,
+        "power": 9.125602000000001e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19404.0,
-        "power": 1.03029e-06
+        "area": 120.96,
+        "delay": 596.0,
+        "power": 1.530058e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18735.0,
-        "power": 1.10466e-06
+        "area": 191.16,
+        "delay": 1265.0,
+        "power": 6.787257e-06
       },
       "opt_power": {
-        "area": null,
-        "delay": -19530.0,
-        "power": 1.07401e-06
+        "area": 127.44,
+        "delay": 470.0,
+        "power": 1.5785394e-05
       }
     }
   },
@@ -1236,24 +1236,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19842.0,
-        "power": 5.13471e-07
+        "area": 55.8,
+        "delay": 158.0,
+        "power": 7.562309e-06
       },
       "opt_area": {
-        "area": null,
-        "delay": -19842.0,
-        "power": 5.13412e-07
+        "area": 55.8,
+        "delay": 158.0,
+        "power": 7.561119e-06
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19842.0,
-        "power": 5.13412e-07
+        "area": 55.8,
+        "delay": 158.0,
+        "power": 7.561119e-06
       },
       "opt_power": {
-        "area": null,
-        "delay": -19842.0,
-        "power": 5.13412e-07
+        "area": 55.8,
+        "delay": 158.0,
+        "power": 7.561119e-06
       }
     }
   },
@@ -1273,24 +1273,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19451.0,
-        "power": 2.25174e-06
+        "area": 94.68,
+        "delay": 549.0,
+        "power": 3.6054847e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19422.0,
-        "power": 2.05519e-06
+        "area": 106.2,
+        "delay": 578.0,
+        "power": 3.3600841e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19451.0,
-        "power": 2.25174e-06
+        "area": 94.68,
+        "delay": 549.0,
+        "power": 3.6054847e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19422.0,
-        "power": 2.05519e-06
+        "area": 106.2,
+        "delay": 578.0,
+        "power": 3.3600841e-05
       }
     }
   },
@@ -1310,24 +1310,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": 34472.0,
-        "power": 0.000430009
+        "area": 15211.44,
+        "delay": 54472.0,
+        "power": 0.007158604000000001
       },
       "opt_area": {
-        "area": null,
-        "delay": 34474.0,
-        "power": 0.000427809
+        "area": 15143.76,
+        "delay": 54474.0,
+        "power": 0.0071188409
       },
       "opt_delay": {
-        "area": null,
-        "delay": 34472.0,
-        "power": 0.000430009
+        "area": 15211.44,
+        "delay": 54472.0,
+        "power": 0.007158604000000001
       },
       "opt_power": {
-        "area": null,
-        "delay": 34474.0,
-        "power": 0.000427809
+        "area": 15143.76,
+        "delay": 54474.0,
+        "power": 0.0071188409
       }
     }
   },
@@ -1347,24 +1347,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19091.0,
-        "power": 2.57088e-05
+        "area": 453.96,
+        "delay": 909.0,
+        "power": 0.00047986096
       },
       "opt_area": {
-        "area": null,
-        "delay": -19062.0,
-        "power": 2.44164e-05
+        "area": 402.84,
+        "delay": 938.0,
+        "power": 0.00045721989
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19379.0,
-        "power": 3.65123e-05
+        "area": 717.12,
+        "delay": 621.0,
+        "power": 0.00066778953
       },
       "opt_power": {
-        "area": null,
-        "delay": -19062.0,
-        "power": 2.44164e-05
+        "area": 402.84,
+        "delay": 938.0,
+        "power": 0.00045721989
       }
     }
   },
@@ -1384,24 +1384,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18316.0,
-        "power": 8.51635e-06
+        "area": 283.68,
+        "delay": 1684.0,
+        "power": 0.00013632934000000003
       },
       "opt_area": {
-        "area": null,
-        "delay": -18316.0,
-        "power": 8.51635e-06
+        "area": 283.68,
+        "delay": 1684.0,
+        "power": 0.00013632934000000003
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18339.0,
-        "power": 8.07302e-06
+        "area": 298.8,
+        "delay": 1661.0,
+        "power": 0.00012936752
       },
       "opt_power": {
-        "area": null,
-        "delay": -18654.0,
-        "power": 5.86518e-06
+        "area": 311.04,
+        "delay": 1346.0,
+        "power": 9.370455000000001e-05
       }
     }
   },
@@ -1421,24 +1421,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19753.0,
-        "power": 2.02571e-06
+        "area": 46.8,
+        "delay": 247.0,
+        "power": 3.7327979e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19706.0,
-        "power": 2.06737e-06
+        "area": 46.8,
+        "delay": 294.0,
+        "power": 3.8448507e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19689.0,
-        "power": 2.24774e-06
+        "area": 46.44,
+        "delay": 311.0,
+        "power": 4.1734022e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19707.0,
-        "power": 2.23109e-06
+        "area": 43.92,
+        "delay": 293.0,
+        "power": 4.1543003e-05
       }
     }
   },
@@ -1458,24 +1458,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19759.0,
-        "power": 1.35003e-06
+        "area": 24.84,
+        "delay": 241.0,
+        "power": 2.52664203e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19763.0,
-        "power": 1.28315e-06
+        "area": 24.12,
+        "delay": 237.0,
+        "power": 2.40803804e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19759.0,
-        "power": 1.35003e-06
+        "area": 24.84,
+        "delay": 241.0,
+        "power": 2.52664203e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19763.0,
-        "power": 1.28315e-06
+        "area": 24.12,
+        "delay": 237.0,
+        "power": 2.40803804e-05
       }
     }
   },
@@ -1495,24 +1495,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18341.0,
-        "power": 9.83368e-05
+        "area": 2587.32,
+        "delay": 1659.0,
+        "power": 0.0017062406
       },
       "opt_area": {
-        "area": null,
-        "delay": -18722.0,
-        "power": 9.93849e-05
+        "area": 2747.16,
+        "delay": 1278.0,
+        "power": 0.0017129349999999998
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18703.0,
-        "power": 0.000128098
+        "area": 2905.56,
+        "delay": 1297.0,
+        "power": 0.0022634113999999996
       },
       "opt_power": {
-        "area": null,
-        "delay": -18703.0,
-        "power": 0.000128098
+        "area": 2905.56,
+        "delay": 1297.0,
+        "power": 0.0022634113999999996
       }
     }
   },
@@ -1532,24 +1532,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19638.0,
-        "power": 2.39842e-06
+        "area": 55.08,
+        "delay": 362.0,
+        "power": 4.4267386000000004e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19837.0,
-        "power": 1.04654e-06
+        "area": 21.6,
+        "delay": 163.0,
+        "power": 1.9521384799999998e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19837.0,
-        "power": 1.04654e-06
+        "area": 21.6,
+        "delay": 163.0,
+        "power": 1.9521384799999998e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19837.0,
-        "power": 1.04654e-06
+        "area": 21.6,
+        "delay": 163.0,
+        "power": 1.9521384799999998e-05
       }
     }
   },
@@ -1575,19 +1575,19 @@
         "error": "Genus timeout after 600 seconds"
       },
       "opt_area": {
-        "area": null,
-        "delay": -19228.0,
-        "power": 7.49481e-06
+        "area": 739.08,
+        "delay": 772.0,
+        "power": 0.0001145126
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19228.0,
-        "power": 7.49481e-06
+        "area": 739.08,
+        "delay": 772.0,
+        "power": 0.0001145126
       },
       "opt_power": {
-        "area": null,
-        "delay": -19228.0,
-        "power": 7.49481e-06
+        "area": 739.08,
+        "delay": 772.0,
+        "power": 0.0001145126
       }
     }
   },
@@ -1607,24 +1607,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19686.0,
-        "power": 4.04481e-05
+        "area": 860.4,
+        "delay": 314.0,
+        "power": 0.00074835483
       },
       "opt_area": {
-        "area": null,
-        "delay": -19566.0,
-        "power": 3.938e-05
+        "area": 849.6,
+        "delay": 434.0,
+        "power": 0.0007367492600000001
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19547.0,
-        "power": 3.94619e-05
+        "area": 855.36,
+        "delay": 453.0,
+        "power": 0.00073779846
       },
       "opt_power": {
-        "area": null,
-        "delay": -19667.0,
-        "power": 4.04037e-05
+        "area": 862.92,
+        "delay": 333.0,
+        "power": 0.00074714077
       }
     }
   },
@@ -1644,24 +1644,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -16700.0,
-        "power": 0.000232321
+        "area": 3105.36,
+        "delay": 3300.0,
+        "power": 0.0043803669
       },
       "opt_area": {
-        "area": null,
-        "delay": -16700.0,
-        "power": 0.000239389
+        "area": 3103.56,
+        "delay": 3300.0,
+        "power": 0.0045218154
       },
       "opt_delay": {
-        "area": null,
-        "delay": -17233.0,
-        "power": 0.000656176
+        "area": 11231.64,
+        "delay": 2767.0,
+        "power": 0.012148299699999998
       },
       "opt_power": {
-        "area": null,
-        "delay": -16700.0,
-        "power": 0.000232321
+        "area": 3105.36,
+        "delay": 3300.0,
+        "power": 0.0043803669
       }
     }
   },
@@ -1681,24 +1681,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19356.0,
-        "power": 1.6222e-05
+        "area": 347.76,
+        "delay": 644.0,
+        "power": 0.00030222812
       },
       "opt_area": {
-        "area": null,
-        "delay": -18943.0,
-        "power": 8.68345e-06
+        "area": 225.72,
+        "delay": 1057.0,
+        "power": 0.000160542072
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19290.0,
-        "power": 1.67814e-05
+        "area": 326.16,
+        "delay": 710.0,
+        "power": 0.00031251626
       },
       "opt_power": {
-        "area": null,
-        "delay": -18943.0,
-        "power": 8.68345e-06
+        "area": 225.72,
+        "delay": 1057.0,
+        "power": 0.000160542072
       }
     }
   },
@@ -1718,24 +1718,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19051.0,
-        "power": 2.40312e-05
+        "area": 693.72,
+        "delay": 949.0,
+        "power": 0.00041054201
       },
       "opt_area": {
-        "area": null,
-        "delay": -19011.0,
-        "power": 2.42355e-05
+        "area": 682.2,
+        "delay": 989.0,
+        "power": 0.00041481061
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19264.0,
-        "power": 9.54542e-05
+        "area": 1561.32,
+        "delay": 736.0,
+        "power": 0.0017739084600000002
       },
       "opt_power": {
-        "area": null,
-        "delay": -19011.0,
-        "power": 2.42355e-05
+        "area": 682.2,
+        "delay": 989.0,
+        "power": 0.00041481061
       }
     }
   },
@@ -1755,24 +1755,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -17145.0,
-        "power": 0.000127341
+        "area": 2199.96,
+        "delay": 2855.0,
+        "power": 0.00236022117
       },
       "opt_area": {
-        "area": null,
-        "delay": -16961.0,
-        "power": 0.000115739
+        "area": 2248.56,
+        "delay": 3039.0,
+        "power": 0.00212651477
       },
       "opt_delay": {
-        "area": null,
-        "delay": -17141.0,
-        "power": 0.000127962
+        "area": 2210.76,
+        "delay": 2859.0,
+        "power": 0.00237109154
       },
       "opt_power": {
-        "area": null,
-        "delay": -16961.0,
-        "power": 0.000115739
+        "area": 2248.56,
+        "delay": 3039.0,
+        "power": 0.00212651477
       }
     }
   },
@@ -1792,24 +1792,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19106.0,
-        "power": 2.74117e-05
+        "area": 561.96,
+        "delay": 894.0,
+        "power": 0.00049854934
       },
       "opt_area": {
-        "area": null,
-        "delay": -19078.0,
-        "power": 1.85482e-05
+        "area": 537.12,
+        "delay": 922.0,
+        "power": 0.00032170874
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19293.0,
-        "power": 5.14308e-05
+        "area": 964.8,
+        "delay": 707.0,
+        "power": 0.0009528903399999999
       },
       "opt_power": {
-        "area": null,
-        "delay": -19078.0,
-        "power": 1.85482e-05
+        "area": 537.12,
+        "delay": 922.0,
+        "power": 0.00032170874
       }
     }
   },
@@ -1829,24 +1829,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -16911.0,
-        "power": 0.000359497
+        "area": 5928.12,
+        "delay": 3089.0,
+        "power": 0.0064255145
       },
       "opt_area": {
-        "area": null,
-        "delay": -16092.0,
-        "power": 0.000455554
+        "area": 4866.12,
+        "delay": 3908.0,
+        "power": 0.008150366999999999
       },
       "opt_delay": {
-        "area": null,
-        "delay": -16911.0,
-        "power": 0.000359497
+        "area": 5928.12,
+        "delay": 3089.0,
+        "power": 0.0064255145
       },
       "opt_power": {
-        "area": null,
-        "delay": -16092.0,
-        "power": 0.000455554
+        "area": 4866.12,
+        "delay": 3908.0,
+        "power": 0.008150366999999999
       }
     }
   },
@@ -1866,24 +1866,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19702.0,
-        "power": 4.67638e-06
+        "area": 99.0,
+        "delay": 298.0,
+        "power": 8.7172822e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19700.0,
-        "power": 4.62664e-06
+        "area": 99.72,
+        "delay": 300.0,
+        "power": 8.6027195e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19770.0,
-        "power": 6.90994e-06
+        "area": 134.64,
+        "delay": 230.0,
+        "power": 0.000129390849
       },
       "opt_power": {
-        "area": null,
-        "delay": -19700.0,
-        "power": 4.62664e-06
+        "area": 99.72,
+        "delay": 300.0,
+        "power": 8.6027195e-05
       }
     }
   },
@@ -1903,24 +1903,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19811.0,
-        "power": 9.63476e-07
+        "area": 66.6,
+        "delay": 189.0,
+        "power": 1.6185894e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19811.0,
-        "power": 9.63476e-07
+        "area": 66.6,
+        "delay": 189.0,
+        "power": 1.6185894e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19811.0,
-        "power": 9.63476e-07
+        "area": 66.6,
+        "delay": 189.0,
+        "power": 1.6185894e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19811.0,
-        "power": 9.63476e-07
+        "area": 66.6,
+        "delay": 189.0,
+        "power": 1.6185894e-05
       }
     }
   },
@@ -1940,24 +1940,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18316.0,
-        "power": 2.38013e-06
+        "area": 216.72,
+        "delay": 1684.0,
+        "power": 3.1548337999999995e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -18479.0,
-        "power": 1.21119e-06
+        "area": 172.44,
+        "delay": 1521.0,
+        "power": 1.5650921e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18479.0,
-        "power": 1.21119e-06
+        "area": 172.44,
+        "delay": 1521.0,
+        "power": 1.5650921e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -18479.0,
-        "power": 1.21119e-06
+        "area": 172.44,
+        "delay": 1521.0,
+        "power": 1.5650921e-05
       }
     }
   },
@@ -1977,24 +1977,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19109.0,
-        "power": 4.25822e-06
+        "area": 144.0,
+        "delay": 891.0,
+        "power": 6.774824999999999e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19109.0,
-        "power": 4.25822e-06
+        "area": 144.0,
+        "delay": 891.0,
+        "power": 6.774824999999999e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19109.0,
-        "power": 4.25822e-06
+        "area": 144.0,
+        "delay": 891.0,
+        "power": 6.774824999999999e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19109.0,
-        "power": 4.25822e-06
+        "area": 144.0,
+        "delay": 891.0,
+        "power": 6.774824999999999e-05
       }
     }
   },
@@ -2014,24 +2014,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18934.0,
-        "power": 7.04947e-06
+        "area": 426.6,
+        "delay": 1066.0,
+        "power": 0.00011272889999999999
       },
       "opt_area": {
-        "area": null,
-        "delay": -18985.0,
-        "power": 6.82645e-06
+        "area": 373.68,
+        "delay": 1015.0,
+        "power": 0.00011010219000000001
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18985.0,
-        "power": 6.82645e-06
+        "area": 373.68,
+        "delay": 1015.0,
+        "power": 0.00011010219000000001
       },
       "opt_power": {
-        "area": null,
-        "delay": -18985.0,
-        "power": 6.82645e-06
+        "area": 373.68,
+        "delay": 1015.0,
+        "power": 0.00011010219000000001
       }
     }
   },
@@ -2051,24 +2051,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19564.0,
-        "power": 1.11794e-06
+        "area": 54.72,
+        "delay": 436.0,
+        "power": 1.8186188e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19564.0,
-        "power": 1.11794e-06
+        "area": 54.72,
+        "delay": 436.0,
+        "power": 1.8186188e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19508.0,
-        "power": 1.19158e-06
+        "area": 56.16,
+        "delay": 492.0,
+        "power": 1.9531126e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19564.0,
-        "power": 1.11794e-06
+        "area": 54.72,
+        "delay": 436.0,
+        "power": 1.8186188e-05
       }
     }
   },
@@ -2088,24 +2088,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18907.0,
-        "power": 0.000191538
+        "area": 3594.24,
+        "delay": 1093.0,
+        "power": 0.0035496926
       },
       "opt_area": {
-        "area": null,
-        "delay": -18068.0,
-        "power": 9.54987e-05
+        "area": 2198.16,
+        "delay": 1932.0,
+        "power": 0.00172478853
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18907.0,
-        "power": 0.000191538
+        "area": 3594.24,
+        "delay": 1093.0,
+        "power": 0.0035496926
       },
       "opt_power": {
-        "area": null,
-        "delay": -18068.0,
-        "power": 9.54987e-05
+        "area": 2198.16,
+        "delay": 1932.0,
+        "power": 0.00172478853
       }
     }
   },
@@ -2125,24 +2125,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19798.0,
-        "power": 3.66004e-07
+        "area": 28.44,
+        "delay": 202.0,
+        "power": 5.8468204e-06
       },
       "opt_area": {
-        "area": null,
-        "delay": -19798.0,
-        "power": 3.66004e-07
+        "area": 28.44,
+        "delay": 202.0,
+        "power": 5.8468204e-06
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19671.0,
-        "power": 4.64593e-07
+        "area": 38.52,
+        "delay": 329.0,
+        "power": 7.4866787e-06
       },
       "opt_power": {
-        "area": null,
-        "delay": -19798.0,
-        "power": 3.66004e-07
+        "area": 28.44,
+        "delay": 202.0,
+        "power": 5.8468204e-06
       }
     }
   },
@@ -2162,24 +2162,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -12368.0,
-        "power": 0.00149286
+        "area": 2043.0,
+        "delay": 7632.0,
+        "power": 0.00655371959
       },
       "opt_area": {
-        "area": null,
-        "delay": -12053.0,
-        "power": 0.000442947
+        "area": 1105.92,
+        "delay": 7947.0,
+        "power": 0.0031838347
       },
       "opt_delay": {
-        "area": null,
-        "delay": -11200.0,
-        "power": 0.000172437
+        "area": 1028.16,
+        "delay": 8800.0,
+        "power": 0.0018282931
       },
       "opt_power": {
-        "area": null,
-        "delay": -12053.0,
-        "power": 0.000442947
+        "area": 1105.92,
+        "delay": 7947.0,
+        "power": 0.0031838347
       }
     }
   },
@@ -2199,24 +2199,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19226.0,
-        "power": 2.68522e-05
+        "area": 642.6,
+        "delay": 774.0,
+        "power": 0.0004918526899999999
       },
       "opt_area": {
-        "area": null,
-        "delay": -19217.0,
-        "power": 2.68234e-05
+        "area": 638.64,
+        "delay": 783.0,
+        "power": 0.00049287322
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19050.0,
-        "power": 2.55566e-05
+        "area": 645.48,
+        "delay": 950.0,
+        "power": 0.00046986436
       },
       "opt_power": {
-        "area": null,
-        "delay": -19217.0,
-        "power": 2.68234e-05
+        "area": 638.64,
+        "delay": 783.0,
+        "power": 0.00049287322
       }
     }
   },
@@ -2236,24 +2236,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -17065.0,
-        "power": 4.48328e-05
+        "area": 2741.04,
+        "delay": 2935.0,
+        "power": 0.00070949076
       },
       "opt_area": {
-        "area": null,
-        "delay": -17180.0,
-        "power": 3.02565e-05
+        "area": 2019.96,
+        "delay": 2820.0,
+        "power": 0.00047180793000000006
       },
       "opt_delay": {
-        "area": null,
-        "delay": -17652.0,
-        "power": 5.62435e-05
+        "area": 3054.96,
+        "delay": 2348.0,
+        "power": 0.0008900775
       },
       "opt_power": {
-        "area": null,
-        "delay": -17180.0,
-        "power": 3.02565e-05
+        "area": 2019.96,
+        "delay": 2820.0,
+        "power": 0.00047180793000000006
       }
     }
   },
@@ -2273,24 +2273,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19219.0,
-        "power": 9.2633e-06
+        "area": 232.2,
+        "delay": 781.0,
+        "power": 0.00016897756299999998
       },
       "opt_area": {
-        "area": null,
-        "delay": -19484.0,
-        "power": 8.75487e-06
+        "area": 227.52,
+        "delay": 516.0,
+        "power": 0.00016044253
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19484.0,
-        "power": 8.75487e-06
+        "area": 227.52,
+        "delay": 516.0,
+        "power": 0.00016044253
       },
       "opt_power": {
-        "area": null,
-        "delay": -19484.0,
-        "power": 8.75487e-06
+        "area": 227.52,
+        "delay": 516.0,
+        "power": 0.00016044253
       }
     }
   },
@@ -2310,24 +2310,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -17126.0,
-        "power": 2.97847e-05
+        "area": 805.68,
+        "delay": 2874.0,
+        "power": 0.0005324268
       },
       "opt_area": {
-        "area": null,
-        "delay": -16530.0,
-        "power": 2.03568e-05
+        "area": 748.08,
+        "delay": 3470.0,
+        "power": 0.00035942223
       },
       "opt_delay": {
-        "area": null,
-        "delay": -17941.0,
-        "power": 1.88075e-05
+        "area": 954.0,
+        "delay": 2059.0,
+        "power": 0.00031983497999999995
       },
       "opt_power": {
-        "area": null,
-        "delay": -16530.0,
-        "power": 2.03568e-05
+        "area": 748.08,
+        "delay": 3470.0,
+        "power": 0.00035942223
       }
     }
   },
@@ -2347,24 +2347,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -17966.0,
-        "power": 1.49656e-05
+        "area": 561.6,
+        "delay": 2034.0,
+        "power": 0.00024994255
       },
       "opt_area": {
-        "area": null,
-        "delay": -17430.0,
-        "power": 1.18194e-05
+        "area": 605.88,
+        "delay": 2570.0,
+        "power": 0.00019926238999999998
       },
       "opt_delay": {
-        "area": null,
-        "delay": -17487.0,
-        "power": 1.34793e-05
+        "area": 764.64,
+        "delay": 2513.0,
+        "power": 0.00022871991
       },
       "opt_power": {
-        "area": null,
-        "delay": -17954.0,
-        "power": 1.51322e-05
+        "area": 565.2,
+        "delay": 2046.0,
+        "power": 0.00025290432
       }
     }
   },
@@ -2384,24 +2384,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -9810.0,
-        "power": 3.32625e-06
+        "area": 76.32,
+        "delay": 258.0,
+        "power": 6.1325891e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -9793.0,
-        "power": 2.72772e-06
+        "area": 60.12,
+        "delay": 244.0,
+        "power": 5.0516252e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -9793.0,
-        "power": 2.72772e-06
+        "area": 60.12,
+        "delay": 244.0,
+        "power": 5.0516252e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -9793.0,
-        "power": 2.72772e-06
+        "area": 60.12,
+        "delay": 244.0,
+        "power": 5.0516252e-05
       }
     }
   },
@@ -2421,24 +2421,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -9876.0,
-        "power": 4.15841e-06
+        "area": 86.76,
+        "delay": 204.0,
+        "power": 7.685041599999999e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -9876.0,
-        "power": 4.50149e-06
+        "area": 99.0,
+        "delay": 232.0,
+        "power": 8.288149299999999e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -9876.0,
-        "power": 4.15841e-06
+        "area": 86.76,
+        "delay": 204.0,
+        "power": 7.685041599999999e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -9876.0,
-        "power": 4.50149e-06
+        "area": 99.0,
+        "delay": 232.0,
+        "power": 8.288149299999999e-05
       }
     }
   },
@@ -2458,24 +2458,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19790.0,
-        "power": 1.59244e-06
+        "area": 30.6,
+        "delay": 210.0,
+        "power": 2.9569729000000002e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19711.0,
-        "power": 1.82535e-06
+        "area": 33.12,
+        "delay": 289.0,
+        "power": 3.4046108e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19711.0,
-        "power": 1.82535e-06
+        "area": 33.12,
+        "delay": 289.0,
+        "power": 3.4046108e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19711.0,
-        "power": 1.82535e-06
+        "area": 33.12,
+        "delay": 289.0,
+        "power": 3.4046108e-05
       }
     }
   },
@@ -2495,24 +2495,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
+        "area": 159.12,
         "delay": null,
-        "power": 1.32889e-06
+        "power": 1.5331892e-05
       },
       "opt_area": {
-        "area": null,
+        "area": 144.36,
         "delay": null,
-        "power": 1.26881e-06
+        "power": 1.4903388e-05
       },
       "opt_delay": {
-        "area": null,
+        "area": 159.12,
         "delay": null,
-        "power": 1.32889e-06
+        "power": 1.5331892e-05
       },
       "opt_power": {
-        "area": null,
+        "area": 144.36,
         "delay": null,
-        "power": 1.26881e-06
+        "power": 1.4903388e-05
       }
     }
   },
@@ -2532,24 +2532,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19940.0,
-        "power": 5.79288e-07
+        "area": 57.6,
+        "delay": 60.0,
+        "power": 7.968321e-06
       },
       "opt_area": {
-        "area": null,
-        "delay": -19742.0,
-        "power": 1.74147e-06
+        "area": 42.84,
+        "delay": 258.0,
+        "power": 3.2182994000000004e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19785.0,
-        "power": 3.60162e-06
+        "area": 73.44,
+        "delay": 215.0,
+        "power": 6.714320399999999e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19742.0,
-        "power": 1.74147e-06
+        "area": 42.84,
+        "delay": 258.0,
+        "power": 3.2182994000000004e-05
       }
     }
   },
@@ -2569,24 +2569,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -17587.0,
-        "power": 6.38356e-05
+        "area": 1315.44,
+        "delay": 2413.0,
+        "power": 0.00117758526
       },
       "opt_area": {
-        "area": null,
-        "delay": -18145.0,
-        "power": 6.93836e-05
+        "area": 1290.24,
+        "delay": 1855.0,
+        "power": 0.00129134299
       },
       "opt_delay": {
-        "area": null,
-        "delay": -17290.0,
-        "power": 9.83089e-05
+        "area": 2220.12,
+        "delay": 2710.0,
+        "power": 0.00177676012
       },
       "opt_power": {
-        "area": null,
-        "delay": -18145.0,
-        "power": 6.93836e-05
+        "area": 1290.24,
+        "delay": 1855.0,
+        "power": 0.00129134299
       }
     }
   },
@@ -2606,24 +2606,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18777.0,
-        "power": 1.76211e-05
+        "area": 686.52,
+        "delay": 1223.0,
+        "power": 0.00029155532
       },
       "opt_area": {
-        "area": null,
-        "delay": -19082.0,
-        "power": 1.46262e-05
+        "area": 565.92,
+        "delay": 918.0,
+        "power": 0.00023126986999999998
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19082.0,
-        "power": 1.46262e-05
+        "area": 565.92,
+        "delay": 918.0,
+        "power": 0.00023126986999999998
       },
       "opt_power": {
-        "area": null,
-        "delay": -19082.0,
-        "power": 1.46262e-05
+        "area": 565.92,
+        "delay": 918.0,
+        "power": 0.00023126986999999998
       }
     }
   },
@@ -2643,24 +2643,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19803.0,
-        "power": 1.05807e-06
+        "area": 24.12,
+        "delay": 197.0,
+        "power": 1.96105315e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19803.0,
-        "power": 1.05807e-06
+        "area": 24.12,
+        "delay": 197.0,
+        "power": 1.96105315e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19837.0,
-        "power": 1.43509e-06
+        "area": 26.28,
+        "delay": 163.0,
+        "power": 2.6914372900000002e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19803.0,
-        "power": 1.05807e-06
+        "area": 24.12,
+        "delay": 197.0,
+        "power": 1.96105315e-05
       }
     }
   },
@@ -2686,19 +2686,19 @@
         "error": "Genus failed: Command '['genus', '-abort_on_error', '-files', 'run_genus.tcl', '-log', 'genus.log']' returned non-zero exit status 244."
       },
       "opt_area": {
-        "area": null,
-        "delay": -19795.0,
-        "power": 1.22657e-06
+        "area": 28.44,
+        "delay": 205.0,
+        "power": 2.2410688e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19795.0,
-        "power": 1.22657e-06
+        "area": 28.44,
+        "delay": 205.0,
+        "power": 2.2410688e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19795.0,
-        "power": 1.22657e-06
+        "area": 28.44,
+        "delay": 205.0,
+        "power": 2.2410688e-05
       }
     }
   },
@@ -2718,24 +2718,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19505.0,
-        "power": 1.33785e-05
+        "area": 232.56,
+        "delay": 495.0,
+        "power": 0.00025124736399999997
       },
       "opt_area": {
-        "area": null,
-        "delay": -19618.0,
-        "power": 8.98821e-06
+        "area": 205.2,
+        "delay": 382.0,
+        "power": 0.000165307863
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19680.0,
-        "power": 1.10789e-05
+        "area": 249.48,
+        "delay": 320.0,
+        "power": 0.000204401083
       },
       "opt_power": {
-        "area": null,
-        "delay": -19618.0,
-        "power": 8.98821e-06
+        "area": 205.2,
+        "delay": 382.0,
+        "power": 0.000165307863
       }
     }
   },
@@ -2755,24 +2755,24 @@
     "level": "medium",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -16556.0,
-        "power": 1.83784e-05
+        "area": 642.96,
+        "delay": 3444.0,
+        "power": 0.00029358853
       },
       "opt_area": {
-        "area": null,
-        "delay": -17101.0,
-        "power": 1.1279e-05
+        "area": 642.24,
+        "delay": 2899.0,
+        "power": 0.00018391594000000003
       },
       "opt_delay": {
-        "area": null,
-        "delay": -17419.0,
-        "power": 1.56869e-05
+        "area": 807.12,
+        "delay": 2581.0,
+        "power": 0.00025364696
       },
       "opt_power": {
-        "area": null,
-        "delay": -17101.0,
-        "power": 1.1279e-05
+        "area": 642.24,
+        "delay": 2899.0,
+        "power": 0.00018391594000000003
       }
     }
   },
@@ -2792,24 +2792,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19282.0,
-        "power": 2.07102e-05
+        "area": 1899.36,
+        "delay": 718.0,
+        "power": 0.00032317591000000003
       },
       "opt_area": {
-        "area": null,
-        "delay": -19275.0,
-        "power": 9.19314e-06
+        "area": 2153.16,
+        "delay": 725.0,
+        "power": 7.181876e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19275.0,
-        "power": 9.19314e-06
+        "area": 2153.16,
+        "delay": 725.0,
+        "power": 7.181876e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19275.0,
-        "power": 9.19314e-06
+        "area": 2153.16,
+        "delay": 725.0,
+        "power": 7.181876e-05
       }
     }
   },
@@ -2829,24 +2829,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19722.0,
-        "power": 3.21221e-05
+        "area": 565.56,
+        "delay": 278.0,
+        "power": 0.00060105451
       },
       "opt_area": {
-        "area": null,
-        "delay": -19722.0,
-        "power": 3.21221e-05
+        "area": 565.56,
+        "delay": 278.0,
+        "power": 0.00060105451
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19722.0,
-        "power": 3.21221e-05
+        "area": 565.56,
+        "delay": 278.0,
+        "power": 0.00060105451
       },
       "opt_power": {
-        "area": null,
-        "delay": -19722.0,
-        "power": 3.21221e-05
+        "area": 565.56,
+        "delay": 278.0,
+        "power": 0.00060105451
       }
     }
   },
@@ -2866,24 +2866,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19848.0,
-        "power": 2.1451e-07
+        "area": 23.4,
+        "delay": 152.0,
+        "power": 3.1513974e-06
       },
       "opt_area": {
-        "area": null,
-        "delay": -19848.0,
-        "power": 2.1451e-07
+        "area": 23.4,
+        "delay": 152.0,
+        "power": 3.1513974e-06
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19844.0,
-        "power": 2.13831e-07
+        "area": 23.04,
+        "delay": 156.0,
+        "power": 3.3381336e-06
       },
       "opt_power": {
-        "area": null,
-        "delay": -19848.0,
-        "power": 2.1451e-07
+        "area": 23.4,
+        "delay": 152.0,
+        "power": 3.1513974e-06
       }
     }
   },
@@ -2903,24 +2903,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19828.0,
-        "power": 1.42452e-06
+        "area": 28.44,
+        "delay": 172.0,
+        "power": 2.6439443e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19828.0,
-        "power": 1.42452e-06
+        "area": 28.44,
+        "delay": 172.0,
+        "power": 2.6439443e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19828.0,
-        "power": 1.42452e-06
+        "area": 28.44,
+        "delay": 172.0,
+        "power": 2.6439443e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19828.0,
-        "power": 1.42452e-06
+        "area": 28.44,
+        "delay": 172.0,
+        "power": 2.6439443e-05
       }
     }
   },
@@ -2940,24 +2940,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19712.0,
-        "power": 1.47651e-05
+        "area": 241.2,
+        "delay": 288.0,
+        "power": 0.000277195842
       },
       "opt_area": {
-        "area": null,
-        "delay": -19712.0,
-        "power": 1.47651e-05
+        "area": 241.2,
+        "delay": 288.0,
+        "power": 0.000277195842
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19712.0,
-        "power": 1.47651e-05
+        "area": 241.2,
+        "delay": 288.0,
+        "power": 0.000277195842
       },
       "opt_power": {
-        "area": null,
-        "delay": -19712.0,
-        "power": 1.47651e-05
+        "area": 241.2,
+        "delay": 288.0,
+        "power": 0.000277195842
       }
     }
   },
@@ -2977,24 +2977,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19780.0,
-        "power": 1.27379e-06
+        "area": 29.16,
+        "delay": 220.0,
+        "power": 2.3742907e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19791.0,
-        "power": 9.80005e-07
+        "area": 26.64,
+        "delay": 209.0,
+        "power": 1.78124841e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19840.0,
-        "power": 1.62231e-06
+        "area": 33.84,
+        "delay": 160.0,
+        "power": 3.0104748999999997e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19840.0,
-        "power": 1.62231e-06
+        "area": 33.84,
+        "delay": 160.0,
+        "power": 3.0104748999999997e-05
       }
     }
   },
@@ -3014,24 +3014,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19761.0,
-        "power": 2.18253e-06
+        "area": 43.56,
+        "delay": 239.0,
+        "power": 4.0493043000000004e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19789.0,
-        "power": 1.58097e-06
+        "area": 31.68,
+        "delay": 211.0,
+        "power": 2.9151309e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19789.0,
-        "power": 1.58097e-06
+        "area": 31.68,
+        "delay": 211.0,
+        "power": 2.9151309e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19789.0,
-        "power": 1.58097e-06
+        "area": 31.68,
+        "delay": 211.0,
+        "power": 2.9151309e-05
       }
     }
   },
@@ -3051,24 +3051,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19609.0,
-        "power": 6.80408e-05
+        "area": 1374.48,
+        "delay": 391.0,
+        "power": 0.00127344083
       },
       "opt_area": {
-        "area": null,
-        "delay": -19609.0,
-        "power": 6.80408e-05
+        "area": 1374.48,
+        "delay": 391.0,
+        "power": 0.00127344083
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19609.0,
-        "power": 6.80408e-05
+        "area": 1374.48,
+        "delay": 391.0,
+        "power": 0.00127344083
       },
       "opt_power": {
-        "area": null,
-        "delay": -19609.0,
-        "power": 6.80408e-05
+        "area": 1374.48,
+        "delay": 391.0,
+        "power": 0.00127344083
       }
     }
   },
@@ -3088,24 +3088,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19746.0,
-        "power": 1.05262e-07
+        "area": 28.8,
+        "delay": 254.0,
+        "power": 6.847085e-07
       },
       "opt_area": {
-        "area": null,
-        "delay": -19739.0,
-        "power": 9.46955e-08
+        "area": 27.72,
+        "delay": 261.0,
+        "power": 6.128151e-07
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19746.0,
-        "power": 1.05262e-07
+        "area": 28.8,
+        "delay": 254.0,
+        "power": 6.847085e-07
       },
       "opt_power": {
-        "area": null,
-        "delay": -19739.0,
-        "power": 9.46955e-08
+        "area": 27.72,
+        "delay": 261.0,
+        "power": 6.128151e-07
       }
     }
   },
@@ -3125,24 +3125,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19826.0,
-        "power": 5.70457e-07
+        "area": 11.16,
+        "delay": 174.0,
+        "power": 1.0628780799999999e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19826.0,
-        "power": 5.70457e-07
+        "area": 11.16,
+        "delay": 174.0,
+        "power": 1.0628780799999999e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19826.0,
-        "power": 5.70457e-07
+        "area": 11.16,
+        "delay": 174.0,
+        "power": 1.0628780799999999e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19826.0,
-        "power": 5.70457e-07
+        "area": 11.16,
+        "delay": 174.0,
+        "power": 1.0628780799999999e-05
       }
     }
   },
@@ -3162,24 +3162,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19775.0,
-        "power": 0.000451396
+        "area": 6253.92,
+        "delay": 225.0,
+        "power": 0.0086908018
       },
       "opt_area": {
-        "area": null,
-        "delay": -19775.0,
-        "power": 0.000451396
+        "area": 6253.92,
+        "delay": 225.0,
+        "power": 0.0086908018
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19775.0,
-        "power": 0.000451396
+        "area": 6253.92,
+        "delay": 225.0,
+        "power": 0.0086908018
       },
       "opt_power": {
-        "area": null,
-        "delay": -19775.0,
-        "power": 0.000451396
+        "area": 6253.92,
+        "delay": 225.0,
+        "power": 0.0086908018
       }
     }
   },
@@ -3199,24 +3199,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19803.0,
-        "power": 5.70047e-07
+        "area": 12.6,
+        "delay": 197.0,
+        "power": 1.05399147e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19803.0,
-        "power": 5.70047e-07
+        "area": 12.6,
+        "delay": 197.0,
+        "power": 1.05399147e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19803.0,
-        "power": 5.70047e-07
+        "area": 12.6,
+        "delay": 197.0,
+        "power": 1.05399147e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19803.0,
-        "power": 5.70047e-07
+        "area": 12.6,
+        "delay": 197.0,
+        "power": 1.05399147e-05
       }
     }
   },
@@ -3236,24 +3236,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19818.0,
-        "power": 5.88652e-07
+        "area": 12.24,
+        "delay": 182.0,
+        "power": 1.0951988e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19818.0,
-        "power": 5.88652e-07
+        "area": 12.24,
+        "delay": 182.0,
+        "power": 1.0951988e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19818.0,
-        "power": 5.88652e-07
+        "area": 12.24,
+        "delay": 182.0,
+        "power": 1.0951988e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19818.0,
-        "power": 5.88652e-07
+        "area": 12.24,
+        "delay": 182.0,
+        "power": 1.0951988e-05
       }
     }
   },
@@ -3273,24 +3273,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19327.0,
-        "power": 4.56378e-05
+        "area": 1033.2,
+        "delay": 673.0,
+        "power": 0.0008442507099999999
       },
       "opt_area": {
-        "area": null,
-        "delay": -19327.0,
-        "power": 4.56378e-05
+        "area": 1033.2,
+        "delay": 673.0,
+        "power": 0.0008442507099999999
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19327.0,
-        "power": 4.56378e-05
+        "area": 1033.2,
+        "delay": 673.0,
+        "power": 0.0008442507099999999
       },
       "opt_power": {
-        "area": null,
-        "delay": -19322.0,
-        "power": 4.61117e-05
+        "area": 1030.68,
+        "delay": 678.0,
+        "power": 0.00085380025
       }
     }
   },
@@ -3310,24 +3310,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19718.0,
-        "power": 1.95593e-06
+        "area": 33.84,
+        "delay": 282.0,
+        "power": 3.6928283000000004e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19717.0,
-        "power": 1.74567e-06
+        "area": 36.36,
+        "delay": 283.0,
+        "power": 3.2621012000000004e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19718.0,
-        "power": 1.95593e-06
+        "area": 33.84,
+        "delay": 282.0,
+        "power": 3.6928283000000004e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19717.0,
-        "power": 1.74567e-06
+        "area": 36.36,
+        "delay": 283.0,
+        "power": 3.2621012000000004e-05
       }
     }
   },
@@ -3347,24 +3347,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19786.0,
-        "power": 8.29278e-07
+        "area": 23.76,
+        "delay": 214.0,
+        "power": 1.51267775e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19786.0,
-        "power": 8.29278e-07
+        "area": 23.76,
+        "delay": 214.0,
+        "power": 1.51267775e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19798.0,
-        "power": 1.50558e-06
+        "area": 30.96,
+        "delay": 202.0,
+        "power": 2.8085768e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19786.0,
-        "power": 8.29278e-07
+        "area": 23.76,
+        "delay": 214.0,
+        "power": 1.51267775e-05
       }
     }
   },
@@ -3384,24 +3384,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19815.0,
-        "power": 9.89211e-07
+        "area": 23.76,
+        "delay": 185.0,
+        "power": 1.8154399599999997e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19815.0,
-        "power": 9.89211e-07
+        "area": 23.76,
+        "delay": 185.0,
+        "power": 1.8154399599999997e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19815.0,
-        "power": 9.89211e-07
+        "area": 23.76,
+        "delay": 185.0,
+        "power": 1.8154399599999997e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19713.0,
-        "power": 1.32973e-06
+        "area": 28.08,
+        "delay": 287.0,
+        "power": 2.47236688e-05
       }
     }
   },
@@ -3421,24 +3421,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19764.0,
-        "power": 1.94187e-06
+        "area": 42.84,
+        "delay": 236.0,
+        "power": 3.616901699999999e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19750.0,
-        "power": 1.72399e-06
+        "area": 49.68,
+        "delay": 250.0,
+        "power": 3.0946724e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19764.0,
-        "power": 1.94187e-06
+        "area": 42.84,
+        "delay": 236.0,
+        "power": 3.616901699999999e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19750.0,
-        "power": 1.72399e-06
+        "area": 49.68,
+        "delay": 250.0,
+        "power": 3.0946724e-05
       }
     }
   },
@@ -3458,24 +3458,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19752.0,
-        "power": 0.000357536
+        "area": 7272.0,
+        "delay": 248.0,
+        "power": 0.0066650028
       },
       "opt_area": {
-        "area": null,
-        "delay": -19752.0,
-        "power": 0.000357536
+        "area": 7272.0,
+        "delay": 248.0,
+        "power": 0.0066650028
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19752.0,
-        "power": 0.000357536
+        "area": 7272.0,
+        "delay": 248.0,
+        "power": 0.0066650028
       },
       "opt_power": {
-        "area": null,
-        "delay": -19752.0,
-        "power": 0.000357536
+        "area": 7272.0,
+        "delay": 248.0,
+        "power": 0.0066650028
       }
     }
   },
@@ -3495,24 +3495,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19840.0,
-        "power": 5.97389e-07
+        "area": 52.92,
+        "delay": 160.0,
+        "power": 8.820637e-06
       },
       "opt_area": {
-        "area": null,
-        "delay": -19840.0,
-        "power": 5.97389e-07
+        "area": 52.92,
+        "delay": 160.0,
+        "power": 8.820637e-06
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19840.0,
-        "power": 5.97389e-07
+        "area": 52.92,
+        "delay": 160.0,
+        "power": 8.820637e-06
       },
       "opt_power": {
-        "area": null,
-        "delay": -19840.0,
-        "power": 5.97389e-07
+        "area": 52.92,
+        "delay": 160.0,
+        "power": 8.820637e-06
       }
     }
   },
@@ -3532,24 +3532,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19712.0,
-        "power": 1.83794e-06
+        "area": 39.96,
+        "delay": 288.0,
+        "power": 3.3940526e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19816.0,
-        "power": 1.60501e-06
+        "area": 37.8,
+        "delay": 184.0,
+        "power": 2.9582724e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19746.0,
-        "power": 1.86557e-06
+        "area": 44.64,
+        "delay": 254.0,
+        "power": 3.4128146e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19816.0,
-        "power": 1.60501e-06
+        "area": 37.8,
+        "delay": 184.0,
+        "power": 2.9582724e-05
       }
     }
   },
@@ -3569,24 +3569,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19648.0,
-        "power": 3.48969e-06
+        "area": 73.44,
+        "delay": 352.0,
+        "power": 6.5195354e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19688.0,
-        "power": 2.57105e-06
+        "area": 69.12,
+        "delay": 312.0,
+        "power": 4.6843495999999995e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19796.0,
-        "power": 3.90829e-06
+        "area": 78.84,
+        "delay": 204.0,
+        "power": 7.266908600000001e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19688.0,
-        "power": 2.57105e-06
+        "area": 69.12,
+        "delay": 312.0,
+        "power": 4.6843495999999995e-05
       }
     }
   },
@@ -3606,24 +3606,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19786.0,
-        "power": 1.1021e-06
+        "area": 29.52,
+        "delay": 214.0,
+        "power": 2.0285987300000005e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19786.0,
-        "power": 1.1021e-06
+        "area": 29.52,
+        "delay": 214.0,
+        "power": 2.0285987300000005e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19786.0,
-        "power": 1.1021e-06
+        "area": 29.52,
+        "delay": 214.0,
+        "power": 2.0285987300000005e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19786.0,
-        "power": 1.1021e-06
+        "area": 29.52,
+        "delay": 214.0,
+        "power": 2.0285987300000005e-05
       }
     }
   },
@@ -3643,24 +3643,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19174.0,
-        "power": 0.00106945
+        "area": 15667.56,
+        "delay": 826.0,
+        "power": 0.0205753948
       },
       "opt_area": {
-        "area": null,
-        "delay": -19294.0,
-        "power": 0.000863208
+        "area": 10995.48,
+        "delay": 706.0,
+        "power": 0.0166415395
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19294.0,
-        "power": 0.000869531
+        "area": 11019.24,
+        "delay": 706.0,
+        "power": 0.0167680666
       },
       "opt_power": {
-        "area": null,
-        "delay": -19294.0,
-        "power": 0.000863208
+        "area": 10995.48,
+        "delay": 706.0,
+        "power": 0.0166415395
       }
     }
   },
@@ -3680,24 +3680,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19623.0,
-        "power": 4.88859e-06
+        "area": 128.52,
+        "delay": 377.0,
+        "power": 8.9693951e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19623.0,
-        "power": 4.88859e-06
+        "area": 128.52,
+        "delay": 377.0,
+        "power": 8.9693951e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19624.0,
-        "power": 7.21054e-06
+        "area": 169.56,
+        "delay": 376.0,
+        "power": 0.00013357499499999997
       },
       "opt_power": {
-        "area": null,
-        "delay": -19643.0,
-        "power": 4.67456e-06
+        "area": 127.08,
+        "delay": 357.0,
+        "power": 8.6143497e-05
       }
     }
   },
@@ -3717,24 +3717,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -15998.0,
-        "power": 0.00013769
+        "area": 1308.6,
+        "delay": 4002.0,
+        "power": 0.00266861389
       },
       "opt_area": {
-        "area": null,
-        "delay": -19631.0,
-        "power": 8.69292e-05
+        "area": 1305.0,
+        "delay": 369.0,
+        "power": 0.00165771347
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19631.0,
-        "power": 8.69292e-05
+        "area": 1305.0,
+        "delay": 369.0,
+        "power": 0.00165771347
       },
       "opt_power": {
-        "area": null,
-        "delay": -19631.0,
-        "power": 8.69292e-05
+        "area": 1305.0,
+        "delay": 369.0,
+        "power": 0.00165771347
       }
     }
   },
@@ -3754,24 +3754,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18101.0,
-        "power": 9.59203e-05
+        "area": 2401.56,
+        "delay": 1899.0,
+        "power": 0.001606655
       },
       "opt_area": {
-        "area": null,
-        "delay": -18101.0,
-        "power": 9.59203e-05
+        "area": 2401.56,
+        "delay": 1899.0,
+        "power": 0.001606655
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18422.0,
-        "power": 0.000174908
+        "area": 4167.72,
+        "delay": 1578.0,
+        "power": 0.0030957146000000005
       },
       "opt_power": {
-        "area": null,
-        "delay": -18284.0,
-        "power": 0.000107079
+        "area": 4591.08,
+        "delay": 1716.0,
+        "power": 0.0017372549000000002
       }
     }
   },
@@ -3791,24 +3791,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18122.0,
-        "power": 0.000345509
+        "area": 8925.48,
+        "delay": 1878.0,
+        "power": 0.006019768599999999
       },
       "opt_area": {
-        "area": null,
-        "delay": -18045.0,
-        "power": 0.000191629
+        "area": 4010.76,
+        "delay": 1955.0,
+        "power": 0.0034969262
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18674.0,
-        "power": 0.00057524
+        "area": 14527.8,
+        "delay": 1326.0,
+        "power": 0.0102481061
       },
       "opt_power": {
-        "area": null,
-        "delay": -18045.0,
-        "power": 0.000191629
+        "area": 4010.76,
+        "delay": 1955.0,
+        "power": 0.0034969262
       }
     }
   },
@@ -3828,24 +3828,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -17571.0,
-        "power": 4.42394e-05
+        "area": 1123.92,
+        "delay": 2429.0,
+        "power": 0.0008006113999999999
       },
       "opt_area": {
-        "area": null,
-        "delay": -17571.0,
-        "power": 4.42394e-05
+        "area": 1123.92,
+        "delay": 2429.0,
+        "power": 0.0008006113999999999
       },
       "opt_delay": {
-        "area": null,
-        "delay": -17923.0,
-        "power": 5.01221e-05
+        "area": 1252.08,
+        "delay": 2077.0,
+        "power": 0.0008855463800000001
       },
       "opt_power": {
-        "area": null,
-        "delay": -17533.0,
-        "power": 4.33204e-05
+        "area": 1116.72,
+        "delay": 2467.0,
+        "power": 0.00077979552
       }
     }
   },
@@ -3865,24 +3865,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18191.0,
-        "power": 6.05576e-05
+        "area": 1414.08,
+        "delay": 1809.0,
+        "power": 0.00107272843
       },
       "opt_area": {
-        "area": null,
-        "delay": -18191.0,
-        "power": 6.05576e-05
+        "area": 1414.08,
+        "delay": 1809.0,
+        "power": 0.00107272843
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18324.0,
-        "power": 9.73166e-05
+        "area": 1872.36,
+        "delay": 1676.0,
+        "power": 0.00177980555
       },
       "opt_power": {
-        "area": null,
-        "delay": -18146.0,
-        "power": 5.81866e-05
+        "area": 1407.96,
+        "delay": 1854.0,
+        "power": 0.00103331981
       }
     }
   },
@@ -3902,24 +3902,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19555.0,
-        "power": 7.82426e-06
+        "area": 156.6,
+        "delay": 445.0,
+        "power": 0.000144960994
       },
       "opt_area": {
-        "area": null,
-        "delay": -19556.0,
-        "power": 4.50059e-06
+        "area": 106.2,
+        "delay": 444.0,
+        "power": 8.223471e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19556.0,
-        "power": 4.50059e-06
+        "area": 106.2,
+        "delay": 444.0,
+        "power": 8.223471e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19556.0,
-        "power": 4.50059e-06
+        "area": 106.2,
+        "delay": 444.0,
+        "power": 8.223471e-05
       }
     }
   },
@@ -3939,24 +3939,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -16444.0,
-        "power": 6.52863e-05
+        "area": 807.48,
+        "delay": 3556.0,
+        "power": 0.0012377372
       },
       "opt_area": {
-        "area": null,
-        "delay": -16893.0,
-        "power": 1.51937e-05
+        "area": 293.76,
+        "delay": 3107.0,
+        "power": 0.000288783254
       },
       "opt_delay": {
-        "area": null,
-        "delay": -17053.0,
-        "power": 1.71178e-05
+        "area": 299.88,
+        "delay": 2947.0,
+        "power": 0.000327290908
       },
       "opt_power": {
-        "area": null,
-        "delay": -16893.0,
-        "power": 1.51937e-05
+        "area": 293.76,
+        "delay": 3107.0,
+        "power": 0.000288783254
       }
     }
   },
@@ -3976,24 +3976,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19733.0,
-        "power": 4.1435e-07
+        "area": 43.92,
+        "delay": 267.0,
+        "power": 6.248044e-06
       },
       "opt_area": {
-        "area": null,
-        "delay": -19733.0,
-        "power": 4.1435e-07
+        "area": 43.92,
+        "delay": 267.0,
+        "power": 6.248044e-06
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19733.0,
-        "power": 4.1435e-07
+        "area": 43.92,
+        "delay": 267.0,
+        "power": 6.248044e-06
       },
       "opt_power": {
-        "area": null,
-        "delay": -19733.0,
-        "power": 4.1435e-07
+        "area": 43.92,
+        "delay": 267.0,
+        "power": 6.248044e-06
       }
     }
   },
@@ -4013,24 +4013,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18411.0,
-        "power": 8.27473e-05
+        "area": 2228.76,
+        "delay": 1589.0,
+        "power": 0.0013629911999999999
       },
       "opt_area": {
-        "area": null,
-        "delay": -18411.0,
-        "power": 8.27473e-05
+        "area": 2228.76,
+        "delay": 1589.0,
+        "power": 0.0013629911999999999
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18829.0,
-        "power": 0.000223697
+        "area": 5239.08,
+        "delay": 1171.0,
+        "power": 0.0040011379
       },
       "opt_power": {
-        "area": null,
-        "delay": -18829.0,
-        "power": 0.000172618
+        "area": 5792.04,
+        "delay": 1171.0,
+        "power": 0.0029620454
       }
     }
   },
@@ -4050,24 +4050,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19085.0,
-        "power": 8.5697e-05
+        "area": 2570.04,
+        "delay": 915.0,
+        "power": 0.0014266876
       },
       "opt_area": {
-        "area": null,
-        "delay": -19085.0,
-        "power": 8.5697e-05
+        "area": 2570.04,
+        "delay": 915.0,
+        "power": 0.0014266876
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19366.0,
-        "power": 0.000172408
+        "area": 5061.6,
+        "delay": 634.0,
+        "power": 0.0030292960000000003
       },
       "opt_power": {
-        "area": null,
-        "delay": -19085.0,
-        "power": 8.5697e-05
+        "area": 2570.04,
+        "delay": 915.0,
+        "power": 0.0014266876
       }
     }
   },
@@ -4087,24 +4087,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -10830.0,
-        "power": 0.000850876
+        "area": 1459.44,
+        "delay": 9170.0,
+        "power": 0.0038926608100000003
       },
       "opt_area": {
-        "area": null,
-        "delay": -10805.0,
-        "power": 0.000851261
+        "area": 1464.84,
+        "delay": 9195.0,
+        "power": 0.00389499587
       },
       "opt_delay": {
-        "area": null,
-        "delay": -12325.0,
-        "power": 0.000759728
+        "area": 1334.88,
+        "delay": 7675.0,
+        "power": 0.0039918969899999995
       },
       "opt_power": {
-        "area": null,
-        "delay": -10805.0,
-        "power": 0.000851261
+        "area": 1464.84,
+        "delay": 9195.0,
+        "power": 0.00389499587
       }
     }
   },
@@ -4124,24 +4124,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19054.0,
-        "power": 1.77964e-05
+        "area": 522.72,
+        "delay": 946.0,
+        "power": 0.00031344583
       },
       "opt_area": {
-        "area": null,
-        "delay": -19066.0,
-        "power": 1.58603e-05
+        "area": 453.96,
+        "delay": 934.0,
+        "power": 0.00027801534
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19433.0,
-        "power": 5.12831e-05
+        "area": 1192.68,
+        "delay": 567.0,
+        "power": 0.00093545698
       },
       "opt_power": {
-        "area": null,
-        "delay": -19066.0,
-        "power": 1.58603e-05
+        "area": 453.96,
+        "delay": 934.0,
+        "power": 0.00027801534
       }
     }
   },
@@ -4161,24 +4161,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19679.0,
-        "power": 8.94441e-06
+        "area": 219.6,
+        "delay": 321.0,
+        "power": 0.000163660449
       },
       "opt_area": {
-        "area": null,
-        "delay": -19749.0,
-        "power": 1.04187e-05
+        "area": 214.2,
+        "delay": 251.0,
+        "power": 0.00019424880400000001
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19749.0,
-        "power": 1.04187e-05
+        "area": 214.2,
+        "delay": 251.0,
+        "power": 0.00019424880400000001
       },
       "opt_power": {
-        "area": null,
-        "delay": -19700.0,
-        "power": 1.193e-05
+        "area": 192.24,
+        "delay": 300.0,
+        "power": 0.00022747574899999997
       }
     }
   },
@@ -4198,24 +4198,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -16600.0,
-        "power": 0.000191626
+        "area": 4150.8,
+        "delay": 3400.0,
+        "power": 0.0034702272000000003
       },
       "opt_area": {
-        "area": null,
-        "delay": -16456.0,
-        "power": 0.000388001
+        "area": 5826.6,
+        "delay": 3544.0,
+        "power": 0.007257717
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18315.0,
-        "power": 5.15815e-05
+        "area": 3142.44,
+        "delay": 1685.0,
+        "power": 0.0007876420800000001
       },
       "opt_power": {
-        "area": null,
-        "delay": -16456.0,
-        "power": 0.000388001
+        "area": 5826.6,
+        "delay": 3544.0,
+        "power": 0.007257717
       }
     }
   },
@@ -4235,24 +4235,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -19627.0,
-        "power": 4.74308e-06
+        "area": 82.8,
+        "delay": 373.0,
+        "power": 8.8739434e-05
       },
       "opt_area": {
-        "area": null,
-        "delay": -19645.0,
-        "power": 2.95174e-06
+        "area": 59.4,
+        "delay": 355.0,
+        "power": 5.3890926e-05
       },
       "opt_delay": {
-        "area": null,
-        "delay": -19645.0,
-        "power": 2.95174e-06
+        "area": 59.4,
+        "delay": 355.0,
+        "power": 5.3890926e-05
       },
       "opt_power": {
-        "area": null,
-        "delay": -19645.0,
-        "power": 2.95174e-06
+        "area": 59.4,
+        "delay": 355.0,
+        "power": 5.3890926e-05
       }
     }
   },
@@ -4272,24 +4272,24 @@
     "level": "hard",
     "synth_metrics": {
       "unopt": {
-        "area": null,
-        "delay": -18784.0,
-        "power": 0.000550726
+        "area": 13695.12,
+        "delay": 1216.0,
+        "power": 0.0102234949
       },
       "opt_area": {
-        "area": null,
-        "delay": -18808.0,
-        "power": 0.000549415
+        "area": 13698.36,
+        "delay": 1192.0,
+        "power": 0.010190429299999998
       },
       "opt_delay": {
-        "area": null,
-        "delay": -18808.0,
-        "power": 0.000549415
+        "area": 13698.36,
+        "delay": 1192.0,
+        "power": 0.010190429299999998
       },
       "opt_power": {
-        "area": null,
-        "delay": -18808.0,
-        "power": 0.000549415
+        "area": 13698.36,
+        "delay": 1192.0,
+        "power": 0.010190429299999998
       }
     }
   }
