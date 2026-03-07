@@ -3,6 +3,6 @@
 #
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree.
-area: "arithmetic_optimization"
+area: "already_optimized"
 delay: "register_pipelining"
-power: "register_optimization"
+power: "register_pipelining"

@@ -5,4 +5,4 @@
 # LICENSE file in the root directory of this source tree.
 area: "already_optimized"
 delay: "already_optimized"
-power: "register_optimization"
+power: "already_optimized"

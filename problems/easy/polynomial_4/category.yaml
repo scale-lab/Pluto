@@ -3,6 +3,6 @@
 #
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree.
-area: "arithmetic_optimization"
-delay: "arithmetic_optimization"
-power: "register_optimization"
+area: "arithmetic_reformulation"
+delay: "arithmetic_reformulation"
+power: "arithmetic_reformulation"

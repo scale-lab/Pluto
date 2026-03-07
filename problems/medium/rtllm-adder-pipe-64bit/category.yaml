@@ -5,4 +5,4 @@
 # LICENSE file in the root directory of this source tree.
 area: "sequential_optimization"
 delay: "register_pipelining"
-power: "register_optimization"
+power: "toggle_reduction"

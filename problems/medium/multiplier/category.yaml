@@ -3,8 +3,8 @@
 #
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree.
-area: "sequential_optimization"
+area: "logic_simplification"
 delay: "register_pipelining"
-power: "register_optimization"
+power: "logic_simplification"
 
 

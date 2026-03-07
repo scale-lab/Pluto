@@ -5,4 +5,4 @@
 # LICENSE file in the root directory of this source tree.
 area: "resource_sharing"
 delay: "resource_sharing"
-power: "register_optimization"
+power: "resource_sharing"

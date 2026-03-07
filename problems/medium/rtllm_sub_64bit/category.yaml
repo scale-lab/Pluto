@@ -5,4 +5,4 @@
 # LICENSE file in the root directory of this source tree.
 area: "arithmetic_optimization"
 delay: "parallel_processing"
-power: "logic_simplification"
+power: "arithmetic_optimization"

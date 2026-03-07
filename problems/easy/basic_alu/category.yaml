@@ -3,6 +3,6 @@
 #
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree.
-area: "logic_simplification"
-delay: "parallel_processing"
-power: "logic_simplification"
+area: "redundant_logic_elimination"
+delay: "arithmetic_optimization"
+power: "arithmetic_reformulation"
