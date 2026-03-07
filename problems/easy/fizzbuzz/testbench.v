@@ -159,7 +159,9 @@ module tb;
     .resetn(resetn)
   );
 
-  opt_model opt_u (
+  opt_model #(
+    .MAX_CYCLES(97)
+  ) opt_u (
     .clk      (clk),
     .resetn   (resetn),
     .fizz     (fizz_opt),
@@ -167,7 +169,9 @@ module tb;
     .fizzbuzz (fizzbuzz_opt)
   );
 
-  unopt_model unopt_u (
+  unopt_model #(
+    .MAX_CYCLES(97)
+  ) unopt_u (
     .clk      (clk),
     .resetn   (resetn),
     .fizz     (fizz_unopt),

@@ -3,33 +3,33 @@
 //
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
+// Copyright (c) 2025, Pluto Benchmark, SCALE Lab, Brown University
+// All rights reserved.
+//
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree.
 module opt_model (
-  input clk,
-  input resetn,
-  input din,
+  input  clk,
+  input  resetn,
+  input  din,
   output logic dout
 );
 
-    parameter MODR = 0, MOD0 = 1, MOD1 = 2, MOD2 = 3;
-    logic [1:0] state;
-    logic [1:0] next_state;
+  logic [1:0] state, next_state;
+  logic [2:0] t;
 
-    always_comb begin
-        case (state)
-            MODR: next_state = (din ? MOD1 : MOD0);
-            MOD0: next_state = (din ? MOD1 : MOD0);
-            MOD1: next_state = (din ? MOD0 : MOD2);
-            MOD2: next_state = (din ? MOD2 : MOD1);
-            default: next_state = MODR;
-        endcase
-    end
+  always_ff @(posedge clk) begin
+    if (!resetn)
+      state <= 2'd0;
+    else
+      state <= next_state;
+  end
 
-    always @(posedge clk) begin
-        if (!resetn)
-            state <= MODR;
-        else if (state != next_state) 
-            state <= next_state;
-    end
+  always_comb begin
+    t = {state, din};                
+    next_state = (t >= 3) ? (t - 3) : t[1:0];
+  end
 
-    assign dout = (state == MOD0);
+  assign dout = ~|state;
+
 endmodule

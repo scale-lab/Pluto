@@ -4,22 +4,29 @@
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
 module opt_model (
-  input clk,
-  input resetn,
-  input din,
-  output wire dout
+    input  logic clk,
+    input  logic resetn,
+    input  logic din,
+    output logic dout
 );
 
-    reg [2:0] pattern;
-    
-    always @(posedge clk) begin
+    logic s1, s0;
+    logic n1, n0;
+
+    always_comb begin
+        n1 = (s0 & ~din) | (s1 & ~s0 & din);
+        n0 = din;
+        dout = s1 & s0 & ~din;
+    end
+
+    always_ff @(posedge clk or negedge resetn) begin
         if (!resetn) begin
-            pattern <= 3'b000;
+            s1 <= 1'b0;
+            s0 <= 1'b0;
         end else begin
-            pattern <= {pattern[1:0], din};
+            s1 <= n1;
+            s0 <= n0;
         end
     end
-    
-    assign dout = (pattern == 3'b101) & ~din;
-    
+
 endmodule

@@ -10,18 +10,31 @@ module stimulus_gen (
     input resetn,
     output reg signed [15:0] in_0
 );
+    integer idx;
 
     initial begin
-        in_0 = 0;
+        in_0 = 16'sd0;
+        idx  = 0;
     end
 
     always @(posedge clk) begin
-        if (resetn) begin
-            in_0 <= $random;  
+        if (!resetn) begin
+            in_0 <= 16'sd0;
+            idx  <= 0;
+        end else begin
+            case (idx)
+                0: in_0 <= 16'sh7FFF;  
+                1: in_0 <= 16'sh4000;
+                2: in_0 <= 16'sh0001;
+                3: in_0 <= 16'sh0000;
+                4: in_0 <= -16'sd1;
+                default: in_0 <= $random;
+            endcase
+            idx <= idx + 1;
         end
     end
-
 endmodule
+
 
 module tb();
 

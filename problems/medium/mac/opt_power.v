@@ -14,14 +14,19 @@ module opt_model #(
     output reg [2*W+1:0] Z,
     output reg         done
 );
-    reg  [1:0] idx;
-    reg  [2*W+1:0] acc;
-    reg  [W-1:0]   a_sel, b_sel;
-    wire [2*W-1:0] prod = a_sel * b_sel;
 
     localparam IDLE=2'd0, RUN=2'd1, OUT=2'd2;
 
     reg [1:0] state;
+
+    reg  [1:0] idx;
+    reg  [2*W+1:0] acc;
+    reg  [W-1:0]   a_sel, b_sel;
+
+    wire in_run = (state == RUN);
+    wire [W-1:0] a_gated = in_run ? a_sel : {W{1'b0}};
+    wire [W-1:0] b_gated = in_run ? b_sel : {W{1'b0}};
+    wire [2*W-1:0] prod = a_gated * b_gated;
 
     always @(*) begin
         case (idx)

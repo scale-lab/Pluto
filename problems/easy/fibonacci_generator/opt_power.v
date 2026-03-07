@@ -8,23 +8,27 @@ module opt_model #(
 ) (
     input  wire                   clk,
     input  wire                   resetn,
-    output logic [DATA_WIDTH-1:0] out,
+    output  [DATA_WIDTH-1:0]      out,
     output logic                  valid
 );
-    logic [DATA_WIDTH-1:0] a;
-    wire  [DATA_WIDTH-1:0] next;
 
-    assign next = a + out;
+    logic [DATA_WIDTH-1:0] fib_prev;
+    logic [DATA_WIDTH-1:0] fib_current;
 
     always_ff @(posedge clk) begin
         if (!resetn) begin
-            a     <= '0;
-            out   <= {{(DATA_WIDTH-1){1'b0}}, 1'b1};
-            valid <= 1'b0;
+            fib_prev    <= 0;
+            fib_current <= 'd1;
+            valid       <= 1'b0;
         end else begin
-            a     <= out;
-            out   <= next;
-            valid <= 1'b1;   
+            fib_prev    <= fib_current;
+            fib_current <= fib_prev + fib_current;
+
+            // Output becomes valid once we start producing real sequence values
+            valid <= 1'b1;
         end
     end
+
+  assign out = fib_current; 
+
 endmodule

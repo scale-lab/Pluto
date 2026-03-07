@@ -26,10 +26,10 @@ module opt_model (
             x2 <= x1;
             x1 <= x;
 
-            y <= ($signed(h0) * $signed(x)) +
-                 ($signed(h1) * $signed(x1)) +
-                 ($signed(h2) * $signed(x2)) +
-                 ($signed(h3) * $signed(x3));
+            y <= ($signed(x) <<< 1) +                    // h0 = 2
+                 ($signed(x1) + ($signed(x1) <<< 1)) +   // h1 = 3
+                 ($signed(x2)) +                         // h2 = 1
+                 ($signed(x3) <<< 2);                    // h3 = 4
         end
     end
 endmodule

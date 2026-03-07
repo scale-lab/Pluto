@@ -16,8 +16,6 @@ module opt_model #(parameter
   
   always_comb begin
     dout = DATA_WIDTH;
-    
-
     case (masked_bits)
       32'h00000001: dout = 0;
       32'h00000002: dout = 1;

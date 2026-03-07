@@ -6,40 +6,40 @@
 module opt_model (
     input clk, reset,
     input up_request, down_request,
-    output [1:0] state
+    output reg [1:0] state
 );
 
-    parameter IDLE = 2'b00;
-    parameter MOVING_UP = 2'b01;
-    parameter MOVING_DOWN = 2'b10;
-    
-    reg [1:0] current_state;
-    
-    assign state = current_state;
+  localparam IDLE = 0;
+  localparam MOVING_UP = 1;
+  localparam MOVING_DOWN = 2;
 
-    always @(posedge clk or posedge reset) begin
-        if (reset)
-            current_state <= IDLE;
-        else begin
-            case (current_state)
-                IDLE: 
-                    if (up_request)
-                        current_state <= MOVING_UP;
-                    else if (down_request)
-                        current_state <= MOVING_DOWN;
-                
-                MOVING_UP:
-                    if (!up_request)
-                        current_state <= IDLE;
-                
-                MOVING_DOWN:
-                    if (!down_request)
-                        current_state <= IDLE;
-                
-                default: 
-                    current_state <= IDLE;
-            endcase
-        end
-    end
-    
+  logic [1:0] next_state;
+  wire ce = (state != next_state);
+
+  always_ff @(posedge clk) begin
+    if (reset) state <= IDLE;
+    else if (ce) state <= next_state;
+  end
+
+  always_comb begin
+    case (state)
+      IDLE: begin
+        if (up_request) next_state = MOVING_UP;
+        else if (down_request) next_state = MOVING_DOWN;
+        else next_state = IDLE;
+      end
+
+      MOVING_UP:  begin
+        if (up_request) next_state = MOVING_UP;
+        else next_state = IDLE;
+      end
+
+      MOVING_DOWN:  begin
+        if (down_request) next_state = MOVING_DOWN;
+        else next_state = IDLE;
+      end
+
+      default: next_state = IDLE;
+    endcase
+  end
 endmodule

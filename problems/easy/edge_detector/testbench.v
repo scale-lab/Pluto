@@ -224,6 +224,9 @@ module tb();
     reg rst = 1;
     initial begin
         #20 rst = 0;
+        #200 rst = 1;
+        #200 rst = 0;
+        #200 rst = 0;
     end
 
     parameter integer MAX_WAIT_CYCLES = 50;

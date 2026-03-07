@@ -45,7 +45,7 @@ module tb();
 		.din(din)
 	);
 
-	opt_model #(16) opt_model (
+	opt_model opt_model (
 		.din(din),
 		.dout(dout_opt)
 	);

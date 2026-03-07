@@ -4,33 +4,38 @@
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
 module opt_model (
-  input clk,
-  input resetn,
+  input  logic clk,
+  input  logic resetn,
   output logic div2,
   output logic div4,
   output logic div6
 );
 
-  logic [1:0] div2_state;  
-  logic [3:0] div4_state; 
-  logic [5:0] div6_state;  
-  
-  assign div2 = div2_state[1];
-  assign div4 = div4_state[1] | div4_state[2];
-  assign div6 = div6_state[1] | div6_state[2] | div6_state[3];
-  
+  logic [1:0] s2;
+  logic [3:0] s4;
+  logic [5:0] s6;
+  logic       started2, started4, started6;
+
   always_ff @(posedge clk) begin
-    if (!resetn) begin
-      div2_state <= 2'b01;
-      div4_state <= 4'b0001;
-      div6_state <= 6'b000001;
-    end else begin
-      div2_state <= {div2_state[0], div2_state[1]};
-      
-      div4_state <= {div4_state[2:0], div4_state[3]};
-      
-      div6_state <= {div6_state[4:0], div6_state[5]};
-    end
+      if (!resetn) begin
+          s2       <= 2'b10;
+          s4       <= 4'b1100;
+          s6       <= 6'b111000;
+          started2 <= 1'b0;
+          started4 <= 1'b0;
+          started6 <= 1'b0;
+      end else begin
+          s2       <= {s2[0],   s2[1]};
+          s4       <= {s4[2:0], s4[3]};
+          s6       <= {s6[4:0], s6[5]};
+          started2 <= 1'b1;
+          started4 <= 1'b1;
+          started6 <= 1'b1;
+      end
   end
+
+  assign div2 = s2[0] & started2;
+  assign div4 = s4[0] & started4;
+  assign div6 = s6[0] & started6;
 
 endmodule

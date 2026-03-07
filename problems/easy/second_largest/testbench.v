@@ -6,19 +6,43 @@
 `timescale 1ns / 1ps
 
 module stimulus_gen (
-    input clk,
-    input resetn,
+    input  clk,
+    input  resetn,
     output reg [31:0] din
 );
+    integer phase;
+
     initial begin
-        din = 0;
+        din   = 32'd0;
+        phase = 0;
     end
 
     always @(posedge clk) begin
-        if (!resetn)
-            din <= 0;
-        else 
-            din <= $random;
+        if (!resetn) begin
+            din   <= 32'd0;
+            phase <= 0;
+        end else begin
+            case (phase)
+                0:  begin din <= 32'd5; phase <= 1; end
+                1:  begin din <= 32'd5; phase <= 2; end
+
+                2:  begin din <= 32'd5; phase <= 3; end
+                3:  begin din <= 32'd1; phase <= 4; end
+                4:  begin din <= 32'd5; phase <= 5; end
+
+                5:  begin din <= 32'd7; phase <= 6; end
+                6:  begin din <= 32'd7; phase <= 7; end
+                7:  begin din <= 32'd7; phase <= 8; end
+
+                8:  begin din <= 32'd10; phase <= 9; end
+                9:  begin din <= 32'd10; phase <= 10; end
+
+                default: begin
+                    din <= $random;
+                    phase <= phase;
+                end
+            endcase
+        end
     end
 endmodule
 

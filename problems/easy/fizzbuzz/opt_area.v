@@ -19,19 +19,19 @@ module opt_model #(parameter
     logic [$clog2(BUZZ)-1:0] buzz_cnt;
 
     always @(posedge clk) begin
-        if (!resetn || counter >= MAX_CYCLES-1) begin
+        if (!resetn) begin
             counter <= 0;
             fizz_cnt <= 0;
             buzz_cnt <= 0;
         end else begin
-            counter <= counter + 1;
-            fizz_cnt <= (fizz_cnt == FIZZ-1) ? 0 : fizz_cnt + 1;
-            buzz_cnt <= (buzz_cnt == BUZZ-1) ? 0 : buzz_cnt + 1;
+            counter <= (counter >= MAX_CYCLES) ? 0 : counter + 1;
+            fizz_cnt <= (fizz_cnt == FIZZ-1 || counter >= MAX_CYCLES-1) ? 0 : fizz_cnt + 1;
+            buzz_cnt <= (buzz_cnt == BUZZ-1 || counter >= MAX_CYCLES-1) ? 0 : buzz_cnt + 1;
         end
     end
 
-    assign fizz = (fizz_cnt == 0);
-    assign buzz = (buzz_cnt == 0);
-    assign fizzbuzz = (fizz_cnt == 0) && (buzz_cnt == 0);
+    assign fizz = (fizz_cnt == '0);
+    assign buzz = (buzz_cnt == '0);
+    assign fizzbuzz = fizz & buzz;
 
 endmodule

@@ -9,21 +9,23 @@ module opt_model (
   input din,
   output logic dout
 );
-    parameter MODR = 0, MOD0 = 1, MOD1 = 2, MOD2 = 3;
-    logic [1:0] state;
-
-    always_ff @(posedge clk) begin
-        if (!resetn)
-            state <= MODR;
-        else
-            case (state)
-                MODR: state <= din ? MOD1 : MOD0;
-                MOD0: state <= din ? MOD1 : MOD0;
-                MOD1: state <= din ? MOD0 : MOD2;
-                MOD2: state <= din ? MOD2 : MOD1;
-                default: state <= MODR;
-            endcase
+  logic [1:0] state, next_state;
+  always_ff @(posedge clk) begin
+    if(~resetn) begin
+      state <= 2'b11;
+    end else begin
+      state <= next_state;
     end
+  end
 
-    assign dout = (state == MOD0);
+  always_comb begin
+    next_state = state;
+    case(state)
+      2'b0: next_state = din ? 2'b1 : 2'b0;
+      2'b1: next_state = din ? 2'b0 : 2'b10;
+      2'b10: next_state = din ? 2'b10 : 2'b1;
+      2'b11: next_state = din ? 2'b1 : 2'b0;
+    endcase
+  end
+  assign dout = (state == 2'b0);
 endmodule

@@ -39,10 +39,10 @@ module opt_model (
                 3'd1: a2 <= din;
                 3'd2: a3 <= din;
 
-                3'd3: acc <= acc + (a1 * din);   
-                3'd4: acc <= acc + (a2 * din);   
+                3'd3: acc <= acc + (a1 * din);
+                3'd4: acc <= acc + (a2 * din);
 
-                3'd5: begin                     
+                3'd5: begin
                     dout <= acc + (a3 * din);
                     run  <= 1'b1;
                 end

@@ -3,34 +3,44 @@
 //
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
+// Copyright (c) 2025, Pluto Benchmark, SCALE Lab, Brown University
+// All rights reserved.
+//
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree.
 module opt_model (
-    input signed [15:0] in_0,
-    output reg signed [7:0] out
+  input  logic signed [15:0] in_0,
+  output logic signed [ 7:0] out
 );
-    reg [15:0] x;
-    reg [15:0] rem;
-    reg [7:0] res;
-    integer i;
 
-    always @(*) begin
-        if (in_0 < 0) begin
-            out = 0;
-        end else begin
-            x = in_0;
-            rem = 0;
-            res = 0;
+  logic [15:0] x;
+  logic [ 7:0] root;
+  logic [10:0] rem;
+  logic [10:0] rem_shifted;
+  logic [10:0] trial_val;
 
-            for (i = 0; i < 8; i = i + 1) begin
-                rem = (rem << 2) | (x[15:14]); 
-                x = x << 2;
-                res = res << 1;
-                if (rem >= ((res << 1) | 1)) begin
-                    rem = rem - ((res << 1) | 1);
-                    res = res | 1;
-                end
-            end
+  always_comb begin
+      x           = in_0[15] ? 16'd0 : in_0[15:0];
+      root        = 8'd0;
+      rem         = 11'd0;
+      rem_shifted = 11'd0;
+      trial_val   = 11'd0;
 
-            out = res;
-        end
-    end
+      for (int i = 0; i < 8; i++) begin
+          rem_shifted = {rem[8:0], x[15:14]};
+          x           = {x[13:0], 2'b00};
+          root        = {root[6:0], 1'b0};
+          trial_val   = {2'b00, root, 1'b1};
+
+          if (rem_shifted >= trial_val) begin
+              rem     = rem_shifted - trial_val;
+              root[0] = 1'b1;
+          end else begin
+              rem     = rem_shifted;
+          end
+      end
+
+      out = root;
+  end
+
 endmodule

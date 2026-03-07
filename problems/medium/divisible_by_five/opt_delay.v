@@ -4,28 +4,28 @@
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
 module opt_model (
-  input clk,
-  input resetn,
-  input din,
+  input  clk,
+  input  resetn,
+  input  din,
   output logic dout
 );
+
   logic [2:0] state;
+  logic [3:0] t;
+
+  always_comb begin
+    t = {state, din};
+  end
 
   always_ff @(posedge clk) begin
-    if (!resetn) begin
-      state <= 5;  
-    end else begin
-      case (state)
-        5:       state <= din ? 1 : 0;
-        0:       state <= din ? 1 : 0;
-        1:       state <= din ? 3 : 2;
-        2:       state <= din ? 0 : 4;
-        3:       state <= din ? 2 : 1;
-        4:       state <= din ? 4 : 3;
-        default: state <= 5;
-      endcase
-    end
+    if (!resetn)
+      state <= 3'd0;
+    else if (t >= 4'd5)
+      state <= t - 4'd5;
+    else
+      state <= t[2:0];
   end
-  
-  assign dout = (state == 0);
+
+  assign dout = ~|state;
+
 endmodule

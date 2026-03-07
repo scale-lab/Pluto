@@ -4,17 +4,23 @@
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
 module opt_model (
-  input  wire [7:0] in,
-  input  wire [2:0] ctrl,   
-  output wire [7:0] out
+  input  logic [7:0] in,
+  input  logic [2:0] ctrl,   
+  output logic [7:0] out
 );
-  wire [7:0] shift_4;
-  wire [7:0] shift_2;
-  wire [7:0] shift_1;
+  always @(*) begin
+    out = '0;
+    unique case (ctrl)
+      3'd0: out = in;
+      3'd1: out = (in >> 1);
+      3'd2: out = (in >> 2);
+      3'd3: out = (in >> 3);
+      3'd4: out = (in >> 4);
+      3'd5: out = (in >> 5);
+      3'd6: out = (in >> 6);
+      3'd7: out = (in >> 7);
+      default: out = in;
+    endcase
+  end
 
-  assign shift_4 = ctrl[2] ? (in >> 4) : in;
-  assign shift_2 = ctrl[1] ? (shift_4 >> 2) : shift_4;
-  assign shift_1 = ctrl[0] ? (shift_2 >> 1) : shift_2;
-
-  assign out = shift_1;   
 endmodule

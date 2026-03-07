@@ -3,31 +3,27 @@
 //
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
-module opt_model(
-                      clk,
-                      reset,
-                      condition,
-                      sel,
-                      discountA,
-                      discountB,
-                      discountC,
-                      discountD,
-                      total_discount,
-                      sell_signal
-                      );
+module opt_model #(
+  parameter int DATA_WIDTH = 64,
+  parameter int K = 16
+) (
+  input  logic clk,
+  input  logic reset,
+  input  logic condition,
+  input  logic sel,
+
+  input  logic [K*DATA_WIDTH-1:0] discountA,
+  input  logic [K*DATA_WIDTH-1:0] discountB,
+  input  logic [K*DATA_WIDTH-1:0] discountC,
+  input  logic [K*DATA_WIDTH-1:0] discountD,
+
+  output logic sell_signal,
+  output logic [K*DATA_WIDTH-1:0] total_discount
+);
     localparam  S0 = 4'b0000,
                S1 = 4'b0001,
                S2 = 4'b0010,
                S5 = 4'b0011;
-
-    parameter DATA_WIDTH = 64;
-    parameter K = 16;
-
-    input wire clk, reset, condition, sel;
-    input wire [K*DATA_WIDTH-1:0] discountA, discountB, discountC, discountD;
-
-    output reg sell_signal;
-    output reg [K*DATA_WIDTH-1:0] total_discount;
 
     reg [3:0] next_state;
     reg [3:0] state;  

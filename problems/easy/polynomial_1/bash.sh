@@ -3,11 +3,11 @@
 #
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree. 
-singularity exec sing.sif iverilog -g2012 core/benchmarks/easy/polynomial_1/opt_delay.v core/benchmarks/easy/polynomial_1/unopt.v core/benchmarks/easy/polynomial_1/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/easy/polynomial_1/opt_delay.v problems/easy/polynomial_1/unopt.v problems/easy/polynomial_1/testbench.v 
 singularity exec sing.sif vvp a.out
 
-singularity exec sing.sif iverilog -g2012 core/benchmarks/easy/polynomial_1/opt_area.v core/benchmarks/easy/polynomial_1/unopt.v core/benchmarks/easy/polynomial_1/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/easy/polynomial_1/opt_area.v problems/easy/polynomial_1/unopt.v problems/easy/polynomial_1/testbench.v 
 singularity exec sing.sif vvp a.out
 
-singularity exec sing.sif iverilog -g2012 core/benchmarks/easy/polynomial_1/opt_power.v core/benchmarks/easy/polynomial_1/unopt.v core/benchmarks/easy/polynomial_1/testbench.v 
+singularity exec sing.sif iverilog -g2012 problems/easy/polynomial_1/opt_power.v problems/easy/polynomial_1/unopt.v problems/easy/polynomial_1/testbench.v 
 singularity exec sing.sif vvp a.out

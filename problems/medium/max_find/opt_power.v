@@ -9,13 +9,15 @@ module opt_model (
     output reg [7:0] max_value
 );
 
+    wire [7:0] max01 = (x0 > x1) ? x0 : x1;
+    wire [7:0] max23 = (x2 > x3) ? x2 : x3;
+    wire [7:0] max_next = (max01 > max23) ? max01 : max23;
+
     always @(posedge clk) begin
         if (rst)
             max_value <= 8'd0;
-        else
-            max_value <= ((x0 > x1) ? x0 : x1) > ((x2 > x3) ? x2 : x3) ? 
-                              ((x0 > x1) ? x0 : x1) : 
-                              ((x2 > x3) ? x2 : x3);
+        else if (max_value != max_next)
+            max_value <= max_next;
     end
 
 endmodule

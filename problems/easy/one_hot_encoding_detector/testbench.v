@@ -44,6 +44,8 @@ module stimulus_gen (
             #10 din = multi_bit_patterns[pattern_index];
         end
         
+        #10 din =  32'h01010101;
+        
         repeat(152) begin
             #10 din = $random;
         end
