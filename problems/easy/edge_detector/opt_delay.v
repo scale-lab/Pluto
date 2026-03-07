@@ -4,23 +4,22 @@
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
 module opt_model (
-  input clk,
-  input resetn,
-  input din,
-  output reg dout
+  input  logic clk,
+  input  logic resetn,
+  input  logic din,
+  output logic dout
 );
-  
-  reg din_prev;
-  
-  always @(posedge clk) begin
+
+  logic [1:0] sample_hist;
+
+  always_ff @(posedge clk) begin
     if (!resetn) begin
-      din_prev <= 0;
-      dout <= 0;
+      sample_hist <= 2'b00;
     end else begin
-      din_prev <= din;
-      dout <= din && !din_prev;
+      sample_hist <= {sample_hist[0], din};
     end
   end
 
-endmodule
+  assign dout = sample_hist[0] & ~sample_hist[1];
 
+endmodule

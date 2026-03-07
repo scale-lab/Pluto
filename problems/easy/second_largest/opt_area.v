@@ -6,40 +6,43 @@
 module opt_model #(
   parameter int DATA_WIDTH = 32
 ) (
-  input  logic                   clk,
-  input  logic                   resetn,
-  input  logic [DATA_WIDTH-1:0]  din,
-  output logic [DATA_WIDTH-1:0]  dout
+  input  logic                  clk,
+  input  logic                  resetn,
+  input  logic [DATA_WIDTH-1:0] din,
+  output logic [DATA_WIDTH-1:0] dout
 );
 
-  logic [DATA_WIDTH-1:0] max_value;
-  logic [DATA_WIDTH-1:0] second_max;
-  logic                  have_second;
+  logic [DATA_WIDTH-1:0] largest_q;
+  logic [DATA_WIDTH-1:0] next_largest_q;
+  logic                  second_valid_q;
 
-  wire din_ge_max = (din >= max_value);
-  wire din_gt_second = (din > second_max);
+  logic take_as_largest;
+  logic take_as_second;
+
+  assign take_as_largest = (din >= largest_q);
+  assign take_as_second  = (din > next_largest_q);
 
   always_ff @(posedge clk) begin
     if (!resetn) begin
-      max_value   <= '0;
-      second_max  <= '0;
-      have_second <= 1'b0;
-      dout        <= '0;
+      largest_q      <= '0;
+      next_largest_q <= '0;
+      second_valid_q <= 1'b0;
+      dout           <= '0;
     end else begin
-      dout <= have_second ? second_max : '0;
+      dout <= second_valid_q ? next_largest_q : '0;
 
-      if (din_ge_max) begin
-        second_max  <= max_value;
-        max_value   <= din;
-        have_second <= 1'b1;
-        dout <= max_value;  
-      end else if (!have_second) begin
-        second_max  <= din;
-        have_second <= 1'b1;
-        dout        <= din;
-      end else if (din_gt_second) begin
-        second_max  <= din;
-        dout        <= din;
+      if (take_as_largest) begin
+        next_largest_q <= largest_q;
+        largest_q      <= din;
+        second_valid_q <= 1'b1;
+        dout           <= largest_q;
+      end else if (!second_valid_q) begin
+        next_largest_q <= din;
+        second_valid_q <= 1'b1;
+        dout           <= din;
+      end else if (take_as_second) begin
+        next_largest_q <= din;
+        dout           <= din;
       end
     end
   end

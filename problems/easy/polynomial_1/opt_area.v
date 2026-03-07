@@ -4,14 +4,12 @@
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
 module opt_model (
-    input  signed [7:0]  in_0,
-    output signed [15:0] out
+    input  logic signed [7:0]  in_0,
+    output logic signed [15:0] out
 );
-    wire signed [8:0] y = in_0 + 9'sd1;
 
-    wire signed [17:0] y2_full = y * y;
+    always_comb begin
+        out = in_0**2 + (in_0*2) + 16'sd1;
+    end
 
-    wire [15:0] y2_16 = {1'b0, y2_full[14:0]};
-
-    assign out = y2_16;  
 endmodule

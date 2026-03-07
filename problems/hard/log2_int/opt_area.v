@@ -4,27 +4,30 @@
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
 module opt_model (
-    input  signed [15:0] in_0,
-    output signed [7:0]  out
+  input  logic signed [15:0] in_0,
+  output logic signed [ 7:0] out
 );
-    wire [15:0] abs_val = in_0[15] ? -in_0 : in_0;
 
-    assign out = (in_0 <= 0) ? 8'd0 :
-                 abs_val[15] ? 8'd15 :
-                 abs_val[14] ? 8'd14 :
-                 abs_val[13] ? 8'd13 :
-                 abs_val[12] ? 8'd12 :
-                 abs_val[11] ? 8'd11 :
-                 abs_val[10] ? 8'd10 :
-                 abs_val[9]  ? 8'd9  :
-                 abs_val[8]  ? 8'd8  :
-                 abs_val[7]  ? 8'd7  :
-                 abs_val[6]  ? 8'd6  :
-                 abs_val[5]  ? 8'd5  :
-                 abs_val[4]  ? 8'd4  :
-                 abs_val[3]  ? 8'd3  :
-                 abs_val[2]  ? 8'd2  :
-                 abs_val[1]  ? 8'd1  :
-                 abs_val[0]  ? 8'd0  :
-                 8'd0;
+always @(*) begin
+  out = 8'sd0;
+
+  if (!in_0[15]) begin
+    if      (in_0[14]) out = 8'sd14;
+    else if (in_0[13]) out = 8'sd13;
+    else if (in_0[12]) out = 8'sd12;
+    else if (in_0[11]) out = 8'sd11;
+    else if (in_0[10]) out = 8'sd10;
+    else if (in_0[9])  out = 8'sd9;
+    else if (in_0[8])  out = 8'sd8;
+    else if (in_0[7])  out = 8'sd7;
+    else if (in_0[6])  out = 8'sd6;
+    else if (in_0[5])  out = 8'sd5;
+    else if (in_0[4])  out = 8'sd4;
+    else if (in_0[3])  out = 8'sd3;
+    else if (in_0[2])  out = 8'sd2;
+    else if (in_0[1])  out = 8'sd1;
+    else if (in_0[0])  out = 8'sd0;
+  end
+end
+
 endmodule
