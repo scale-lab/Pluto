@@ -172,6 +172,7 @@ def get_max_eff(
     n,
     k_list,
     alpha,
+    upper_bound,
     ground_truth_metrics = None
 ):
     
@@ -207,6 +208,7 @@ def get_max_eff(
             liberty=liberty,
             tool=tool,
             alpha=alpha,
+            upper_bound=upper_bound,
             ground_truth_metrics=ground_truth_metrics
         )
         
@@ -226,7 +228,7 @@ def get_max_eff(
 
 
 
-def _score_one_sample(sample, ground_truth, testbench, unopt, liberty, tool, alpha, ground_truth_metrics):
+def _score_one_sample(sample, ground_truth, testbench, unopt, liberty, tool, alpha, upper_bound, ground_truth_metrics):
     """
     Compute normalized efficiency scores for a single sample.
     Returns a dict like {'area': ..., 'delay': ..., 'power': ..., 'adp': ..., 'pdp': ..., 'adpp': ...}
@@ -241,6 +243,7 @@ def _score_one_sample(sample, ground_truth, testbench, unopt, liberty, tool, alp
             liberty=liberty,
             tool=tool,
             alpha=alpha,
+            upper_bound=upper_bound,
             ground_truth_metrics=ground_truth_metrics,
         )
     except Exception:
@@ -257,6 +260,7 @@ def get_max_eff_parallel(
     n,
     k_list,
     alpha,
+    upper_bound: str,
     ground_truth_metrics=None,
     *,
     backend: str = "process",     # "process" for CPU-bound; "thread" for I/O/subprocess-heavy
@@ -283,6 +287,7 @@ def get_max_eff_parallel(
         liberty=liberty,
         tool=tool,
         alpha=alpha,
+        upper_bound=upper_bound,
         ground_truth_metrics=ground_truth_metrics,
     )
 
@@ -313,6 +318,7 @@ def compute_eff_at_k(
     liberty: str, 
     k_list: int,
     alpha: float,
+    upper_bound: str,
     tool: str = 'yosys',
     ground_truth_metrics: dict = None, # to avoid running synthesis again
     parallel : bool = True
@@ -350,6 +356,7 @@ def compute_eff_at_k(
                 n=num_samples,
                 k_list=k_list,
                 alpha=alpha,
+                upper_bound=upper_bound,
                 ground_truth_metrics=ground_truth_metrics,
                 backend="thread",                  # <-- important for Yosys/OpenSTA
                 max_workers=os.cpu_count() - 1     # leave one core free
@@ -365,6 +372,7 @@ def compute_eff_at_k(
                 n=num_samples,
                 k_list=k_list,
                 alpha=alpha,
+                upper_bound=upper_bound,
                 ground_truth_metrics=ground_truth_metrics
             )
 
@@ -447,6 +455,7 @@ def compute_efficiency_score_normalized(
     unopt,
     liberty,
     alpha,
+    upper_bound,
     tool='yosys',
     ground_truth_metrics = None
 ):
@@ -495,6 +504,11 @@ def compute_efficiency_score_normalized(
                 "delay": gold_metric_delay,
                 "total_power": gold_metric_power
             }
+            unopt_metrics = {
+                "area": ground_truth_metrics["area_unopt"],
+                "delay": ground_truth_metrics["delay_unopt"],
+                "total_power": ground_truth_metrics["total_power_unopt"]
+            }
         else:
             gold_metrics = run_synth(
                 design=gold,
@@ -504,8 +518,20 @@ def compute_efficiency_score_normalized(
                 output_dir=os.path.join(os.path.dirname(gold), "synth_gold")
             )
 
-        for key, value in gold_metrics.items():
-            metric_limit[key] = value + (value*alpha)
+            unopt_metrics = run_synth(
+                design=unopt,
+                liberty=liberty,
+                tool=tool,
+                target_clock_period=20,
+                output_dir=os.path.join(os.path.dirname(unopt), "synth_unopt")
+            )
+
+        if upper_bound == "unopt":
+            for key, value in unopt_metrics.items():
+                metric_limit[key] = value + (value*alpha)
+        else:
+            for key, value in gold_metrics.items():
+                metric_limit[key] = value + (value*alpha)
 
         print(metric_limit)
         print("Pred Metrics: ", pred_metrics)
@@ -545,12 +571,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--liberty', type=str, help="Path to liberty file", required=False,  default="sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib")
     parser.add_argument('--alpha', type=float, help="", default=5)
+    parser.add_argument('--upper_bound', type=str, help="", default="opt")
     parser.add_argument('--eval', type=str, help="Path to JSON eval set", default="./core/data/problems_yosys_sky130.json")
     parser.add_argument('--output_dir', type=str, help="Path to output directory", default="./lec")
     args = parser.parse_args() 
 
     liberty = args.liberty 
     eval = args.eval
+    upper_bound = args.upper_bound
     alpha = args.alpha
     output_dir = args.output_dir 
 
@@ -605,7 +633,10 @@ def main():
         opt_synth_metrics = {
             "area": instance["synth_metrics"]["opt_area"]["area"],
             "delay":  instance["synth_metrics"]["opt_delay"]["delay"],
-            "total_power":  instance["synth_metrics"]["opt_power"]["power"]
+            "total_power":  instance["synth_metrics"]["opt_power"]["power"],
+            "area_unopt": instance["synth_metrics"]["unopt"]["area"],
+            "delay_unopt": instance["synth_metrics"]["unopt"]["delay"],
+            "total_power_unopt": instance["synth_metrics"]["unopt"]["power"]
         }
 
         start_time = time.time()
@@ -616,6 +647,7 @@ def main():
             liberty=liberty,
             k_list=[1, 5, 10],
             alpha=alpha,
+            upper_bound=upper_bound,
             unopt=[gold_file_path],
             ground_truth_metrics=opt_synth_metrics,
             parallel=False
@@ -634,6 +666,7 @@ def main():
             liberty=liberty,
             k_list=[1, 5, 10],
             alpha=alpha,
+            upper_bound=upper_bound,
             unopt=[gold_file_path],
             ground_truth_metrics=None,
             parallel=True
@@ -642,6 +675,7 @@ def main():
 
         logger.info(f"YELLOW: eff@k is {eff_at_k}, Total Time (Parallel) {total_time}")
         logger.info(f" Total Time (Parallel) {total_time}")
-        
+        break 
+
 if __name__ == '__main__':
     main()

@@ -11,9 +11,14 @@ lec/
 core/tsmc65.lib
 pluto/
 
+*.csv
 sing.sif
 
 # synth/
+
+plots/*.pdf 
+
+*.pdf 
 
 output-eval/
 *sim/

@@ -143,6 +143,10 @@ class EvalDataset:
         opt_synth_metrics_area = []
         opt_synth_metrics_delay = []
         opt_synth_metrics_power = []
+        
+        unopt_synth_metrics_area = []
+        unopt_synth_metrics_delay = []
+        unopt_synth_metrics_power = []
 
         if metric == "adp": 
             metric_redefined = "area and delay"
@@ -191,10 +195,16 @@ class EvalDataset:
             opt_area_sm  = synth_metrics.get("opt_area", {})
             opt_delay_sm = synth_metrics.get("opt_delay", {})
             opt_power_sm = synth_metrics.get("opt_power", {})
+            unopt_sm = synth_metrics.get("unopt", {})
 
             opt_synth_metrics_area.append(opt_area_sm["area"])
             opt_synth_metrics_delay.append(opt_delay_sm["delay"])
             opt_synth_metrics_power.append(opt_power_sm["power"])
+            
+            unopt_synth_metrics_area.append(unopt_sm["area"])
+            unopt_synth_metrics_delay.append(unopt_sm["delay"])
+            unopt_synth_metrics_power.append(unopt_sm["power"])
+            
 
             if metric == "area":
                 opts.append(rec["opt_area"])
@@ -216,7 +226,10 @@ class EvalDataset:
             "headers": headers,
             "opt_synth_metrics_area": opt_synth_metrics_area,
             "opt_synth_metrics_delay": opt_synth_metrics_delay,
-            "opt_synth_metrics_power": opt_synth_metrics_power
+            "opt_synth_metrics_power": opt_synth_metrics_power,
+            "unopt_synth_metrics_area": unopt_synth_metrics_area,
+            "unopt_synth_metrics_delay": unopt_synth_metrics_delay,
+            "unopt_synth_metrics_power": unopt_synth_metrics_power
         })
 
         return test_dataset 

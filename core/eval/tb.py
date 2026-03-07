@@ -41,7 +41,7 @@ def run_testbench(
     
     print(compile_result.stderr)
     correct = False 
-    if compile_result.stderr:
+    if compile_result.returncode != 0:
         return False 
     
     try:
@@ -57,7 +57,7 @@ def run_testbench(
     match = re.search(r"Total mismatches: (\d+) out of \d+ samples", run_result.stdout)
     
     if not match:
-        False 
+        return False 
 
     if match and int(match.group(1)) == 0:
        return True 

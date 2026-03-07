@@ -98,69 +98,202 @@ def fit_and_plot_curve(x, y, label, color):
         plt.scatter(x, y, color=color, label=f'{label} (points only)')
 
 
-def plot_area_delay_smooth(
-    data_series,
-    labels,
-    colors,
+# def plot_area_delay_smooth(
+#     data_series,
+#     labels,
+#     colors,
+#     save_path,
+#     fit_and_plot_func,
+#     area_unit="",
+#     delay_unit="",
+#     plot_title="Area vs. Delay (Smooth Pareto-like Curve)",
+#     x_label="Delay",
+#     y_label="Area",
+#     *,
+#     transparent=False,
+#     background_color="FFFFFF",
+#     label_font_size=16,
+#     tick_font_size=14,
+#     legend_font_size=14,
+# ):
+#     # Pick figure / axes background
+#     if transparent:
+#         fig_face = ax_face = "none"
+#     else:
+#         color = (
+#             background_color if background_color.startswith("#")
+#             else f"#{background_color}"
+#         )
+#         fig_face = ax_face = color
+
+#     # --- fixed canvas size (width, height) in inches ---
+#     fig_width, fig_height = 6, 4   # ↓ shorter than default
+#     fig, ax = plt.subplots(figsize=(fig_width, fig_height), facecolor=fig_face)
+#     ax.set_facecolor(ax_face)
+#     # ---------------------------------------------------
+
+#     # Plot each series
+#     for (areas, delays), label, color in zip(data_series, labels, colors):
+#         pts = sorted(zip(delays, areas), key=lambda x: x[0])
+#         sorted_delays, sorted_areas = zip(*pts)
+#         fit_and_plot_func(sorted_delays, sorted_areas, label=label, color=color)
+
+#     # Labels, title, ticks
+#     ax.set_xlabel(
+#         f"{x_label} ({delay_unit})" if delay_unit else x_label,
+#         fontsize=label_font_size,
+#     )
+#     ax.set_ylabel(
+#         f"{y_label} ({area_unit})" if area_unit else y_label,
+#         fontsize=label_font_size,
+#     )
+#     ax.set_title(plot_title, fontsize=label_font_size + 2)
+#     ax.tick_params(axis="both", labelsize=tick_font_size)
+
+#     # Legend
+#     legend = ax.legend(fontsize=legend_font_size)
+#     if legend:
+#         legend.get_frame().set_facecolor(ax_face)
+
+#     ax.grid(True)
+#     fig.tight_layout()
+
+#     fig.savefig(save_path, transparent=transparent)
+#     plt.close(fig)
+
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+def _pareto_front_min_xy(points):
+    # Sort by x asc, then y asc
+    pts = sorted(points, key=lambda p: (p["x"], p["y"]))
+    front = []
+    best_y = float("inf")
+    for p in pts:
+        if p["y"] < best_y:
+            front.append(p)
+            best_y = p["y"]
+    return front
+
+def plot_area_delay_pareto(
+    opt_area_areas,
+    opt_area_delays,
+    opt_delay_areas,
+    opt_delay_delays,
     save_path,
-    fit_and_plot_func,
-    area_unit="",
-    delay_unit="",
-    plot_title="Area vs. Delay (Smooth Pareto-like Curve)",
+    *,
+    area_unit="µm^2",
+    delay_unit="ns",
+    plot_title="Area vs. Delay",
     x_label="Delay",
     y_label="Area",
-    *,
-    transparent=False,
-    background_color="FFFFFF",
-    label_font_size=16,
-    tick_font_size=14,
-    legend_font_size=14,
+    opt_area_color="tab:blue",
+    opt_delay_color="tab:orange",
+    pareto_line_color="tab:red",
 ):
-    # Pick figure / axes background
-    if transparent:
-        fig_face = ax_face = "none"
-    else:
-        color = (
-            background_color if background_color.startswith("#")
-            else f"#{background_color}"
+    import numpy as np
+    import matplotlib.pyplot as plt
+
+    # --- Single-column IEEE width, slightly shorter ---
+    fig_width = 3.45
+    fig_height = 2.3   # shorter than before
+
+    plt.rcParams.update({
+        "font.size": 11,
+        "axes.labelsize": 12,
+        "axes.titlesize": 13,
+        "xtick.labelsize": 10,
+        "ytick.labelsize": 10,
+        "legend.fontsize": 11,
+    })
+
+    fig, ax = plt.subplots(figsize=(fig_width, fig_height), dpi=300)
+
+    # Convert + filter
+    oa_d = np.asarray(opt_area_delays, dtype=float)
+    oa_a = np.asarray(opt_area_areas, dtype=float)
+    od_d = np.asarray(opt_delay_delays, dtype=float)
+    od_a = np.asarray(opt_delay_areas, dtype=float)
+
+    oa_m = np.isfinite(oa_d) & np.isfinite(oa_a)
+    od_m = np.isfinite(od_d) & np.isfinite(od_a)
+
+    oa_d, oa_a = oa_d[oa_m], oa_a[oa_m]
+    od_d, od_a = od_d[od_m], od_a[od_m]
+
+    points = [{"x": d, "y": a, "series": "opt_area"} for d, a in zip(oa_d, oa_a)]
+    points += [{"x": d, "y": a, "series": "opt_delay"} for d, a in zip(od_d, od_a)]
+
+    pareto = _pareto_front_min_xy(points)
+
+    ax.scatter(
+        oa_d, oa_a,
+        s=40,
+        marker="o",
+        color=opt_area_color,
+        edgecolors="white",
+        linewidths=0.6,
+        alpha=0.95,
+        label="Opt-Area",
+        zorder=3,
+    )
+
+    ax.scatter(
+        od_d, od_a,
+        s=40,
+        marker="o",
+        color=opt_delay_color,
+        edgecolors="white",
+        linewidths=0.6,
+        alpha=0.95,
+        label="Opt-Delay",
+        zorder=3,
+    )
+
+    if len(pareto) >= 2:
+        px = np.array([p["x"] for p in pareto])
+        py = np.array([p["y"] for p in pareto])
+        ax.plot(
+            px, py,
+            linestyle=":",
+            linewidth=1.8,
+            color=pareto_line_color,
+            label="Pareto front",
+            zorder=2,
         )
-        fig_face = ax_face = color
 
-    # --- fixed canvas size (width, height) in inches ---
-    fig_width, fig_height = 6, 4   # ↓ shorter than default
-    fig, ax = plt.subplots(figsize=(fig_width, fig_height), facecolor=fig_face)
-    ax.set_facecolor(ax_face)
-    # ---------------------------------------------------
+    for p in pareto:
+        c = opt_area_color if p["series"] == "opt_area" else opt_delay_color
+        ax.scatter(
+            [p["x"]], [p["y"]],
+            s=120,
+            marker="*",
+            color=c,
+            edgecolors="black",
+            linewidths=0.6,
+            zorder=4,
+        )
 
-    # Plot each series
-    for (areas, delays), label, color in zip(data_series, labels, colors):
-        pts = sorted(zip(delays, areas), key=lambda x: x[0])
-        sorted_delays, sorted_areas = zip(*pts)
-        fit_and_plot_func(sorted_delays, sorted_areas, label=label, color=color)
+    ax.set_xlabel(f"{x_label} ({delay_unit})" if delay_unit else x_label)
+    ax.set_ylabel(f"{y_label} ({area_unit})" if area_unit else y_label)
 
-    # Labels, title, ticks
-    ax.set_xlabel(
-        f"{x_label} ({delay_unit})" if delay_unit else x_label,
-        fontsize=label_font_size,
+    if plot_title:
+        ax.set_title(plot_title, pad=3)
+
+    ax.grid(True, linewidth=0.6, alpha=0.25)
+
+    ax.legend(
+        loc="best",
+        frameon=True,
+        framealpha=0.95,
+        borderpad=0.3,
+        handlelength=1.2,
     )
-    ax.set_ylabel(
-        f"{y_label} ({area_unit})" if area_unit else y_label,
-        fontsize=label_font_size,
-    )
-    ax.set_title(plot_title, fontsize=label_font_size + 2)
-    ax.tick_params(axis="both", labelsize=tick_font_size)
 
-    # Legend
-    legend = ax.legend(fontsize=legend_font_size)
-    if legend:
-        legend.get_frame().set_facecolor(ax_face)
-
-    ax.grid(True)
-    fig.tight_layout()
-
-    fig.savefig(save_path, transparent=transparent)
+    fig.tight_layout(pad=0.2)
+    fig.savefig(save_path, bbox_inches="tight")
     plt.close(fig)
-
 
 
 def run_strategies(design, strategies, output_dir, liberty, target_clock_period):
@@ -209,8 +342,8 @@ def main():
     parser.add_argument('--liberty', type=str, help="Liberty file to use for synthesis", default="sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib")
     parser.add_argument('--target_clock_period', type=int, help="Target clock period in ns", default=20)
     parser.add_argument('--output_dir', type=str, help="Path to output data dir", default="./output")
-    parser.add_argument('--json', type=str, required=False, help="Path to problems JSON file", default="./core/eval/evaluation_set/problemstb0.2.json")
-    parser.add_argument('--problem', type=str, required=False, help="Path to problem directory", default="./core/benchmarks/easy/basic_alu")
+    parser.add_argument('--json', type=str, required=False, help="Path to problems JSON file", default="./core/data/problems_yosys_sky130.json")
+    parser.add_argument('--problem', type=str, required=False, help="Run a specfic problem", default=None)
 
     args = parser.parse_args()
 
@@ -233,6 +366,7 @@ def main():
     output_path = os.path.join(output_dir, "strategies.jsonl")
 
     data = read_json_file(json_file)
+    
     strategies = ["AREA 0", "AREA 1", "AREA 2", "AREA 3",
     "DELAY 0", "DELAY 1", "DELAY 2", "DELAY 3"]
 
@@ -295,19 +429,32 @@ def main():
             (opt_4delay_area_values, opt_4delay_delay_values),
         ]
 
-        plot_path = os.path.join(output_dir, f"{problem}_opt4area_opt4delay_area_vs_delay.png")
-        plot_area_delay_smooth(
-            data_series,
-            labels=["Opt-Area", "Opt-Delay"],
-            colors=['blue', 'orange'],
-            fit_and_plot_func=fit_and_plot_curve,  
+        # plot_path = os.path.join(output_dir, f"{problem}_opt4area_opt4delay_area_vs_delay.png")
+        # plot_area_delay_smooth(
+        #     data_series,
+        #     labels=["Opt-Area", "Opt-Delay"],
+        #     colors=['blue', 'orange'],
+        #     fit_and_plot_func=fit_and_plot_curve,  
+        #     save_path=plot_path,
+        #     area_unit="µm^2",     
+        #     delay_unit="ns",      
+        #     plot_title="",
+        #     x_label="Delay",
+        #     y_label="Area"
+        # )
+
+        plot_path = os.path.join(output_dir, f"{problem}_opt4area_opt4delay_pareto.png")
+        plot_area_delay_pareto(
+            opt_4area_area_values, opt_4area_delay_values,
+            opt_4delay_area_values, opt_4delay_delay_values,
             save_path=plot_path,
-            area_unit="µm^2",     
-            delay_unit="ns",      
+            area_unit="µm^2",
+            delay_unit="ns",
             plot_title="",
             x_label="Delay",
-            y_label="Area"
+            y_label="Area",
         )
+
 
         entry = instance  
         entry["opt_area_pareto_front"] = {

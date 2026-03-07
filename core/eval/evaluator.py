@@ -226,8 +226,10 @@ class Evaluator:
         num_samples: int,
         k_list: list,
         alpha: float,
+        upper_bound: str,
         temperature: float,
         logger,
+        output_dir
     ):
         results_for_csv = []
 
@@ -241,6 +243,8 @@ class Evaluator:
         pass_at_k_by_problem = []
         eff_at_k_by_problem = []
         num_problems_seen = 0
+
+        output_path = os.path.join(output_dir, "answers.jsonl")
 
         for batch in dataloader:
             problems = batch["problems"]
@@ -259,6 +263,23 @@ class Evaluator:
                 metric=metric,
                 num_samples=num_samples,
             )
+
+            # dump answers to json file 
+            with open(output_path, "a", encoding="utf-8") as f:
+                record = {
+                    "problems": problems,
+                    "unopt": batch["unopt"],
+                    "testbench": batch["testbenches"],
+                    "opt_synth_metrics_area": batch["opt_synth_metrics_area"].tolist(),
+                    "opt_synth_metrics_delay": batch["opt_synth_metrics_delay"].tolist(),
+                    "opt_synth_metrics_power": batch["opt_synth_metrics_power"].tolist(),
+                    "unopt_synth_metrics_area": batch["unopt_synth_metrics_area"].tolist(),
+                    "unopt_synth_metrics_delay": batch["unopt_synth_metrics_delay"].tolist(),
+                    "unopt_synth_metrics_power": batch["unopt_synth_metrics_power"].tolist(),
+                    "answers": answers,
+                    "num_samples": num_samples
+                }
+                f.write(json.dumps(record) + "\n")
 
             logger.info("YELLOW: Extracting Verilog")
             batched_verilog_modules = _extract_verilog(
@@ -321,7 +342,10 @@ class Evaluator:
                 opt_synth_metrics = {
                     "area": batch["opt_synth_metrics_area"][j],
                     "delay": batch["opt_synth_metrics_delay"][j],
-                    "total_power":  batch["opt_synth_metrics_power"][j]
+                    "total_power":  batch["opt_synth_metrics_power"][j],
+                    "area_unopt": batch["unopt_synth_metrics_area"][j],
+                    "delay_unopt": batch["unopt_synth_metrics_delay"][j],
+                    "total_power_unopt": batch["unopt_synth_metrics_power"][j],
                 }
                 eff_at_k_list = compute_eff_at_k(
                     answers=[verilog_files],
@@ -332,7 +356,8 @@ class Evaluator:
                     liberty=self.liberty,
                     tool=self.tool,
                     k_list=k_list,
-                    alpha=alpha
+                    alpha=alpha,
+                    upper_bound=upper_bound
                 )
 
                 pass_at_k_by_problem.append(
@@ -408,7 +433,7 @@ def main():
         default=None,
     )
     parser.add_argument(
-        "--output_dir", type=str, help="Path to output directory", default="./output-eval"
+        "--output_dir", type=str, help="Path to output directory", default="./output-eval-ub-unopt-alpha0.5"
     )
     parser.add_argument("--metric", type=str, help="Metric", default="area")
     parser.add_argument(
@@ -417,6 +442,8 @@ def main():
     parser.add_argument("--batch_size", type=int, help="Batch Size", default=8)
     parser.add_argument("--k", type=list, help="K values", default=[1, 5, 10])
     parser.add_argument("--alpha", type=float, help="alpha value for computing eff@k", default=5)
+    parser.add_argument("--upper_bound", type=str, help="Upper bound: unopt/opt", default="opt")
+    parser.add_argument("--answers", type=str, help="Path to answers json to evalue", default=None)
     parser.add_argument(
         "--p",
         type=int,
@@ -431,6 +458,8 @@ def main():
     liberty = args.liberty
     k = args.k
     alpha = args.alpha
+    upper_bound = args.upper_bound
+    answers = args.answers
     num_samples = args.num_samples
     batch_size = args.batch_size
     tool = args.tool
@@ -458,49 +487,54 @@ def main():
         liberty=liberty, tool=tool, output_dir=output_dir, p=p, batch_size=batch_size
     )
 
-    model = get_model(model_name)
+    if answers:
+        pass 
+    else: 
+        model = get_model(model_name)
 
-    eval_dataset = EvalDataset(json_path=eval, model=model, p=p)
-    wrapped_dataset = HFDatasetWrapper(eval_dataset.dataset[metric])
+        eval_dataset = EvalDataset(json_path=eval, model=model, p=p)
+        wrapped_dataset = HFDatasetWrapper(eval_dataset.dataset[metric])
 
-    dataloader = DataLoader(wrapped_dataset, batch_size=batch_size, num_workers=0)
+        dataloader = DataLoader(wrapped_dataset, batch_size=batch_size, num_workers=0)
 
-    for metric in ["area", "delay", "power", "adp", "pdp", "app","adpp"]:
-        result = evaluator.evaluate(
-            dataloader=dataloader,
-            model=model,
-            metric=metric,
-            num_samples=num_samples,
-            k_list=k,
-            alpha=alpha,
-            temperature=0.4,
-            logger=logger,
-        )
-        
-        plot_eff_pass_each_k(
-            result["pass_at_k_by_problem"], result["eff_at_k_by_problem"], metric=metric,
-            k_list=k,
-            save_dir=evaluator.results_dir,
-            prefix=f"{metric}_eff_pass",
-            autoscale_ylim=False  # lets values exceed 1 if they do
-        )
-        
-        write_json(
-            n=num_samples,
-            k_list=k,
-            pass_at_k_by_problem=result["pass_at_k_by_problem"],
-            eff_at_k_by_problem=result["eff_at_k_by_problem"],
-            metric=metric,
-            save_path=os.path.join(evaluator.results_dir, f"metrics_{metric}_problem_{p}.json"),
-        )
-
-        for i, k_val in enumerate(k):
-            logger.info(
-                f"YELLOW: Overall pass@{k_val} [{metric}] {result['pass_at_k'][i]}, eff@{k_val} {result['eff_at_k'][i][metric]}"
+        for metric in ["area", "delay", "power", "adp", "pdp", "app","adpp"]:
+            result = evaluator.evaluate(
+                dataloader=dataloader,
+                model=model,
+                metric=metric,
+                num_samples=num_samples,
+                k_list=k,
+                alpha=alpha,
+                upper_bound=upper_bound,
+                temperature=0.4,
+                logger=logger,
+                output_dir=output_dir
+            )
+            
+            plot_eff_pass_each_k(
+                result["pass_at_k_by_problem"], result["eff_at_k_by_problem"], metric=metric,
+                k_list=k,
+                save_dir=evaluator.results_dir,
+                prefix=f"{metric}_eff_pass",
+                autoscale_ylim=False  # lets values exceed 1 if they do
+            )
+            
+            write_json(
+                n=num_samples,
+                k_list=k,
+                pass_at_k_by_problem=result["pass_at_k_by_problem"],
+                eff_at_k_by_problem=result["eff_at_k_by_problem"],
+                metric=metric,
+                save_path=os.path.join(evaluator.results_dir, f"metrics_{metric}_problem_{p}.json"),
             )
 
-    logger.info("✔ Evaluation completed.")
-    sys.exit(0)
+            for i, k_val in enumerate(k):
+                logger.info(
+                    f"YELLOW: Overall pass@{k_val} [{metric}] {result['pass_at_k'][i]}, eff@{k_val} {result['eff_at_k'][i][metric]}"
+                )
+
+        logger.info("✔ Evaluation completed.")
+        sys.exit(0)
 
 
 if __name__ == "__main__":
