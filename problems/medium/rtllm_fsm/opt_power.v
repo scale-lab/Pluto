@@ -8,7 +8,7 @@
 module opt_model (
     input  wire IN,
     input  wire CLK,
-    input  wire RST,    
+    input  wire RST,     
     output wire MATCH
 );
     localparam [2:0] s0=3'b000, s1=3'b001, s2=3'b010,
@@ -44,9 +44,10 @@ module opt_model (
             {s5,1'b0}: ST_nt = s2;
             {s5,1'b1}: ST_nt = s1;
 
-            default:   ST_nt = s0;  
+            default:   ST_nt = s0; 
         endcase
     end
+
     assign MATCH = (ST_cr == s4) & IN;
 
 endmodule

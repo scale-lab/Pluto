@@ -9,7 +9,7 @@ module opt_model(
     output [32:1] S,
     output        C32
 );
-    wire px1,gx1,px2,gx2;
+    wire gx1,px2,gx2;
     wire c16;
 
     CLA_16_fast CLA1(
@@ -17,7 +17,7 @@ module opt_model(
         .B (B[16:1]),
         .c0(1'b0),
         .S (S[16:1]),
-        .px(px1),
+        .px(),
         .gx(gx1)
     );
 
@@ -30,7 +30,7 @@ module opt_model(
         .gx(gx2)
     );
 
-    assign c16 = gx1 | (px1 & 1'b0); 
+    assign c16 = gx1;
     assign C32 = gx2 | (px2 & c16);
 endmodule
 

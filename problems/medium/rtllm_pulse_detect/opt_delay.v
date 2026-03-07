@@ -11,7 +11,6 @@ module opt_model (
     output reg  data_out   
 );
     reg h1, h2;
-
     wire pulse_d = (~data_in) & h1 & (~h2);
 
     always @(posedge clk or negedge rst_n) begin
@@ -20,8 +19,8 @@ module opt_model (
             h2       <= 1'b0;
             data_out <= 1'b0;
         end else begin
-            data_out <= pulse_d;  
-            h2       <= h1;    
+            data_out <= pulse_d;
+            h2       <= h1;
             h1       <= data_in;
         end
     end

@@ -3,7 +3,6 @@
 //
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
-`timescale 1ns/1ps
 module opt_model(
     input wire clk,
     input wire rst,

@@ -9,7 +9,7 @@ module opt_model (
     input  wire IN,
     input  wire CLK,
     input  wire RST,    
-    output reg  MATCH
+    output wire MATCH
 );
     reg [5:0] S, S_next;
 
@@ -32,10 +32,5 @@ module opt_model (
         S_next[5] = (S[4] & in1);                            
     end
 
-    always @(posedge CLK or posedge RST) begin
-        if (RST)
-            MATCH <= 1'b0;
-        else
-            MATCH <= S[5];
-    end
+    assign MATCH = S[4] & IN;
 endmodule

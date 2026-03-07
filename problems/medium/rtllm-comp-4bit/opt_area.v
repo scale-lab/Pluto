@@ -10,16 +10,12 @@ module opt_model(
     output A_equal,   
     output A_less     
 );
-
     wire [3:0] diff;  
     wire cout;       
 
     assign {cout, diff} = A - B;
-
-    assign A_greater = (~cout && diff != 4'b0000);
-
-    assign A_equal = (A == B);
-
-    assign A_less = cout;
+    assign A_equal   = (diff == 4'b0000);
+    assign A_less    = cout;
+    assign A_greater = ~cout & ~A_equal;
 
 endmodule

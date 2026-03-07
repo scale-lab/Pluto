@@ -11,23 +11,20 @@ module opt_model #(
     output reg  clk_div
 );
     localparam integer HALF = NUM_DIV / 2;
+    localparam [HALF-1:0] PHASE_INIT = {{(HALF-1){1'b0}}, 1'b1};
 
-    localparam integer CNTW = (HALF <= 2) ? 1 : $clog2(HALF);
+    reg [HALF-1:0] phase;
+    wire term = phase[HALF-1];
 
-    reg  [CNTW-1:0] cnt;
-
-    wire cnt_is_zero = ~|cnt;
-
- 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            cnt     <= HALF-1;
+            phase   <= PHASE_INIT;
             clk_div <= 1'b0;
-        end else if (cnt_is_zero) begin
-            cnt     <= HALF-1;
-            clk_div <= ~clk_div;
         end else begin
-            cnt     <= cnt - 1'b1;
+            phase <= term ? PHASE_INIT : (phase << 1);
+            if (term) begin
+                clk_div <= ~clk_div;
+            end
         end
     end
 endmodule

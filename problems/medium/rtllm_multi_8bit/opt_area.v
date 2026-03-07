@@ -6,9 +6,9 @@
 module opt_model (
   input [7:0] A,
   input [7:0] B,
-  output reg [15:0] product
+  output [15:0] product
 );
 
-assign product = A * B; 
+assign product = A * B;
 
 endmodule

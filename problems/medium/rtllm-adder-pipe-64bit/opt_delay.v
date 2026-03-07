@@ -143,13 +143,8 @@ always @(posedge clk, negedge rst_n) begin
     if (!rst_n) begin
         c1 <= 1'b0;
         s1 <= 'd0;
-    end
-    else if (i_en) begin
+    end else begin
         {c1, s1} <= a1 + b1;
-    end
-    else begin
-        c1 <= c1;
-        s1 <= s1;
     end
 end
 
@@ -157,13 +152,8 @@ always @(posedge clk, negedge rst_n) begin
     if (!rst_n) begin
         c2 <= 1'b0;
         s2 <= 'd0;
-    end
-    else if (stage1) begin
+    end else begin
         {c2, s2} <= a2_ff1 + b2_ff1 + c1;
-    end
-    else begin
-        c2 <= c2;
-        s2 <= s2;
     end
 end
 
@@ -171,13 +161,8 @@ always @(posedge clk, negedge rst_n) begin
     if (!rst_n) begin
         c3 <= 1'b0;
         s3 <= 'd0;
-    end
-    else if (stage2) begin
+    end else begin
         {c3, s3} <= a3_ff2 + b3_ff2 + c2;
-    end
-    else begin
-        c3 <= c3;
-        s3 <= s3;
     end
 end
 
@@ -185,13 +170,8 @@ always @(posedge clk, negedge rst_n) begin
     if (!rst_n) begin
         c4 <= 1'b0;
         s4 <= 'd0;
-    end
-    else if (stage3) begin
+    end else begin
         {c4, s4} <= a4_ff3 + b4_ff3 + c3;
-    end
-    else begin
-        c4 <= c4;
-        s4 <= s4;
     end
 end
 

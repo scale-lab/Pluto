@@ -39,33 +39,22 @@ module opt_model #(
     reg [31:0] a_hi_d1;  
     reg [31:0] b_hi_d1;
 
-    always @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            {c_lo, s_lo} <= 33'd0;
-            s_lo_d1      <= 32'd0;
-            a_hi_d1      <= 32'd0;
-            b_hi_d1      <= 32'd0;
-        end else begin
-            if (i_en) begin
-                {c_lo, s_lo} <= a_lo + b_lo; 
-                a_hi_d1      <= a_hi;
-                b_hi_d1      <= b_hi;
-            end
-            s_lo_d1 <= s_lo;
+    always @(posedge clk) begin
+        if (i_en) begin
+            {c_lo, s_lo} <= a_lo + b_lo; 
+            a_hi_d1      <= a_hi;
+            b_hi_d1      <= b_hi;
         end
+        s_lo_d1 <= s_lo;
     end
 
 
     reg        c_hi;       
     reg [31:0] s_hi;      
 
-    always @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            {c_hi, s_hi} <= 33'd0;
-        end else begin
-            if (en_pipe[0]) begin
-                {c_hi, s_hi} <= a_hi_d1 + b_hi_d1 + c_lo;
-            end
+    always @(posedge clk) begin
+        if (en_pipe[0]) begin
+            {c_hi, s_hi} <= a_hi_d1 + b_hi_d1 + c_lo;
         end
     end
 

@@ -11,25 +11,21 @@ module opt_model #(
     output reg  clk_div
 );
     localparam integer HALF = NUM_DIV/2;
-
     localparam integer CNTW = (HALF <= 2) ? 1 : $clog2(HALF);
+    localparam [CNTW-1:0] RELOAD = HALF-1;
 
     reg  [CNTW-1:0] cnt;
     wire term = ~|cnt;
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            cnt     <= HALF-1;
+            cnt     <= RELOAD;
             clk_div <= 1'b0;
         end else if (term) begin
-            cnt     <= HALF-1;
+            cnt     <= RELOAD;
             clk_div <= ~clk_div;
         end else begin
             cnt <= cnt - 1'b1;
         end
-    end
-
-    initial begin
-        if (NUM_DIV < 2 || (NUM_DIV % 2) != 0) $error("NUM_DIV must be even >= 2");
     end
 endmodule
