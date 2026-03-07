@@ -28,4 +28,4 @@ export HF_CACHE_DIR="/oscar/data/sreda/mnouh/cache"
 
 # python core/eval/evaluator.py --model "$1" --p 1
 
-python core/eval/evaluator.py  --model gpt-4o-mini-2024-07-18 --num_samples 10 --batch_size 8 --p 3
+python core/eval/evaluator.py  --model gpt-4o-mini-2024-07-18 --num_samples 10 --batch_size 8 --p 3 --alpha 0.5

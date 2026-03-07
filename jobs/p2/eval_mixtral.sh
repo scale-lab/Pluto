@@ -28,4 +28,4 @@ source /oscar/data/sreda/mabdelat/MetricTune/pluto/bin/activate
 
 # python core/eval/evaluator.py --p 2 --model mixtral --num_samples 20 --batch_size 5
 
-python core/eval/evaluator.py  --model mixtral  --num_samples 10 --batch_size 4  --p 2
+python core/eval/evaluator.py  --model mixtral  --num_samples 10 --batch_size 4  --p 2 --alpha 0.5 --upper_bound unopt --output_dir ./output-eval-ub-unopt-alpha0.5

@@ -12,6 +12,8 @@ import json
 import argparse
 import pathlib
 
+from datetime import datetime
+
 from core.synth.synth import run_synth
 from core.eval.dataset import read_json_file
 
@@ -108,7 +110,8 @@ def main():
     ensure_dir(tmp_root)
 
     for name, sample in data.items():
-        sample_tmp = os.path.join(tmp_root, name.replace(os.sep, "_"))
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        sample_tmp = os.path.join(tmp_root, f"{name.replace(os.sep, '_')}_{timestamp}")
         ensure_dir(sample_tmp)
 
         variants = {}

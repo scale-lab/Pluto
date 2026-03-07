@@ -26,4 +26,4 @@ source /oscar/data/sreda/mabdelat/MetricTune/pluto/bin/activate
 
 # python core/eval/evaluator.py --model "$1" --p 1
 
-python core/eval/evaluator.py  --model verithoughts-i:7b --num_samples 10 --batch_size 4  --p 3
+python core/eval/evaluator.py  --model verithoughts-i:7b --num_samples 10 --batch_size 4  --p 3 --alpha 0.5

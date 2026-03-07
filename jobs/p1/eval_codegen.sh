@@ -32,4 +32,4 @@ export HF_CACHE_DIR="/oscar/data/sreda/mnouh/cache"
 
 # accelerate launch --multi_gpu --main_process_port 29613 core/eval/evaluator.py  --model  codegen-16b-verilog   --num_samples 20 --batch_size 1  --p 1
 
-python core/eval/evaluator.py  --model  codegen-16b-verilog   --num_samples 10 --batch_size 1  --p 1
+python core/eval/evaluator.py  --model  codegen-16b-verilog   --num_samples 10 --batch_size 1  --p 1  --alpha 0.5  --upper_bound unopt --output_dir ./output-eval-ub-unopt-alpha0.5

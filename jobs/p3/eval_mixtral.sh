@@ -30,4 +30,4 @@ export HF_CACHE_DIR="/oscar/data/sreda/mnouh/cache"
 
 # python core/eval/evaluator.py --p 2 --model mixtral --num_samples 20 --batch_size 5
 
-python core/eval/evaluator.py  --model mixtral  --num_samples 10 --batch_size 4  --p 3
+python core/eval/evaluator.py  --model mixtral  --num_samples 10 --batch_size 4  --p 3 --alpha 0.5

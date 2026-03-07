@@ -4,7 +4,7 @@
 #SBATCH -t 72:00:00
 
 # Ask for the GPU partition and 1 GPU
-#SBATCH -p gpu-he --gres=gpu:1 
+#SBATCH -p gpu --gres=gpu:1 
 
 #Default resources are 1 core with 2.8GB of memory, SBATCH -p gpu-he --gres=gpu:1 -C ampere.
 

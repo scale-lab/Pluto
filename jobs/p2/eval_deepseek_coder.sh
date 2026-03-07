@@ -30,4 +30,4 @@ export HF_CACHE_DIR="/oscar/data/sreda/mnouh/cache"
 
 # python core/eval/evaluator.py  --model codellama:70b --num_samples 20 --batch_size 1 --p 1
 
-python core/eval/evaluator.py  --model deepseek-coder-33b --num_samples 10 --batch_size 2 --p 2
+python core/eval/evaluator.py  --model deepseek-coder-33b --num_samples 10 --batch_size 2 --p 2 --alpha 0.5 --upper_bound unopt --output_dir ./output-eval-ub-unopt-alpha0.5

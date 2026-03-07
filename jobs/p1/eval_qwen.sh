@@ -4,7 +4,7 @@
 #SBATCH -t 72:00:00
 
 # Ask for the GPU partition and 1 GPU
-#SBATCH -p gpu-he --gres=gpu:1 -C h100
+#SBATCH -p gpu-he --gres=gpu:1 -C a6000
 
 #Default resources are 1 core with 2.8GB of memory, SBATCH -p gpu-he --gres=gpu:1 -C ampere.
 
@@ -32,4 +32,4 @@ export HF_CACHE_DIR="/oscar/data/sreda/mnouh/cache"
 
 # accelerate launch --multi_gpu --main_process_port 29600 core/eval/evaluator.py  --model codellama:70b --num_samples 20 --batch_size 1  --p 1
 
-python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 1
+python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 1  --alpha 0.5  --upper_bound unopt --output_dir ./output-eval-ub-unopt-alpha0.5

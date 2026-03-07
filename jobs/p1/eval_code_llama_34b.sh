@@ -17,4 +17,6 @@
 source ~/.bashrc
 source /oscar/data/sreda/mabdelat/MetricTune/pluto/bin/activate
 
-python core/eval/evaluator.py  --model codellama:34b --num_samples 10 --batch_size 2  --p 1
+# python core/eval/evaluator.py  --model codellama:34b --num_samples 10 --batch_size 2  --p 1 --alpha 0.5
+
+python core/eval/evaluator.py  --model codellama:34b --num_samples 10 --batch_size 2  --p 1 --alpha 0.5 --upper_bound unopt --output_dir ./output-eval-ub-unopt-alpha0.5
