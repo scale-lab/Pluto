@@ -123,11 +123,19 @@ class EvalDataset:
         test_dataset_area = self.create_test_set(data, model, tokenizer, metric='area')
         test_dataset_delay = self.create_test_set(data, model, tokenizer, metric='delay')
         test_dataset_power = self.create_test_set(data, model, tokenizer, metric='power')
+        test_dataset_adp = self.create_test_set(data, model, tokenizer, metric='adp')
+        test_dataset_pdp = self.create_test_set(data, model, tokenizer, metric='pdp')
+        test_dataset_app = self.create_test_set(data, model, tokenizer, metric='app')
+        test_dataset_adpp = self.create_test_set(data, model, tokenizer, metric='adpp')
 
         self.dataset = DatasetDict({
             'area': test_dataset_area,
             'delay': test_dataset_delay,
             'power': test_dataset_power,
+            'adp': test_dataset_adp,
+            'pdp': test_dataset_pdp,
+            'app': test_dataset_app,
+            'adpp': test_dataset_adpp
         })
 
 
@@ -205,16 +213,8 @@ class EvalDataset:
             unopt_synth_metrics_delay.append(unopt_sm["delay"])
             unopt_synth_metrics_power.append(unopt_sm["power"])
             
-
-            if metric == "area":
-                opts.append(rec["opt_area"])
-            elif metric == "delay":
-                opts.append(rec["opt_delay"])
-            elif metric == "power":
-                opts.append(rec["opt_power"])
-            else:
-                opts.append(rec["opt_area"])
-                print("[ERROR] Invalid metric: ", metric)
+            # TODO: remove me 
+            opts.append(rec.get("opt_area", "")) 
 
         test_dataset = Dataset.from_dict({
             "prompts": prompts, 

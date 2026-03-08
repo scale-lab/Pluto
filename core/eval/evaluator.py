@@ -435,7 +435,6 @@ def main():
     parser.add_argument(
         "--output_dir", type=str, help="Path to output directory", default="./output-eval-ub-unopt-alpha0.5"
     )
-    parser.add_argument("--metric", type=str, help="Metric", default="area")
     parser.add_argument(
         "--num_samples", type=int, help="number of samples to generate (n)", default=10
     )
@@ -450,7 +449,14 @@ def main():
         help="Problem Formulation: 1. unopt-RTL-to-opt-RTL, 2. Desc.-to-opt-RTL, 3. unopt-RTL-to-opt-RTL with optimization strategies",
         default=1,
     )
-
+    parser.add_argument(
+        "--metrics",
+        type=str,
+        nargs="+",
+        help="Metrics",
+        default=["area", "delay", "power", "adp", "pdp", "app","adpp"]
+    )    
+    
     args = parser.parse_args()
 
     model_name = args.model
@@ -464,9 +470,9 @@ def main():
     batch_size = args.batch_size
     tool = args.tool
     output_dir = args.output_dir
-    metric = args.metric
+    metrics = args.metrics
     p = args.p
-
+    
     output_dir = os.path.join(output_dir, model_name)
     os.makedirs(output_dir, exist_ok=True)
 
@@ -493,11 +499,10 @@ def main():
         model = get_model(model_name)
 
         eval_dataset = EvalDataset(json_path=eval, model=model, p=p)
-        wrapped_dataset = HFDatasetWrapper(eval_dataset.dataset[metric])
+        for metric in metrics:
+            wrapped_dataset = HFDatasetWrapper(eval_dataset.dataset[metric])
+            dataloader = DataLoader(wrapped_dataset, batch_size=batch_size, num_workers=0)
 
-        dataloader = DataLoader(wrapped_dataset, batch_size=batch_size, num_workers=0)
-
-        for metric in ["area", "delay", "power", "adp", "pdp", "app","adpp"]:
             result = evaluator.evaluate(
                 dataloader=dataloader,
                 model=model,
