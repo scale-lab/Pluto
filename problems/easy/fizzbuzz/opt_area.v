@@ -32,6 +32,6 @@ module opt_model #(parameter
 
     assign fizz = (fizz_cnt == '0);
     assign buzz = (buzz_cnt == '0);
-    assign fizzbuzz = fizz & buzz;
+    assign fizzbuzz = (fizz) & (buzz);
 
 endmodule

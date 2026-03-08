@@ -1,47 +1,55 @@
 // Copyright (c) 2025, Pluto Benchmark, SCALE Lab, Brown University
-// All rights reserved.
+// Portions derived from RTLLM, Copyright (c) 2024 Nora Lu
 //
-// This source code is licensed under the BSD-style license found in the
-// LICENSE file in the root directory of this source tree.
+// This file contains code under multiple licenses:
+// - BSD-style license (see LICENSE file)
+// - MIT License for RTLLM-derived portions (see LICENSE file)
 module opt_model #(
-  parameter Q = 15,
-  parameter N = 32
-)(
-  input  wire [N-1:0] a,
-  input  wire [N-1:0] b,
-  output wire [N-1:0] c
-);
-  localparam integer M = N-1;
+	parameter Q = 15,
+	parameter N = 32
+	)
+	(
+    input [N-1:0] a,
+    input [N-1:0] b,
+    output [N-1:0] c
+    );
 
-  wire sa = a[N-1];
-  wire sb = b[N-1];
-  wire [M-1:0] ma = a[M-1:0];
-  wire [M-1:0] mb = b[M-1:0];
+reg [N-1:0] res;
 
-  // Shared add/sub datapath:
-  // same sign  -> ma - mb
-  // different  -> ma + mb
-  wire mode_sub = (sa == sb);
-  wire [M:0] carry;
-  wire [M-1:0] sumdiff;
-  assign carry[0] = mode_sub;
+assign c = res;
 
-  genvar i;
-  generate
-    for (i = 0; i < M; i = i + 1) begin : ADDER
-      wire bx = mb[i] ^ mode_sub;
-      wire p  = ma[i] ^ bx;
-      wire g  = ma[i] & bx;
-      assign sumdiff[i] = p ^ carry[i];
-      assign carry[i+1] = g | (p & carry[i]);
-    end
-  endgenerate
-
-  wire gt_mag      = (ma > mb);
-  wire sum_is_zero = (sumdiff == {M{1'b0}});
-
-  wire s_mixed = sum_is_zero ? 1'b0 : (gt_mag ? sa : ~sa);
-  wire sgn_out = mode_sub ? sa : s_mixed;
-
-  assign c = {sgn_out, sumdiff};
+always @(a,b) begin
+	if(a[N-1] == b[N-1]) begin					
+		res[N-2:0] = a[N-2:0] - b[N-2:0];		
+		res[N-1] = a[N-1];							
+														
+															
+		end												
+	else if(a[N-1] == 0 && b[N-1] == 1) begin		
+		if( a[N-2:0] > b[N-2:0] ) begin					
+			res[N-2:0] = a[N-2:0] + b[N-2:0];			
+			res[N-1] = 0;										
+			end
+		else begin												
+			res[N-2:0] = b[N-2:0] + a[N-2:0];		
+			if (res[N-2:0] == 0)
+				res[N-1] = 0;									
+			else
+				res[N-1] = 1;									
+			end
+		end
+	else begin												
+		if( a[N-2:0] > b[N-2:0] ) begin					
+			res[N-2:0] = a[N-2:0] + b[N-2:0];			
+			if (res[N-2:0] == 0)
+				res[N-1] = 0;										
+			else
+				res[N-1] = 1;										
+			end
+		else begin												
+			res[N-2:0] = b[N-2:0] + a[N-2:0];			
+			res[N-1] = 0;										
+			end
+		end
+	end
 endmodule

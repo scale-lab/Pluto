@@ -3,23 +3,19 @@
 //
 // This source code is licensed under the BSD-style license found in the
 // LICENSE file in the root directory of this source tree.
-module opt_model #(
-  parameter int DATA_WIDTH = 64,
-  parameter int K = 16
-) (
-  input  logic clk,
-  input  logic reset,
-  input  logic condition,
-  input  logic sel,
+module opt_model(
+        clk,
+        reset,
+        condition,
+        sel,
+        discountA,
+        discountB,
+        discountC,
+        discountD,
+        total_discount,
+        sell_signal
+        );
 
-  input  logic [K*DATA_WIDTH-1:0] discountA,
-  input  logic [K*DATA_WIDTH-1:0] discountB,
-  input  logic [K*DATA_WIDTH-1:0] discountC,
-  input  logic [K*DATA_WIDTH-1:0] discountD,
-
-  output logic sell_signal,
-  output logic [K*DATA_WIDTH-1:0] total_discount
-);
     localparam  S0 = 4'b0000,
                S1 = 4'b0001,
                S2 = 4'b0010,
@@ -32,8 +28,18 @@ module opt_model #(
                S9 = 4'b1001,
                S10 = 4'b1010;
 
+    parameter DATA_WIDTH = 64;
+    parameter K = 16;
+
+    input wire clk, reset, condition, sel;
+    input wire [K*DATA_WIDTH-1:0] discountA, discountB, discountC, discountD;
+
+    output reg sell_signal;
+    output reg [K*DATA_WIDTH-1:0] total_discount;
+
     reg [3:0] next_state;
-    reg [3:0] state;
+    reg [3:0] state; 
+
 
     always @(posedge clk or posedge reset) begin
         if (reset) begin
@@ -43,6 +49,7 @@ module opt_model #(
         end
     end
 
+
    always @(*) begin
         if (sel) begin
             total_discount = discountA + discountB;
@@ -50,6 +57,7 @@ module opt_model #(
             total_discount = discountC + discountD;
         end
     end
+
 
     always @(*) begin
         case (state)
@@ -81,6 +89,7 @@ module opt_model #(
                 next_state = condition ? S6 : S5;
                 sell_signal = 1'b0;
             end
+
             S7: begin
                 next_state = condition ? S4 : S9;
                 sell_signal = 1'b0;
@@ -97,6 +106,7 @@ module opt_model #(
                 next_state = condition ? S5 : S0;
                 sell_signal = 1'b1;
             end
+
             default: begin
                 next_state = S0;
                 sell_signal = 1'b0;

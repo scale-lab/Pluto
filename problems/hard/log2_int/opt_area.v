@@ -8,26 +8,41 @@ module opt_model (
   output logic signed [ 7:0] out
 );
 
-always @(*) begin
-  out = 8'sd0;
+  logic        valid;
+  logic [14:0] din_u;
 
-  if (!in_0[15]) begin
-    if      (in_0[14]) out = 8'sd14;
-    else if (in_0[13]) out = 8'sd13;
-    else if (in_0[12]) out = 8'sd12;
-    else if (in_0[11]) out = 8'sd11;
-    else if (in_0[10]) out = 8'sd10;
-    else if (in_0[9])  out = 8'sd9;
-    else if (in_0[8])  out = 8'sd8;
-    else if (in_0[7])  out = 8'sd7;
-    else if (in_0[6])  out = 8'sd6;
-    else if (in_0[5])  out = 8'sd5;
-    else if (in_0[4])  out = 8'sd4;
-    else if (in_0[3])  out = 8'sd3;
-    else if (in_0[2])  out = 8'sd2;
-    else if (in_0[1])  out = 8'sd1;
-    else if (in_0[0])  out = 8'sd0;
+  always_comb begin
+    valid = ~in_0[15];
+    din_u = in_0[14:0];
+
+    out = 8'sd0;
+
+    if (valid) begin
+      if (|din_u[14:8]) begin
+        if (|din_u[14:12]) begin
+          if (din_u[14])      out = 8'sd14;
+          else if (din_u[13]) out = 8'sd13;
+          else                out = 8'sd12;
+        end else begin
+          if (din_u[11])      out = 8'sd11;
+          else if (din_u[10]) out = 8'sd10;
+          else if (din_u[9])  out = 8'sd9;
+          else                out = 8'sd8;
+        end
+      end else if (|din_u[7:0]) begin
+        if (|din_u[7:4]) begin
+          if (din_u[7])       out = 8'sd7;
+          else if (din_u[6])  out = 8'sd6;
+          else if (din_u[5])  out = 8'sd5;
+          else                out = 8'sd4;
+        end else begin
+          if (din_u[3])       out = 8'sd3;
+          else if (din_u[2])  out = 8'sd2;
+          else if (din_u[1])  out = 8'sd1;
+          else if (din_u[0])  out = 8'sd0;
+        end
+      end
+    end
   end
-end
 
 endmodule
