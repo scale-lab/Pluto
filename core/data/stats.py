@@ -116,10 +116,10 @@ def summarize_pluto_improvements(json_path: str):
 def main():
     access_token = os.getenv('HF_ACCESS_TOKEN')
     login(token=access_token)
-    dataset = load_dataset("scale-lab/Pluto", token=access_token)
+    # dataset = load_dataset("scale-lab/Pluto", , token=access_token)
 
     summarize_pluto_improvements(
-        "./core/data/problems_augmented_2.json"
+        "./core/data/problems_yosys_sky130.json"
     )
 
 
