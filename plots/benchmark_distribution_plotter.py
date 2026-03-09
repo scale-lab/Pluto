@@ -292,14 +292,14 @@ def generate_boxplots(data, output_dir):
                     (0.604, 0.804, 0.573, 0.4)]  # Light green for opt
 
     for metric in ["area", "delay", "power"]:
-        plt.figure(figsize=(5, 3)) # for horizontal
+        plt.figure(figsize=(5, 2)) # for horizontal
         # plt.figure(figsize=(3, 5))
         # plt.boxplot([unopt[metric], opt[metric]], tick_labels=["Unoptimized", "Optimized"], showfliers=False, vert=False)
         box = plt.boxplot([unopt[metric], opt[metric]],
                   tick_labels=["Unopt", "Opt"],
                   showfliers=False,
                   vert=False,
-                  widths=0.45,
+                  widths=0.65,
                   patch_artist=True)
         
         for patch, color in zip(box['boxes'], box_colors):
@@ -323,7 +323,7 @@ def generate_boxplots(data, output_dir):
         plt.grid(True, linestyle="--", alpha=0.5)
         plt.xticks(fontsize=12)
         plt.yticks(fontsize=12)
-        plt.tight_layout()
+        plt.tight_layout(pad=0.05)
         plot_path = os.path.join(output_dir, f"{metric}_boxplot.png")
         plt.savefig(plot_path)
         plt.close()
@@ -353,7 +353,7 @@ def calculate_average_improvements(data):
                         improvements[metric].append(improvement)
                     else:
                         # print("PROBLEM IN OPTIMIZATION")
-                        print(key + ": problem in the " + metric + " optimization")
+                        print(key + ": problem in the " + metric + " optimization", ",opt is: ", opt_val, "unopt is: ", unopt_val)
             except (KeyError, TypeError):
                 continue
 
