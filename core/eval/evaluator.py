@@ -218,6 +218,163 @@ class Evaluator:
             "progress": progress_path,
         }
 
+    def evaluate_answers(self, metric, answers, problems, opts, unopts, testbenches,opt_synth_metrics_area, opt_synth_metrics_delay, opt_synth_metrics_power, unopt_synth_metrics_area, unopt_synth_metrics_delay, unopt_synth_metrics_power , num_samples, k_list, alpha, upper_bound, logger): 
+        pass_at_k_by_problem = []
+        eff_at_k_by_problem = []
+        num_problems_seen = 0
+        
+        avg_pass_at_k = [0.0] * len(k_list)
+        avg_eff_at_k = []
+        for _ in k_list:
+            avg_eff_at_k.append(
+                {"area": 0, "delay": 0, "power": 0, "adp": 0, "pdp": 0, "app": 0, "adpp": 0}
+            )
+
+        logger.info(f"CYAN: Running Problems {problems}")
+
+        batched_verilog_modules = _extract_verilog(
+            answers=answers, num_samples=num_samples, p=self.p
+        )
+        logger.info(f"CYAN: Extracted {len(batched_verilog_modules)} Verilog")
+
+        for j, modules in enumerate(batched_verilog_modules):
+            if any(module is None for module in modules):
+                logger.info(
+                    f"RED: Failed to extract verilog from {batched_verilog_modules[j]}"
+                )
+                pass_at_k_by_problem.append(
+                    {"problem": problems[j], "pass@k": [0.0]}
+                )
+                eff_at_k_by_problem.append({"problem": problems[j], "eff@k": [0.0]})
+                continue
+
+        for j, modules in enumerate(batched_verilog_modules):
+            if any(module is None for module in modules):
+                logger.info(
+                    f"RED: Failed to extract verilog from {batched_verilog_modules[j]}"
+                )
+                pass_at_k_by_problem.append(
+                    {"problem": problems[j], "pass@k": [0.0]}
+                )
+                eff_at_k_by_problem.append({"problem": problems[j], "eff@k": [0.0]})
+                continue
+
+        for j in range(len(problems)):
+            num_problems_seen += 1
+            logger.info(
+                f"YELLOW: Problem {problems[j]}, {j}, {len(batched_verilog_modules)}"
+            )
+
+            verilog_files = write_answers(
+                tmp_dir=self.output_dir,
+                problem=problems[j],
+                metric=metric,
+                answers=batched_verilog_modules[j],
+            )
+
+            for file in verilog_files:
+                rename_top_module_to_op_model(file)
+
+                opt_files = write_ground_truth(
+                    tmp_dir=self.output_dir,
+                    problem=problems[j],
+                    ground_truth=opts[j],
+                )
+
+                testbench_file_path = os.path.join(
+                    self.output_dir, f"{problems[j]}_tb.v"
+                )
+                with open(testbench_file_path, "w") as f:
+                    f.write(testbenches[j])
+
+                unopt_file_path = os.path.join(
+                    self.output_dir, f"{problems[j]}_unopt.v"
+                )
+                with open(unopt_file_path, "w") as f:
+                    f.write(unopts[j])
+
+                pass_at_k_list = compute_pass_at_k(
+                    answers=[verilog_files],
+                    ground_truth=[unopt_file_path],
+                    testbench=[testbench_file_path],
+                    k_list=k_list,
+                )
+
+                opt_synth_metrics = {
+                    "area": opt_synth_metrics_area[j],
+                    "delay": opt_synth_metrics_delay[j],
+                    "total_power":  opt_synth_metrics_power[j],
+                    "area_unopt": unopt_synth_metrics_area[j],
+                    "delay_unopt": unopt_synth_metrics_delay[j],
+                    "total_power_unopt": unopt_synth_metrics_power[j],
+                }
+
+                eff_at_k_list = compute_eff_at_k(
+                    answers=[verilog_files],
+                    ground_truth=opt_files,
+                    unopt=[unopt_file_path],
+                    ground_truth_metrics=opt_synth_metrics,
+                    testbench=[testbench_file_path],
+                    liberty=self.liberty,
+                    tool=self.tool,
+                    k_list=k_list,
+                    alpha=alpha,
+                    upper_bound=upper_bound
+                )
+
+                pass_at_k_by_problem.append(
+                    {"problem": problems[j], "pass@k": pass_at_k_list}
+                )
+
+                eff_at_k_by_problem.append(
+                    {"problem": problems[j], "eff@k": eff_at_k_list}
+                )
+
+                for idx, k_val in enumerate(k_list):
+                    avg_pass_at_k[idx] += pass_at_k_list[idx]
+                    avg_eff_at_k[idx][metric] += eff_at_k_list[idx][metric]
+                    logger.info(
+                        f"YELLOW: Problem {problems[j]}, pass@{k_val} {pass_at_k_list[idx]}, eff@{k_val}-{metric} {eff_at_k_list[idx][metric]}"
+                    ) 
+        return pass_at_k_by_problem, eff_at_k_by_problem
+
+    def evaluate_json(self, json_path, k_list, alpha, upper_bound, logger):
+        all_pass_at_k_by_problem = []
+        all_eff_at_k_by_problem = []
+        num_problems_seen = 0
+
+        with open(json_path, "r", encoding="utf-8") as f:
+            
+            for _, line in enumerate(f, start=1):
+                line = line.strip()
+                record = json.loads(line)
+
+                pass_at_k_by_problem, eff_at_k_by_problem = self.evaluate_answers(
+                    answers=record["answers"],
+                    problems=record["problems"],
+                    opts=record["opt"],
+                    unopts=record["unopt"],
+                    testbenches=record["testbench"],
+                    opt_synth_metrics_area=record["opt_synth_metrics_area"],
+                    opt_synth_metrics_delay=record["opt_synth_metrics_delay"],
+                    opt_synth_metrics_power=record["opt_synth_metrics_power"],  
+                    unopt_synth_metrics_area=record["unopt_synth_metrics_area"],    
+                    unopt_synth_metrics_delay=record["unopt_synth_metrics_delay"],
+                    unopt_synth_metrics_power=record["unopt_synth_metrics_power"],
+                    num_samples=record["num_samples"],
+                    metric=record["metric"],
+                    alpha=alpha,
+                    upper_bound=upper_bound,
+                    logger=logger,
+                    k_list=k_list
+                )
+
+                all_pass_at_k_by_problem.extend(pass_at_k_by_problem)
+                all_eff_at_k_by_problem.extend(eff_at_k_by_problem)
+
+        return all_pass_at_k_by_problem, all_eff_at_k_by_problem, record["metric"], record["metric"]
+
+
     def evaluate(
         self,
         dataloader: EvalDataset,
@@ -269,6 +426,7 @@ class Evaluator:
                 record = {
                     "problems": problems,
                     "unopt": batch["unopt"],
+                    "opt": batch["opt"],
                     "testbench": batch["testbenches"],
                     "opt_synth_metrics_area": batch["opt_synth_metrics_area"].tolist(),
                     "opt_synth_metrics_delay": batch["opt_synth_metrics_delay"].tolist(),
@@ -277,6 +435,8 @@ class Evaluator:
                     "unopt_synth_metrics_delay": batch["unopt_synth_metrics_delay"].tolist(),
                     "unopt_synth_metrics_power": batch["unopt_synth_metrics_power"].tolist(),
                     "answers": answers,
+                    "metric": metric,
+                    "p": self.p,
                     "num_samples": num_samples
                 }
                 f.write(json.dumps(record) + "\n")
@@ -494,7 +654,21 @@ def main():
     )
 
     if answers:
-        pass 
+        all_pass_at_k_by_problem, all_eff_at_k_by_problem, metric, p = evaluator.evaluate_json(
+            json_path=answers,
+            k_list=k,
+            alpha=alpha,
+            upper_bound=upper_bound,
+            logger=logger
+        ) 
+        write_json(
+            n=num_samples,
+            k_list=k,
+            pass_at_k_by_problem=all_pass_at_k_by_problem,
+            eff_at_k_by_problem=all_eff_at_k_by_problem,
+            metric=metric,
+            save_path=os.path.join(evaluator.results_dir, f"metrics_{metric}_problem_{p}.json"),
+        )
     else: 
         model = get_model(model_name)
 
