@@ -616,6 +616,7 @@ def main():
         help="Metrics",
         default=["area", "delay", "power", "adp", "pdp", "app","adpp"]
     )    
+    parser.add_argument("--lora", type=str, help="Path to Lora weights", default=None)
     
     args = parser.parse_args()
 
@@ -632,7 +633,8 @@ def main():
     output_dir = args.output_dir
     metrics = args.metrics
     p = args.p
-    
+    lora = args.lora
+
     output_dir = os.path.join(output_dir, model_name)
     os.makedirs(output_dir, exist_ok=True)
 
@@ -670,7 +672,15 @@ def main():
             save_path=os.path.join(evaluator.results_dir, f"metrics_{metric}_problem_{p}.json"),
         )
     else: 
-        model = get_model(model_name)
+        if lora: 
+            model = get_model(
+                model_name, 
+                load_model=True,
+                lora_path=lora, 
+                merge_lora=True
+            )
+        else: 
+            model = get_model(model_name)
 
         eval_dataset = EvalDataset(json_path=eval, model=model, p=p)
         for metric in metrics:
