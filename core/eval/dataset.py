@@ -144,6 +144,7 @@ class EvalDataset:
         metrics = []
         opts = [] 
         unopts = []
+        specs = []
         testbenches = []
         problems = []
         descr = []
@@ -172,6 +173,8 @@ class EvalDataset:
             unopt  = rec["unopt"]
             tb     = rec["testbench"]
             header = rec["header"]
+
+            specs.append(prompt)
 
             if self.p == 1 or self.p == 3:
                 user_prompt = self.USER_INSTRUCTION(
@@ -220,6 +223,7 @@ class EvalDataset:
             "prompts": prompts, 
             "opt": opts,
             "unopt": unopts, 
+            "specs": specs, 
             "testbenches": testbenches,
             "problems": problems,
             "descr": descr,

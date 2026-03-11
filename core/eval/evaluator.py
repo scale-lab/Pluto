@@ -278,7 +278,7 @@ class Evaluator:
                 opt_files = write_ground_truth(
                     tmp_dir=self.output_dir,
                     problem=problems[j],
-                    ground_truth=opts[j],
+                    ground_truth=[opts[j]],
                 )
 
                 testbench_file_path = os.path.join(
@@ -593,7 +593,7 @@ def main():
         default=None,
     )
     parser.add_argument(
-        "--output_dir", type=str, help="Path to output directory", default="./output-eval-ub-unopt-alpha0.5"
+        "--output_dir", type=str, help="Path to output directory", default="./output-eval"
     )
     parser.add_argument(
         "--num_samples", type=int, help="number of samples to generate (n)", default=10
