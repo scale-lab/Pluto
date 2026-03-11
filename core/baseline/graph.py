@@ -1,0 +1,170 @@
+
+import os
+import re
+import json
+import tempfile
+import argparse
+import subprocess
+
+from pathlib import Path
+from typing_extensions import TypedDict
+from typing import Dict, Any, List, Optional
+from langgraph.graph import StateGraph, END
+
+from core.eval.model import get_model 
+from core.baseline.state import AgentState, call_llm
+from core.baseline.agents import generate_initial_code, write_verilog_file, run_synthesis, run_functional_check, judge_improvement, rewrite_for_metric, finish , should_continue
+
+
+class Runner():
+    def __init__(self):
+
+        graph = StateGraph(AgentState)
+
+        graph.add_node("generate_initial_code", generate_initial_code)
+        graph.add_node("write_verilog_file", write_verilog_file)
+        graph.add_node("run_synthesis", run_synthesis)
+        graph.add_node("run_functional_check", run_functional_check)
+        graph.add_node("judge_improvement", judge_improvement)
+        graph.add_node("rewrite_for_metric", rewrite_for_metric)
+        graph.add_node("finish", finish)
+
+        graph.set_entry_point("generate_initial_code")
+        graph.add_edge("generate_initial_code", "write_verilog_file")
+        graph.add_edge("write_verilog_file", "run_synthesis")
+        graph.add_edge("run_synthesis", "run_functional_check")
+        graph.add_edge("run_functional_check", "judge_improvement")
+
+        graph.add_conditional_edges(
+            "judge_improvement",
+            should_continue,
+            {
+                "rewrite": "rewrite_for_metric",
+                "finish": "finish",
+            }
+        )
+
+        graph.add_edge("rewrite_for_metric", "write_verilog_file")
+        graph.add_edge("finish", END)
+
+        self.app = graph.compile()
+
+    def forward(self, state: AgentState) -> AgentState:
+        return self.app.invoke(state, config={"recursion_limit": 50})
+
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--model', type=str, help='Model name', default='gpt-4o-mini-2024-07-18')
+    parser.add_argument('--output', type=str, help='Path to output file for storing the output of each query', default='./output/refiner_eval.log')
+    parser.add_argument('--liberty', type=str, help="Liberty file to use for synthesis", default="sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib")
+    parser.add_argument('--lora', type=str, help='Path to LoRA weights file', default=None)
+
+    args = parser.parse_args()
+
+    model = args.model 
+    output = args.output  
+    liberty = args.liberty
+    lora_path = args.lora 
+    
+    pdk_root = os.getenv("PDK_ROOT")
+    liberty = os.path.join(pdk_root, liberty)
+
+    model = get_model(
+        name=model, 
+        load_model=True,
+        lora_path=lora_path
+    )
+
+    runner = Runner()
+
+    problem = """
+        Design a 2-to-1 multiplexer.
+
+        Inputs:
+        - a (1 bit)
+        - b (1 bit)
+        - sel (1 bit)
+
+        Output:
+        - y (1 bit)
+
+        Behavior:
+        If sel = 0 -> y = a
+        If sel = 1 -> y = b
+    """
+
+    module_name = "opt_model"
+
+    unopt_verilog = """
+module unopt_model(
+    input a,
+    input b,
+    input sel,
+    output reg y
+);
+
+always @(*) begin
+    if (sel)
+        y = b;
+    else
+        y = a;
+end
+
+endmodule
+"""
+
+    testbench = """
+module tb;
+
+reg a;
+reg b;
+reg sel;
+wire y;
+
+opt_model uut(
+    .a(a),
+    .b(b),
+    .sel(sel),
+    .y(y)
+);
+
+initial begin
+    a=0; b=0; sel=0; #10;
+    if (y != 0) $fatal;
+
+    a=1; b=0; sel=0; #10;
+    if (y != 1) $fatal;
+
+    a=0; b=1; sel=1; #10;
+    if (y != 1) $fatal;
+
+    a=1; b=0; sel=1; #10;
+    if (y != 0) $fatal;
+
+    $display("PASS");
+    $finish;
+end
+
+endmodule
+"""
+
+    state = {
+        "problem": problem,
+        "module_name": module_name,
+        "metric": "area",
+        "liberty_path": liberty,
+        "unopt_verilog": unopt_verilog,
+        "testbench": testbench,
+        "max_iterations": 3,
+        "model": model,
+    }
+    
+    output = runner.forward(state)
+
+    print(output.get("best_verilog", output.get("current_verilog", "")))
+
+
+if __name__ == '__main__':
+    main()
