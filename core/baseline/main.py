@@ -51,6 +51,7 @@ def main():
     parser.add_argument("--batch_size", type=int, help="Batch Size", default=1)
     parser.add_argument("--k", type=list, help="K values", default=[1, 5, 10])
     parser.add_argument("--alpha", type=float, help="alpha value for computing eff@k", default=5)
+    parser.add_argument("--max_iters", type=int, help="Maximum iterations for the runner", default=10)
     parser.add_argument("--upper_bound", type=str, help="Upper bound: unopt/opt", default="opt")
     parser.add_argument("--answers", type=str, help="Path to answers json to evalue", default=None)
     parser.add_argument(
@@ -75,6 +76,7 @@ def main():
     liberty = args.liberty
     k = args.k
     alpha = args.alpha
+    max_iters = args.max_iters
     upper_bound = args.upper_bound
     answers = args.answers
     num_samples = args.num_samples
@@ -111,7 +113,6 @@ def main():
         lora_path=lora_path
     )
 
-
     runner = Runner()
 
     eval_dataset = EvalDataset(json_path=eval, model=model, p=p)
@@ -121,7 +122,6 @@ def main():
         dataloader = DataLoader(wrapped_dataset, batch_size=batch_size, num_workers=0)
         output_path = os.path.join(output_dir, f"answers_{metric}.jsonl")
 
-        # TODO: add spec to eval dataset
         for batch in dataloader:
             state = {
                 "problem": batch["specs"][0],
@@ -130,7 +130,7 @@ def main():
                 "liberty_path": liberty,
                 "unopt_verilog": batch["unopt"][0],
                 "testbench": batch["testbenches"][0],
-                "max_iterations": 3,
+                "max_iterations": max_iters,
                 "model": model,
             }
             output = runner.forward(state)

@@ -1,17 +1,176 @@
 
+import re
+import json
+import shutil
+import tempfile
+import subprocess
+from pathlib import Path
+
 from langgraph.graph import StateGraph, END
 from typing_extensions import TypedDict
-from typing import Dict, Any, List, Optional
-import subprocess
-import tempfile
-import json
-import re
-from pathlib import Path
+from typing import Dict, Any, List, Optional, Tuple
 
 from core.synth.synth import run_synth
 from core.eval.tb import run_testbench
 from core.eval.evaluator import _extract_verilog
 from core.baseline.state import AgentState, call_llm
+
+
+def _is_better_metric(
+    new_metrics: Dict[str, float],
+    old_metrics: Optional[Dict[str, float]],
+    metric: str,
+) -> bool:
+    if not old_metrics:
+        return True
+    return new_metrics.get(metric, float("inf")) < old_metrics.get(metric, float("inf"))
+
+
+def _evaluate_candidate(
+    verilog_code: str,
+    problem: str,
+    metric: str,
+    liberty_path: str,
+    testbench: str,
+    unopt_verilog: str,
+    module_name: str = "opt_model",
+    target_clock_period: int = 20,
+) -> Dict[str, Any]:
+    workdir = tempfile.mkdtemp(prefix="lg_candidate_")
+
+    rtl_path = Path(workdir) / f"{module_name}.v"
+    pred_path = Path(workdir) / "pred.v"
+    gold_path = Path(workdir) / "gold.v"
+    tb_path = Path(workdir) / "tb.v"
+
+    rtl_path.write_text(verilog_code)
+    pred_path.write_text(verilog_code)
+    gold_path.write_text(unopt_verilog)
+    tb_path.write_text(testbench)
+
+    try:
+        synth_metrics = run_synth(
+            design=str(rtl_path),
+            liberty=liberty_path,
+            tool="yosys",
+            target_clock_period=target_clock_period,
+            output_dir=str(workdir),
+        )
+        compile_ok = all(v != -1 for v in synth_metrics.values())
+        yosys_log = ""
+    except Exception as e:
+        synth_metrics = {}
+        compile_ok = False
+        yosys_log = str(e)
+
+    functional_ok = False
+    tb_result = None
+    if compile_ok:
+        try:
+            tb_result = run_testbench(
+                pred=str(pred_path),
+                gold=str(gold_path),
+                testbench=str(tb_path),
+            )
+            functional_ok = bool(tb_result)
+        except Exception as e:
+            tb_result = False
+            functional_ok = False
+
+    return {
+        "verilog": verilog_code,
+        "compile_ok": compile_ok,
+        "functional_ok": functional_ok,
+        "metrics": synth_metrics,
+        "yosys_log": yosys_log,
+        "tb_result": tb_result,
+        "workdir": workdir,
+    }
+
+
+def _select_best_candidate(
+    candidates: List[str],
+    state: AgentState,
+) -> Dict[str, Any]:
+    metric = state["metric"]
+    evaluated: List[Dict[str, Any]] = []
+
+    for code in candidates:
+        if not code or not code.strip():
+            continue
+        result = _evaluate_candidate(
+            verilog_code=code,
+            problem=state["problem"],
+            metric=metric,
+            liberty_path=state["liberty_path"],
+            testbench=state["testbench"],
+            unopt_verilog=state["unopt_verilog"],
+            module_name=state.get("module_name", "opt_model"),
+            target_clock_period=state.get("target_clock_period", 20),
+        )
+        evaluated.append(result)
+
+    valid = [
+        r for r in evaluated
+        if r["compile_ok"] and r["functional_ok"] and metric in r["metrics"]
+    ]
+
+    if valid:
+        best = min(valid, key=lambda r: r["metrics"][metric])
+        return {
+            "current_verilog": best["verilog"],
+            "compile_ok": best["compile_ok"],
+            "functional_ok": best["functional_ok"],
+            "current_metrics": best["metrics"],
+            "yosys_log": best["yosys_log"],
+            "candidate_results": [
+                {
+                    "compile_ok": r["compile_ok"],
+                    "functional_ok": r["functional_ok"],
+                    "metrics": r["metrics"],
+                }
+                for r in evaluated
+            ],
+        }
+
+    compile_only = [r for r in evaluated if r["compile_ok"]]
+    if compile_only:
+        best = min(
+            compile_only,
+            key=lambda r: r["metrics"].get(metric, float("inf"))
+        )
+        return {
+            "current_verilog": best["verilog"],
+            "compile_ok": best["compile_ok"],
+            "functional_ok": best["functional_ok"],
+            "current_metrics": best["metrics"],
+            "yosys_log": best["yosys_log"],
+            "candidate_results": [
+                {
+                    "compile_ok": r["compile_ok"],
+                    "functional_ok": r["functional_ok"],
+                    "metrics": r["metrics"],
+                }
+                for r in evaluated
+            ],
+        }
+
+    fallback_code = candidates[0] if candidates else ""
+    return {
+        "current_verilog": fallback_code,
+        "compile_ok": False,
+        "functional_ok": False,
+        "current_metrics": {},
+        "yosys_log": "No valid candidate found.",
+        "candidate_results": [
+            {
+                "compile_ok": r["compile_ok"],
+                "functional_ok": r["functional_ok"],
+                "metrics": r["metrics"],
+            }
+            for r in evaluated
+        ],
+    }
 
 
 def generate_initial_code(state: AgentState) -> AgentState:
@@ -28,14 +187,33 @@ Target optimization objective: {state['metric']}
 Return only Verilog code.
 """
     model = state.get("model")
-    answer = call_llm(model, prompt)
+    num_samples = state.get("num_samples", 1)
 
-    verilog = _extract_verilog([answer], num_samples=1, p=1)
-   
+    answer = call_llm(model, prompt, num_samples)
+
+    if isinstance(answer, list):
+        extracted = _extract_verilog(answer, num_samples=num_samples, p=1)
+    else:   
+        extracted = _extract_verilog([answer], num_samples=num_samples, p=1)
+
+    candidates: List[str] = []
+    for group in extracted:
+        for sample in group:
+            if isinstance(sample, str) and sample.strip():
+                candidates.append(sample)
+
+    best = _select_best_candidate(candidates, state)
+
     return {
-        "current_verilog": verilog[0][0],
+        "initial_candidate_codes": candidates,
+        "current_verilog": best["current_verilog"],
+        "compile_ok": best["compile_ok"],
+        "functional_ok": best["functional_ok"],
+        "current_metrics": best["current_metrics"],
+        "yosys_log": best["yosys_log"],
+        "candidate_results": best["candidate_results"],
         "iteration": 0,
-        "history": []
+        "history": [],
     }
 
 
@@ -57,7 +235,7 @@ def run_synthesis(state: AgentState) -> AgentState:
             liberty=liberty,
             tool="yosys",
             target_clock_period=20,
-            output_dir=str(workdir)
+            output_dir=str(workdir),
         )
 
         compile_ok = all(value != -1 for value in metrics.values())
@@ -89,8 +267,8 @@ def run_functional_check(state: AgentState) -> AgentState:
         gold=str(gold_path),
         testbench=str(tb_path),
     )
-   
-    return {"functional_ok": result}
+
+    return {"functional_ok": bool(result)}
 
 
 def better(new: Dict[str, float], old: Dict[str, float], metric: str) -> bool:
@@ -109,6 +287,7 @@ def judge_improvement(state: AgentState) -> AgentState:
         "compile_ok": state["compile_ok"],
         "functional_ok": state["functional_ok"],
         "metrics": state.get("current_metrics", {}),
+        "candidate_results": state.get("candidate_results", []),
     }
     history.append(record)
 
@@ -127,6 +306,7 @@ def rewrite_for_metric(state: AgentState) -> AgentState:
     best_metrics = state.get("best_metrics", {})
     current_metrics = state.get("current_metrics", {})
     model = state.get("model")
+    num_samples = state.get("num_samples", 1)
 
     prompt = f"""
 You are optimizing synthesizable Verilog.
@@ -154,11 +334,31 @@ Rules:
 
 Give a revised implementation.
 """
-    answer = call_llm(model, prompt)
-    new_verilog = _extract_verilog([answer], num_samples=1, p=1)
+
+    answer = call_llm(model, prompt, num_samples)
+
+    if isinstance(answer, list): 
+        extracted = _extract_verilog(answer, num_samples=num_samples, p=1)
+    else: 
+        extracted = _extract_verilog([answer], num_samples=num_samples, p=1)
+
+    candidates: List[str] = []
+    for group in extracted:
+        for sample in group:
+            if isinstance(sample, str) and sample.strip():
+                candidates.append(sample)
+
+    best = _select_best_candidate(candidates, state)
+
     return {
-        "current_verilog": new_verilog[0][0],
-        "iteration": state["iteration"] + 1
+        "current_verilog": best["current_verilog"],
+        "rewritten_code_candidates":candidates,
+        "compile_ok": best["compile_ok"],
+        "functional_ok": best["functional_ok"],
+        "current_metrics": best["current_metrics"],
+        "yosys_log": best["yosys_log"],
+        "candidate_results": best["candidate_results"],
+        "iteration": state["iteration"] + 1,
     }
 
 
@@ -166,13 +366,6 @@ def should_continue(state: AgentState) -> str:
     if state["iteration"] >= state["max_iterations"]:
         return "finish"
 
-    if not state.get("compile_ok", False):
-        return "rewrite"
-
-    if not state.get("functional_ok", False):
-        return "rewrite"
-
-    # continue a few rounds even if improved
     return "rewrite"
 
 

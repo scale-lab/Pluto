@@ -10,6 +10,7 @@ from pathlib import Path
 from typing_extensions import TypedDict
 from typing import Dict, Any, List, Optional
 from langgraph.graph import StateGraph, END
+from langsmith import traceable, tracing_context
 
 from core.eval.model import get_model 
 from core.baseline.state import AgentState, call_llm
@@ -18,7 +19,7 @@ from core.baseline.agents import generate_initial_code, write_verilog_file, run_
 
 class Runner():
     def __init__(self):
-
+                
         graph = StateGraph(AgentState)
 
         graph.add_node("generate_initial_code", generate_initial_code)
@@ -50,13 +51,14 @@ class Runner():
         self.app = graph.compile()
 
     def forward(self, state: AgentState) -> AgentState:
-        return self.app.invoke(state, config={"recursion_limit": 50})
+        return self.app.invoke(state, config={"recursion_limit": 100})
 
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--model', type=str, help='Model name', default='gpt-4o-mini-2024-07-18')
+    parser.add_argument('--num_samples', type=int, help='Number of samples to generate', default=1)
     parser.add_argument('--output', type=str, help='Path to output file for storing the output of each query', default='./output/refiner_eval.log')
     parser.add_argument('--liberty', type=str, help="Liberty file to use for synthesis", default="sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib")
     parser.add_argument('--lora', type=str, help='Path to LoRA weights file', default=None)
@@ -67,6 +69,7 @@ def main():
     output = args.output  
     liberty = args.liberty
     lora_path = args.lora 
+    num_samples = args.num_samples
     
     pdk_root = os.getenv("PDK_ROOT")
     liberty = os.path.join(pdk_root, liberty)
@@ -123,6 +126,9 @@ reg b;
 reg sel;
 wire y;
 
+integer errors;
+integer clocks;
+
 opt_model uut(
     .a(a),
     .b(b),
@@ -131,19 +137,40 @@ opt_model uut(
 );
 
 initial begin
-    a=0; b=0; sel=0; #10;
-    if (y != 0) $fatal;
+    errors = 0;
+    clocks = 0;
 
-    a=1; b=0; sel=0; #10;
-    if (y != 1) $fatal;
+    a = 0; b = 0; sel = 0; #10;
+    clocks = clocks + 1;
+    if (y != 0) begin
+        errors = errors + 1;
+    end
 
-    a=0; b=1; sel=1; #10;
-    if (y != 1) $fatal;
+    a = 1; b = 0; sel = 0; #10;
+    clocks = clocks + 1;
+    if (y != 1) begin
+        errors = errors + 1;
+    end
 
-    a=1; b=0; sel=1; #10;
-    if (y != 0) $fatal;
+    a = 0; b = 1; sel = 1; #10;
+    clocks = clocks + 1;
+    if (y != 1) begin
+        errors = errors + 1;
+    end
 
-    $display("PASS");
+    a = 1; b = 0; sel = 1; #10;
+    clocks = clocks + 1;
+    if (y != 0) begin
+        errors = errors + 1;
+    end
+
+    $display("Total mismatches: %0d out of %0d samples", errors, clocks);
+
+    if (errors == 0)
+        $display("TEST PASSED");
+    else
+        $display("TEST FAILED");
+
     $finish;
 end
 
@@ -159,6 +186,7 @@ endmodule
         "testbench": testbench,
         "max_iterations": 3,
         "model": model,
+        "num_samples": num_samples
     }
     
     output = runner.forward(state)

@@ -15,6 +15,7 @@ class AgentState(TypedDict, total=False):
     liberty_path: str
     unopt_verilog: str
     testbench: str
+    num_samples: int
     current_verilog: str
     current_metrics: Dict[str, float]
     best_verilog: str
@@ -24,6 +25,8 @@ class AgentState(TypedDict, total=False):
     functional_ok: bool
     iteration: int
     max_iterations: int
+    initial_candidate_codes: List[str]
+    rewritten_code_candidates: List[str]
     history: List[Dict[str, Any]]
     stop_reason: str
     workdir: str
@@ -31,9 +34,10 @@ class AgentState(TypedDict, total=False):
 
 
 
-def call_llm(model, prompt: str) -> str:
+def call_llm(model, prompt: str, num_samples: int) -> str:
     answer = model.message(
         system_prompt="", 
-        user_prompt=prompt
+        user_prompt=prompt,
+        num_samples=num_samples
     ) 
     return answer
