@@ -17,6 +17,7 @@ class AgentState(TypedDict, total=False):
     testbench: str
     num_samples: int
     current_verilog: str
+    header: str
     current_metrics: Dict[str, float]
     best_verilog: str
     rtl_path: str
@@ -30,6 +31,7 @@ class AgentState(TypedDict, total=False):
     history: List[Dict[str, Any]]
     stop_reason: str
     workdir: str
+    p: int
     model: Any
 
 
@@ -38,6 +40,7 @@ def call_llm(model, prompt: str, num_samples: int) -> str:
     answer = model.message(
         system_prompt="", 
         user_prompt=prompt,
-        num_samples=num_samples
+        num_samples=num_samples,
+        temperature=0.4
     ) 
     return answer

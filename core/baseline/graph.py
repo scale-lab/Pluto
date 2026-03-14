@@ -14,13 +14,15 @@ from langsmith import traceable, tracing_context
 
 from core.eval.model import get_model 
 from core.baseline.state import AgentState, call_llm
-from core.baseline.agents import generate_initial_code, write_verilog_file, run_synthesis, run_functional_check, judge_improvement, rewrite_for_metric, finish , should_continue
+from core.baseline.agents import generate_initial_code, write_verilog_file, run_synthesis, run_functional_check, judge_improvement, rewrite_for_metric, finish , should_continue, should_continue_synth, select_start_node, route_start
 
 
 class Runner():
     def __init__(self):
                 
         graph = StateGraph(AgentState)
+
+        graph.add_node("route_start", route_start)
 
         graph.add_node("generate_initial_code", generate_initial_code)
         graph.add_node("write_verilog_file", write_verilog_file)
@@ -30,11 +32,31 @@ class Runner():
         graph.add_node("rewrite_for_metric", rewrite_for_metric)
         graph.add_node("finish", finish)
 
-        graph.set_entry_point("generate_initial_code")
+        graph.set_entry_point("route_start")
+
+        graph.add_conditional_edges(
+            "route_start",
+            select_start_node,
+            {
+                "rewrite": "rewrite_for_metric",
+                "generate": "generate_initial_code",
+            },
+        )
+
         graph.add_edge("generate_initial_code", "write_verilog_file")
-        graph.add_edge("write_verilog_file", "run_synthesis")
-        graph.add_edge("run_synthesis", "run_functional_check")
-        graph.add_edge("run_functional_check", "judge_improvement")
+        graph.add_edge("rewrite_for_metric", "write_verilog_file")
+        graph.add_edge("write_verilog_file", "run_functional_check")
+
+        graph.add_conditional_edges(
+            "run_functional_check",
+            should_continue_synth,
+            {
+                "rewrite": "rewrite_for_metric",
+                "synthesis": "run_synthesis",
+            },
+        )
+
+        graph.add_edge("run_synthesis", "judge_improvement")
 
         graph.add_conditional_edges(
             "judge_improvement",
@@ -42,11 +64,11 @@ class Runner():
             {
                 "rewrite": "rewrite_for_metric",
                 "finish": "finish",
-            }
+            },
         )
 
-        graph.add_edge("rewrite_for_metric", "write_verilog_file")
         graph.add_edge("finish", END)
+
 
         self.app = graph.compile()
 
@@ -62,10 +84,17 @@ def main():
     parser.add_argument('--output', type=str, help='Path to output file for storing the output of each query', default='./output/refiner_eval.log')
     parser.add_argument('--liberty', type=str, help="Liberty file to use for synthesis", default="sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib")
     parser.add_argument('--lora', type=str, help='Path to LoRA weights file', default=None)
+    parser.add_argument(
+        "--p",
+        type=int,
+        help="Problem Formulation: 1. unopt-RTL-to-opt-RTL, 2. Desc.-to-opt-RTL, 3. unopt-RTL-to-opt-RTL with optimization strategies",
+        default=1,
+    )
 
     args = parser.parse_args()
 
     model = args.model 
+    p = args.p 
     output = args.output  
     liberty = args.liberty
     lora_path = args.lora 
@@ -100,6 +129,14 @@ def main():
 
     module_name = "opt_model"
 
+    header = """
+module opt_model(
+    input a,
+    input b,
+    input sel,
+    output reg y
+);
+"""
     unopt_verilog = """
 module unopt_model(
     input a,
@@ -181,10 +218,13 @@ endmodule
         "problem": problem,
         "module_name": module_name,
         "metric": "area",
+        "header": header,
         "liberty_path": liberty,
         "unopt_verilog": unopt_verilog,
+        "current_verilog": unopt_verilog,
         "testbench": testbench,
         "max_iterations": 3,
+        "p": p,
         "model": model,
         "num_samples": num_samples
     }

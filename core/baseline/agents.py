@@ -175,16 +175,18 @@ def _select_best_candidate(
 
 def generate_initial_code(state: AgentState) -> AgentState:
     prompt = f"""
-You are an expert Verilog designer.
-Write synthesizable Verilog for this task:
+Your objective is to generate the most {state['metric']} optimized Verilog Code given the natural language description.
 
+[Instructions]
+- You must name your top module "opt_model"
+
+Generate most efficient Verilog code in terms of {state['metric']} for the given problem following [Instructions]: 
+
+[Problem Description]
 {state['problem']}
 
-Top module name: opt_model
-
-Target optimization objective: {state['metric']}
-
-Return only Verilog code.
+Give me complete code. 
+{state['header']}
 """
     model = state.get("model")
     num_samples = state.get("num_samples", 1)
@@ -309,30 +311,20 @@ def rewrite_for_metric(state: AgentState) -> AgentState:
     num_samples = state.get("num_samples", 1)
 
     prompt = f"""
-You are optimizing synthesizable Verilog.
+Your objective is to optimize the given Verilog Code to obtain better {state['metric']} synthesis results.
 
-Objective: minimize {metric}
+Objective: minimize {state['metric']}
 
-Current Verilog:
+[Problem Description]
+{state['problem']}
+
+[Unoptimized Verilog]
 {state['current_verilog']}
 
-Current synthesis result:
-{json.dumps(current_metrics, indent=2)}
+[Instructions]
+- You must name your top module "opt_model"
 
-Best result so far:
-{json.dumps(best_metrics, indent=2)}
-
-Compile OK: {state['compile_ok']}
-Functional OK: {state['functional_ok']}
-
-Rules:
-- Name your top module opt_model
-- Remain synthesizable Verilog
-- Preserve functionality
-- Optimize specifically for smaller {metric}
-- Return only Verilog
-
-Give a revised implementation.
+Give me complete {state['metric']} optimized code. 
 """
 
     answer = call_llm(model, prompt, num_samples)
@@ -358,7 +350,7 @@ Give a revised implementation.
         "current_metrics": best["current_metrics"],
         "yosys_log": best["yosys_log"],
         "candidate_results": best["candidate_results"],
-        "iteration": state["iteration"] + 1,
+        "iteration": state.get("iteration", 0) + 1,
     }
 
 
@@ -368,6 +360,21 @@ def should_continue(state: AgentState) -> str:
 
     return "rewrite"
 
+def should_continue_synth(state: AgentState) -> str: 
+    if state["functional_ok"]: return "synthesis"
+    return "rewrite"
+
+def select_start_node(state: AgentState) -> str:
+    p = state.get("p", 1)
+    if p == 1:
+        return "rewrite"
+    elif p == 2:
+        return "generate"
+    else:
+        raise ValueError(f"Unsupported p={p}. Expected 1 or 2.")
+
+def route_start(state: AgentState) -> AgentState:
+    return {}
 
 def finish(state: AgentState) -> AgentState:
     return {"stop_reason": "done"}
