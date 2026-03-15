@@ -129,9 +129,11 @@ def main():
                 "metric": metric,
                 "liberty_path": liberty,
                 "unopt_verilog": batch["unopt"][0],
+                "current_verilog": batch["unopt"][0],
                 "testbench": batch["testbenches"][0],
                 "max_iterations": max_iters,
                 "model": model,
+                "p": p
             }
             output = runner.forward(state)
 

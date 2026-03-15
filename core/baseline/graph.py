@@ -14,7 +14,7 @@ from langsmith import traceable, tracing_context
 
 from core.eval.model import get_model 
 from core.baseline.state import AgentState, call_llm
-from core.baseline.agents import generate_initial_code, write_verilog_file, run_synthesis, run_functional_check, judge_improvement, rewrite_for_metric, finish , should_continue, should_continue_synth, select_start_node, route_start
+from core.baseline.agents import generate_initial_code, judge_improvement, rewrite_for_metric, finish , should_continue, select_start_node, route_start
 
 
 class Runner():
@@ -25,9 +25,6 @@ class Runner():
         graph.add_node("route_start", route_start)
 
         graph.add_node("generate_initial_code", generate_initial_code)
-        graph.add_node("write_verilog_file", write_verilog_file)
-        graph.add_node("run_synthesis", run_synthesis)
-        graph.add_node("run_functional_check", run_functional_check)
         graph.add_node("judge_improvement", judge_improvement)
         graph.add_node("rewrite_for_metric", rewrite_for_metric)
         graph.add_node("finish", finish)
@@ -43,20 +40,8 @@ class Runner():
             },
         )
 
-        graph.add_edge("generate_initial_code", "write_verilog_file")
-        graph.add_edge("rewrite_for_metric", "write_verilog_file")
-        graph.add_edge("write_verilog_file", "run_functional_check")
-
-        graph.add_conditional_edges(
-            "run_functional_check",
-            should_continue_synth,
-            {
-                "rewrite": "rewrite_for_metric",
-                "synthesis": "run_synthesis",
-            },
-        )
-
-        graph.add_edge("run_synthesis", "judge_improvement")
+        graph.add_edge("generate_initial_code", "judge_improvement")
+        graph.add_edge("rewrite_for_metric", "judge_improvement")
 
         graph.add_conditional_edges(
             "judge_improvement",

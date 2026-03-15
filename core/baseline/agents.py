@@ -279,6 +279,30 @@ def better(new: Dict[str, float], old: Dict[str, float], metric: str) -> bool:
     return new.get(metric, float("inf")) < old.get(metric, float("inf"))
 
 
+def _format_metrics(metrics: Dict[str, float]) -> str:
+    if not metrics:
+        return "No synthesis metrics available."
+    return ", ".join(f"{name}={value}" for name, value in metrics.items())
+
+
+def _build_history_summary(history: List[Dict[str, Any]], metric: str, limit: int = 3) -> str:
+    if not history:
+        return "No previous optimization attempts recorded."
+
+    lines: List[str] = []
+    for record in history[-limit:]:
+        metrics = record.get("metrics", {})
+        metric_value = metrics.get(metric, "n/a")
+        lines.append(
+            f"Iteration {record.get('iteration', 'n/a')}: "
+            f"compile_ok={record.get('compile_ok', False)}, "
+            f"functional_ok={record.get('functional_ok', False)}, "
+            f"{metric}={metric_value}"
+        )
+
+    return "\n".join(lines)
+
+
 def judge_improvement(state: AgentState) -> AgentState:
     history = state.get("history", [])
     best_metrics = state.get("best_metrics", {})
@@ -307,8 +331,42 @@ def rewrite_for_metric(state: AgentState) -> AgentState:
     metric = state["metric"]
     best_metrics = state.get("best_metrics", {})
     current_metrics = state.get("current_metrics", {})
+    current_verilog = state.get("current_verilog", state.get("unopt_verilog", ""))
     model = state.get("model")
     num_samples = state.get("num_samples", 1)
+    history_summary = _build_history_summary(state.get("history", []), metric)
+    current_metric_value = current_metrics.get(metric)
+    best_metric_value = best_metrics.get(metric)
+
+    if current_metric_value is None:
+        metric_feedback = (
+            f"The previous attempt did not produce a usable {metric} measurement. "
+            "Fix correctness or synthesizability first, then continue optimizing."
+        )
+    elif best_metric_value is None:
+        metric_feedback = (
+            f"The latest candidate achieved {metric}={current_metric_value}. "
+            "Use this as your baseline and try to improve it further."
+        )
+    else:
+        delta = current_metric_value - best_metric_value
+        if delta < 0:
+            metric_feedback = (
+                f"The latest candidate improved the best-known result by {-delta} "
+                f"({metric}: {current_metric_value} vs prior best {best_metric_value}). "
+                "Preserve the successful ideas and push the metric lower."
+            )
+        elif delta == 0:
+            metric_feedback = (
+                f"The latest candidate matched the best-known result at {metric}={current_metric_value}. "
+                "Try a different structural optimization strategy to beat it."
+            )
+        else:
+            metric_feedback = (
+                f"The latest candidate regressed by {delta} "
+                f"({metric}: {current_metric_value} vs best {best_metric_value}). "
+                "Revise the approach and target a result below the best-known metric."
+            )
 
     prompt = f"""
 Your objective is to optimize the given Verilog Code to obtain better {state['metric']} synthesis results.
@@ -318,11 +376,26 @@ Objective: minimize {state['metric']}
 [Problem Description]
 {state['problem']}
 
-[Unoptimized Verilog]
-{state['current_verilog']}
+[Current Candidate Verilog]
+{current_verilog}
+
+[Latest Evaluation]
+- compile_ok: {state.get('compile_ok', False)}
+- functional_ok: {state.get('functional_ok', False)}
+- latest metrics: {_format_metrics(current_metrics)}
+- best metrics so far: {_format_metrics(best_metrics)}
+
+[Optimization Feedback]
+{metric_feedback}
+
+[Recent Optimization History]
+{history_summary}
 
 [Instructions]
 - You must name your top module "opt_model"
+- Preserve functionality.
+- Improve {state['metric']} relative to the best result seen so far.
+- If the previous attempt regressed or failed, change optimization strategy instead of repeating the same approach.
 
 Give me complete {state['metric']} optimized code. 
 """
