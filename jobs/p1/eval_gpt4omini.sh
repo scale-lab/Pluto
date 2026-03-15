@@ -30,4 +30,4 @@ export HF_CACHE_DIR="/oscar/data/sreda/mnouh/cache"
 
 # python core/eval/evaluator.py  --model gpt-4o-mini-2024-07-18 --num_samples 10 --batch_size 1  --alpha 0.5  --upper_bound unopt --output_dir ./output-eval-ub-unopt-alpha0.5
 
-python core/eval/evaluator.py  --model gpt-4o-mini-2024-07-18 --num_samples 10 --batch_size 1  --alpha 0.5   --output_dir ./output-eval-alpha0.5
+python core/eval/evaluator.py  --model gpt-4o-mini-2024-07-18 --num_samples 10 --batch_size 1  --alpha 0.5  --upper_bound opt --output_dir ./output-eval-final/alpha_0.5

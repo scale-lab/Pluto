@@ -27,6 +27,6 @@ source /oscar/data/sreda/mabdelat/MetricTune/pluto/bin/activate
 
 # python core/eval/evaluator.py --model "$1" --p 1
 
-python core/eval/evaluator.py  --model gpt-3.5-turbo --num_samples 10 --batch_size 1  --alpha 0.5  --output_dir ./output-eval-alpha0.5
+python core/eval/evaluator.py  --model gpt-3.5-turbo --num_samples 10 --batch_size 1  --alpha 0.5  --upper_bound opt --output_dir ./output-eval-final/alpha_0.5
 
 # python core/eval/evaluator.py  --model gpt-3.5-turbo --num_samples 10 --batch_size 1  --alpha 0.5  --upper_bound unopt --output_dir ./output-eval-ub-unopt-alpha0.5

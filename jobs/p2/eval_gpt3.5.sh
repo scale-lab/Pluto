@@ -28,6 +28,6 @@ export HF_CACHE_DIR="/oscar/data/sreda/mnouh/cache"
 
 # python core/eval/evaluator.py --model "$1" --p 1
 
-python core/eval/evaluator.py --p 2   --model gpt-3.5-turbo --num_samples 10 --batch_size 8  --alpha 0.5 --output_dir ./output-eval-alpha0.5
+python core/eval/evaluator.py --p 2   --model gpt-3.5-turbo --num_samples 10 --batch_size 8  --alpha 0.5 --upper_bound opt --output_dir ./output-eval-final/alpha_0.5
 
 # python core/eval/evaluator.py --p 2   --model gpt-3.5-turbo --num_samples 10 --batch_size 8  --alpha 0.5 --upper_bound unopt --output_dir ./output-eval-ub-unopt-alpha0.5

@@ -32,6 +32,18 @@ export HF_CACHE_DIR="/oscar/data/sreda/mnouh/cache"
 
 # accelerate launch --multi_gpu --main_process_port 29600 core/eval/evaluator.py  --model codellama:70b --num_samples 20 --batch_size 1  --p 1
 
-python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 0.5 --upper_bound opt --output_dir ./output-eval-alpha0.5
+# python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 0.5 --upper_bound opt --output_dir ./output-eval-alpha0.5
+
+# python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 1 --upper_bound opt --output_dir ./output-eval-alpha1
 
 # python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 0.5 --upper_bound unopt --output_dir ./output-eval-ub-unopt-alpha0.5
+
+python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 0.5 --upper_bound opt --output_dir ./output-eval-final/alpha_0.5
+
+# python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 2 --upper_bound opt --output_dir ./output-eval-qwen/alpha_2 --metrics area delay power
+
+# python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 3 --upper_bound opt --output_dir ./output-eval-qwen/alpha_3 --metrics area delay power
+
+# python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 4 --upper_bound opt --output_dir ./output-eval-qwen/alpha_4 --metrics area delay power
+
+# python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 5 --upper_bound opt --output_dir ./output-eval-qwen/alpha_5 --metrics area delay power
