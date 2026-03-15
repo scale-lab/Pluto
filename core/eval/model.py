@@ -11,6 +11,8 @@ from typing import List
 
 import torch
 import openai
+import anthropic
+from anthropic import Anthropic
 from transformers import pipeline
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 from openai import OpenAI
@@ -21,6 +23,87 @@ from core.eval.prompt import SYS_PROMPT_P1, USER_INSTRUCTION_P1
 
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
+
+class AnthropicModel:
+    model_ids = {
+       "haiku": "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5": "claude-haiku-4-5-20251001",
+        "sonnet": "claude-sonnet-4-5-20250929",
+        "claude-sonnet-4-5": "claude-sonnet-4-5-20250929",
+        "claude-3.7-sonnet": "claude-3-7-sonnet-20250219",
+    }
+
+    def __init__(self, name: str):
+        self.tokenizer = None
+        api_key = os.environ.get("ANTHROPIC_API_KEY")
+        self.client = Anthropic(api_key=api_key)
+        self.name = self.model_ids[name]
+
+    def generate_chat_template(self, system_prompt, user_prompt: str, assistant_answer: str = "", tokenizer=None):
+        messages = []
+
+        if assistant_answer:
+            messages.append({
+                "role": "assistant",
+                "content": assistant_answer
+            })
+
+        messages.append({
+            "role": "user",
+            "content": system_prompt + user_prompt
+        })
+        return messages
+
+    def _extract_text(self, response):
+        parts = []
+        for block in response.content:
+            if getattr(block, "type", None) == "text":
+                parts.append(block.text)
+        return "".join(parts)
+
+    def message(self, system_prompt, user_prompt, temperature=0.4, num_samples=1):
+        answers = []
+
+        for _ in range(num_samples):
+            try:
+                response = self.client.messages.create(
+                    model=self.name,
+                    system="",
+                    messages=self.generate_chat_template(system_prompt, user_prompt, assistant_answer=""),
+                    max_tokens=4096,
+                    temperature=temperature,
+                )
+                answers.append(self._extract_text(response))
+            except anthropic.APIError as e:
+                print(f"Anthropic APIError: {e}.", flush=True)
+                sys.exit(0)
+
+        return answers
+
+    def message_batch(self, prompts, temperature=0.4, num_samples=1):
+        all_answers = []
+
+        print(prompts)
+        print(prompts[0])
+        for user_prompt in prompts[0]["content"]:
+            print(user_prompt)
+            try:
+                answers = []
+                for _ in range(num_samples):
+                    response = self.client.messages.create(
+                        model=self.name,
+                        system="",
+                        messages=self.generate_chat_template("", user_prompt, assistant_answer=""),
+                        max_tokens=4096,
+                        temperature=temperature,
+                    )
+                    answers.append(self._extract_text(response))
+                all_answers.extend(answers)
+            except anthropic.APIError as e:
+                print(f"Anthropic APIError for prompt {user_prompt[:80]}...: {e}.", flush=True)
+                all_answers.append([None] * num_samples)
+
+        return all_answers
 
 class GPTModel:
     names = [
@@ -1019,6 +1102,9 @@ def get_model(name: str, load_model=True, lora_path=None, merge_lora=False):
         return GPTModel(
             name=name
         )
+
+    if name in AnthropicModel.model_ids.keys():
+        return AnthropicModel(name=name)
 
     if name in RTLCoderModel.model_ids.keys():
         return RTLCoderModel(

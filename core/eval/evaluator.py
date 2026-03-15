@@ -38,7 +38,7 @@ def _extract_verilog(answers: list[str],  num_samples: int, p: int):
         for i in range(b, min(b + num_samples, total_samples)):
             sample = answers[i]
             verilog = None
-
+                        
             sample = re.sub(r'\s*endmodule', r'\nendmodule\n\n', sample)
             match = re.search(r"CODE BEGIN\s*(.*?)\s*CODE END", sample, re.DOTALL)
             if match:
@@ -669,7 +669,7 @@ def main():
             pass_at_k_by_problem=all_pass_at_k_by_problem,
             eff_at_k_by_problem=all_eff_at_k_by_problem,
             metric=metric,
-            save_path=os.path.join(evaluator.results_dir, f"metrics_{metric}_problem_{p}.json"),
+            save_path=os.path.join(evaluator.results_dir, f"metrics_{metric}_problem_{p}_{alpha}_{upper_bound}.json"),
         )
     else: 
         if lora: 
