@@ -23,9 +23,9 @@ def load_metrics():
     metrics = {}
     
     files = {
-        'area': '/oscar/data/sreda/mabdelat/MetricTune/output-eval/verithoughts-i:7b/verithoughts-i:7b/problem_1_20250921_195145/results/metrics_area_problem_1.json',
-        'delay': '/oscar/data/sreda/mabdelat/MetricTune/output-eval/verithoughts-i:7b/verithoughts-i:7b/problem_1_20250921_195145/results/metrics_delay_problem_1.json',
-        'power': '/oscar/data/sreda/mabdelat/MetricTune/output-eval/verithoughts-i:7b/verithoughts-i:7b/problem_1_20250921_195145/results/metrics_power_problem_1.json'
+        'area': '/oscar/data/sreda/mabdelat/Pluto/output-eval-final/alpha_0.5/deepseek-v3/deepseek-v3/problem_1_20260316_210553/results/metrics_area_problem_1.json',
+        'delay': '/oscar/data/sreda/mabdelat/Pluto/output-eval-final/alpha_0.5/deepseek-v3/deepseek-v3/problem_1_20260316_210553/results/metrics_delay_problem_1.json',
+        'power': '/oscar/data/sreda/mabdelat/Pluto/output-eval-final/alpha_0.5/deepseek-v3/deepseek-v3/problem_1_20260316_210553/results/metrics_power_problem_1.json'
     }
     
     for metric_type, file_path in files.items():
@@ -146,7 +146,7 @@ def create_fc_ie_quadrant_plot():
     
     
     plt.tight_layout()
-    plt.savefig('/oscar/data/sreda/mabdelat/MetricTune/fc_ie_quadrant_analysis.png', 
+    plt.savefig('fc_ie_quadrant_analysis.png', 
                 dpi=300, bbox_inches='tight')
     plt.show()
     

@@ -133,12 +133,12 @@ def frac_leq_one(values):
 
 def style_for_ieee_onecol():
     plt.rcParams.update({
-        "font.size": 8,
-        "axes.titlesize": 8,
-        "axes.labelsize": 8,
-        "xtick.labelsize": 7,
-        "ytick.labelsize": 7,
-        "legend.fontsize": 7,
+        "font.size": 6,
+        "axes.titlesize": 6,
+        "axes.labelsize": 6,
+        "xtick.labelsize": 5,
+        "ytick.labelsize": 5,
+        "legend.fontsize": 6,
         "lines.linewidth": 1.8,   # slightly thinner
         "axes.linewidth": 0.8,
     })
@@ -165,7 +165,7 @@ def plot_panel(
     else:
         ax.set_xlabel("")  # remove label
     if show_ylabel:
-        ax.set_ylabel("CDF")
+        ax.set_ylabel("Cumulative Distribution Function")
     else:
         ax.set_ylabel("")
         ax.tick_params(labelleft=False)  # hide y tick labels on middle/right
@@ -192,7 +192,7 @@ def main():
     style_for_ieee_onecol()
 
     # Slightly taller + more horizontal breathing room
-    fig, axes = plt.subplots(1, 3, figsize=(3.8, 2.3))
+    fig, axes = plt.subplots(1, 3, figsize=(4, 2.2))
 
     plot_panel(
         axes[0], "area", "", "opt_area / unopt", "",
@@ -212,18 +212,24 @@ def main():
     fig.legend(
         handles, labels,
         loc="upper center",
-        ncol=2,                 # 2 columns keeps it compact at 1-col width
+        ncol=4,                 # 2 columns keeps it compact at 1-col width
         frameon=False,
         handlelength=1.6,
         columnspacing=1.2,
-        bbox_to_anchor=(0.5, 0.95),
+        bbox_to_anchor=(0.5, 0.92)
     )
 
     # Reserve top margin for legend
-    fig.subplots_adjust(top=0.78, left=0.12, right=0.98, bottom=0.20, wspace=0.1)
+    fig.subplots_adjust(
+        top=0.82,
+        left=0.10,
+        right=0.995,
+        bottom=0.18,
+        wspace=0.08
+    )
 
-    plt.savefig("dac_cdf_opt_over_unopt_1col_clean.pdf", bbox_inches="tight")
-    plt.savefig("dac_cdf_opt_over_unopt_1col_clean.png", dpi=300, bbox_inches="tight")
+    plt.savefig("dac_cdf_opt_over_unopt_1col_clean.pdf", bbox_inches="tight", pad_inches=0.01)
+    plt.savefig("dac_cdf_opt_over_unopt_1col_clean.png", dpi=300, bbox_inches="tight", pad_inches=0.01)
     plt.close()
 
     print("Saved:")

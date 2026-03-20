@@ -30,12 +30,15 @@ import os
 
 # ------------------------ Data Loading ------------------------ #
 
+MODEL='deepseek-v3'  # Change this to your model name for file naming purposes
+P='p2'
+
 def load_metrics():
     """Load all three metrics files (edit paths if needed)."""
     files = {
-        'area':  '/oscar/data/sreda/mabdelat/MetricTune/output-eval/verithoughts-i:7b/verithoughts-i:7b/problem_1_20250921_195145/results/metrics_area_problem_1.json',
-        'delay': '/oscar/data/sreda/mabdelat/MetricTune/output-eval/verithoughts-i:7b/verithoughts-i:7b/problem_1_20250921_195145/results/metrics_delay_problem_1.json',
-        'power': '/oscar/data/sreda/mabdelat/MetricTune/output-eval/verithoughts-i:7b/verithoughts-i:7b/problem_1_20250921_195145/results/metrics_power_problem_1.json'
+        'area': f'/oscar/data/sreda/mabdelat/Pluto/output-eval-final/alpha_0.5/deepseek-v3/deepseek-v3/problem_2_20260314_163855/results/metrics_area_problem_2.json',
+        'delay': f'/oscar/data/sreda/mabdelat/Pluto/output-eval-final/alpha_0.5/deepseek-v3/deepseek-v3/problem_2_20260314_163855/results/metrics_delay_problem_2.json',
+        'power': f'/oscar/data/sreda/mabdelat/Pluto/output-eval-final/alpha_0.5/deepseek-v3/deepseek-v3/problem_2_20260314_163855/results/metrics_power_problem_2.json'
     }
     metrics = {}
     for metric_type, file_path in files.items():
@@ -48,7 +51,7 @@ def load_metrics():
 def get_optimization_strategies():
     """Parse category.yaml files to collect declared strategies per problem."""
     strategies = defaultdict(lambda: {'area': '', 'delay': '', 'power': ''})
-    category_files = glob.glob('core/benchmarks/*/*/category.yaml')
+    category_files = glob.glob('problems/*/*/category.yaml')
 
     for file_path in category_files:
         try:
@@ -116,7 +119,7 @@ def pick_text_color(val, cmap, norm):
 
 def create_strategy_difficulty_heatmap(color_mode='diverging',
                                        vmin=0.0, vmax=1.0, vcenter=0.5,
-                                       save_path='strategy_difficulty_heatmap.png',
+                                       save_path=f'strategy_difficulty_heatmap_{MODEL}_{P}.png',
                                        dpi=300,
                                        annotate=True,
                                        width=5.2,               # << compact width (inches)
@@ -226,7 +229,7 @@ def create_strategy_difficulty_heatmap(color_mode='diverging',
 def main():
     p = argparse.ArgumentParser(description="Strategy Difficulty Heatmap (compact)")
     p.add_argument('--color-mode', choices=['diverging','sequential','categorical'],
-                   default='diverging', help='Colormap style')
+                   default='categorical', help='Colormap style')
     p.add_argument('--vmin', type=float, default=0.0, help='Min value for color scale')
     p.add_argument('--vmax', type=float, default=1.0, help='Max value for color scale')
     p.add_argument('--vcenter', type=float, default=0.5, help='Center for diverging mode')
@@ -249,7 +252,7 @@ def main():
     strategy_scores, heatmap_matrix, all_strategies = create_strategy_difficulty_heatmap(
         color_mode=args.color_mode,
         vmin=args.vmin, vmax=args.vmax, vcenter=args.vcenter,
-        save_path=args.out, dpi=args.dpi,
+        dpi=args.dpi,
         annotate=not args.no_annot,
         width=args.width,
         cbar_shrink=args.cbar_shrink,

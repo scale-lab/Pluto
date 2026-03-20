@@ -18,14 +18,16 @@ import seaborn as sns
 plt.style.use('seaborn-v0_8')
 sns.set_palette("Set2")
 
+MODEL='verithoughts'  # Change this to your model name for file naming purposes
+P='p1'
 def load_metrics():
     """Load all three metrics files"""
     metrics = {}
     
     files = {
-        'area': '/oscar/data/sreda/mabdelat/MetricTune/output-eval/verithoughts-i:7b/verithoughts-i:7b/problem_1_20250921_195145/results/metrics_area_problem_1.json',
-        'delay': '/oscar/data/sreda/mabdelat/MetricTune/output-eval/verithoughts-i:7b/verithoughts-i:7b/problem_1_20250921_195145/results/metrics_delay_problem_1.json',
-        'power': '/oscar/data/sreda/mabdelat/MetricTune/output-eval/verithoughts-i:7b/verithoughts-i:7b/problem_1_20250921_195145/results/metrics_power_problem_1.json'
+        'area': f'/oscar/data/sreda/mnouh/ScaleLab/Pluto/output-eval-final/alpha_0.5/verithoughts-i:7b/verithoughts-i:7b/problem_1_20260315_141211/results/metrics_area_problem_1.json',
+        'delay': f'/oscar/data/sreda/mnouh/ScaleLab/Pluto/output-eval-final/alpha_0.5/verithoughts-i:7b/verithoughts-i:7b/problem_1_20260315_141211/results/metrics_delay_problem_1.json',
+        'power': f'/oscar/data/sreda/mnouh/ScaleLab/Pluto/output-eval-final/alpha_0.5/verithoughts-i:7b/verithoughts-i:7b/problem_1_20260315_141211/results/metrics_power_problem_1.json'
     }
     
     for metric_type, file_path in files.items():
@@ -143,7 +145,7 @@ def create_combined_correlation_plot():
     fc_ie_power = sum(1 for p1, e1 in zip(pass1_power, eff1_power) if p1 >= 0.5 and e1 < 0.5)
     
     plt.tight_layout()
-    plt.savefig('/oscar/data/sreda/mabdelat/MetricTune/combined_correlation_plot.png', 
+    plt.savefig(f'combined_correlation_plot_{MODEL}_{P}.png', 
                 dpi=300, bbox_inches='tight')
     plt.show()
     

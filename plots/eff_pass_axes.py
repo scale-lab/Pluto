@@ -8,39 +8,33 @@ def plot_pass_eff_onepanel(
     save_path,
     *,
     k_value=1,
-    figsize=(7, 3.2),  # wider
+    figsize=(7, 3.2),
     point_size=90,
     xlim=(0.05, 0.75),
     ylim=(0.05, 0.75),
 ):
-    import numpy as np
-    import matplotlib.pyplot as plt
-
     x = np.asarray(pass_k, dtype=float)
     y = np.asarray(eff_k, dtype=float)
 
     fig, ax = plt.subplots(figsize=figsize)
 
-    # --- shaded region above diagonal
+    # Shade region above diagonal
     xx = np.linspace(xlim[0], xlim[1], 300)
     ax.fill_between(xx, xx, ylim[1], color="#F3E7C8", alpha=0.35)
     ax.plot(xx, xx, color="#E6C36A", linewidth=2.0)
 
-    # --- scatter
-    ax.scatter(x, y, s=point_size, color="#5B8CCB", edgecolors="black", linewidth=1.0, zorder=3)
+    # Scatter
+    ax.scatter(
+        x, y, s=point_size, color="#5B8CCB",
+        edgecolors="black", linewidth=1.0, zorder=3
+    )
 
-    # --- smarter label placement
+    # Simple labels
     for name, xi, yi in zip(model_names, x, y):
-
-        # Push right cluster slightly right
         if xi > 0.55:
             dx, dy = 0.012, 0.004
-
-        # Middle cluster
         elif 0.45 < xi <= 0.55:
             dx, dy = 0.012, -0.008
-
-        # Small models (bottom left)
         else:
             dx, dy = -0.015, 0.006
 
@@ -54,9 +48,8 @@ def plot_pass_eff_onepanel(
 
     ax.set_xlim(*xlim)
     ax.set_ylim(*ylim)
-
-    ax.set_xlabel(f"Functional Correctness (pass@{k_value})", fontsize=15)
-    ax.set_ylabel(f"Code Efficiency (eff@{k_value})", fontsize=15)
+    ax.set_xlabel(f"Functional Correctness (Pass@{k_value})", fontsize=15)
+    ax.set_ylabel(f"Code Efficiency (Eff@{k_value})", fontsize=15)
     ax.tick_params(labelsize=13)
     ax.grid(True, alpha=0.4)
 
@@ -71,18 +64,15 @@ def plot_pass_eff_gap(
     eff_k,
     save_path,
     *,
+    k_value=1,
     figsize=(7, 3.2),
 ):
-
     pass_k = np.asarray(pass_k, dtype=float)
     eff_k = np.asarray(eff_k, dtype=float)
 
     assert len(model_names) == len(pass_k) == len(eff_k), \
         "Length mismatch between model names and scores."
 
-    # ------------------------------------------------
-    # Sort by pass@1 (ascending)
-    # ------------------------------------------------
     sort_idx = np.argsort(pass_k)
 
     model_names = [model_names[i] for i in sort_idx]
@@ -93,30 +83,26 @@ def plot_pass_eff_gap(
 
     fig, ax = plt.subplots(figsize=figsize)
 
-    # Lines
-    ax.plot(x, pass_k,
-            marker="o",
-            linewidth=2.0,
-            label="Functional Correctness (Pass@1)")
+    ax.plot(
+        x, pass_k,
+        marker="o",
+        linewidth=2.0,
+        label=f"Functional Correctness (Pass@{k_value})"
+    )
+    ax.plot(
+        x, eff_k,
+        marker="o",
+        linewidth=2.0,
+        label=f"Efficiency (Eff@{k_value})"
+    )
 
-    ax.plot(x, eff_k,
-            marker="o",
-            linewidth=2.0,
-            label="Efficiency (Eff@1)")
+    ax.fill_between(x, pass_k, eff_k, where=(pass_k >= eff_k), alpha=0.25)
 
-    # Shaded gap
-    ax.fill_between(x, pass_k, eff_k,
-                    where=(pass_k >= eff_k),
-                    alpha=0.25)
-
-    # Formatting
     ax.set_xticks(x)
     ax.set_xticklabels(model_names, rotation=45, ha="right")
-
     ax.set_ylabel("Score", fontsize=13)
     ax.tick_params(labelsize=11)
     ax.grid(True, alpha=0.3)
-
     ax.legend(frameon=False)
 
     plt.tight_layout()
@@ -124,41 +110,244 @@ def plot_pass_eff_gap(
     plt.close()
 
 
+def plot_passk_effk_tradeoff(
+    model_names,
+    pass_k,
+    eff_k,
+    save_path,
+    *,
+    k_value=1,
+    figsize=(7.8, 4.2),
+    point_size=220,
+    xlim=(0.05, 0.75),
+    ylim=(0.05, 0.55),
+    cluster_x_threshold=0.45,
+    cluster_label_y_start=0.22,
+    cluster_label_y_end=0.42,
+    noncluster_dx=0.015,
+    noncluster_dy=0.006,
+):
+    """
+    Plot Pass@k vs Eff@k with:
+      - white lower-right region
+      - shaded upper-left region above y=x
+      - dashed reference line
+      - vertical dashed connectors for crowded right-side cluster
+      - labels for all models
+    """
+    x = np.asarray(pass_k, dtype=float)
+    y = np.asarray(eff_k, dtype=float)
+
+    assert len(model_names) == len(x) == len(y), \
+        "Length mismatch between model names and scores."
+
+    fig, ax = plt.subplots(figsize=figsize)
+    ax.set_facecolor("white")
+
+    # Main diagonal + shaded upper-left region only
+    xx = np.linspace(xlim[0], xlim[1], 400)
+    ax.fill_between(
+        xx, xx, ylim[1],
+        color="#F3E7C8",
+        alpha=0.45,
+        zorder=0
+    )
+    ax.plot(xx, xx, color="#E6C36A", linewidth=2.2, zorder=1)
+
+    # Secondary dashed reference line
+    ref = 0.7 * xx + 0.07
+    ax.plot(
+        xx, ref,
+        linestyle=(0, (3, 3)),
+        color="gray",
+        linewidth=1.5,
+        zorder=1,
+    )
+
+    # Scatter points
+    ax.scatter(
+        x, y,
+        s=point_size,
+        facecolor="#c7d9f1",
+        edgecolor="#4f79bd",
+        linewidth=2.0,
+        zorder=3,
+    )
+
+    # Split into clustered and non-clustered points
+    cluster_idx = [i for i, xi in enumerate(x) if xi > cluster_x_threshold]
+    noncluster_idx = [i for i, xi in enumerate(x) if xi <= cluster_x_threshold]
+
+    noncluster_extra_x = {
+        "Mixtral": -0.02,
+        "yang-z/CodeV-QC-7B": 0.0,
+        "GPT-3.5": 0.0,
+    }
+
+    noncluster_extra_y = {
+        "Mixtral": 0.01,
+        "yang-z/CodeV-QC-7B": -0.005,
+        "GPT-3.5": 0.0,
+    }
+
+    for i in noncluster_idx:
+        xi, yi = x[i], y[i]
+        name = model_names[i]
+
+        dx = noncluster_dx + noncluster_extra_x.get(name, 0.0)
+        dy = noncluster_dy + noncluster_extra_y.get(name, 0.0)
+
+        ax.text(
+            xi + dx,
+            yi + dy,
+            name,
+            fontsize=10,
+            ha="left",
+            va="center",
+            zorder=4,
+        )
+        
+
+    # Cluster labels: vertically fanned out with dashed connectors
+    # Cluster labels: manually adjusted heights for crowded right-side points
+    if cluster_idx:
+        cluster_idx = sorted(cluster_idx, key=lambda i: x[i])
+
+        # base label y positions
+        if len(cluster_idx) == 1:
+            label_ys = np.array([(cluster_label_y_start + cluster_label_y_end) / 2.0])
+        else:
+            label_ys = np.linspace(cluster_label_y_start, cluster_label_y_end, len(cluster_idx))
+
+        # extra per-model vertical adjustments
+        extra_y = {
+            "GPT-4o-mini": 0.08,
+            "llama3.3:70b": 0.00,
+            "Qwen2.5-Coder-7B-Instruct": -0.09,
+            "RTLCoder-DeepSeek-V1": 0.16,
+            "VeriThoughts-Instruct-7B": -0.090,
+            "Code Llama 70B": 0.040,
+            "StarCoder2": 0.025,
+            "DeepSeek-Coder-33B": 0.045,
+            "yang-z/CodeV-QC-7B": 0.0,
+            "Mixtral": 0.1,
+
+        }
+        
+        extra_x = {
+            "GPT-4o-mini": 0.0,
+            "llama3.3:70b": 0.0,
+            "Qwen2.5-Coder-7B-Instruct": 0.08,
+            "RTLCoder-DeepSeek-V1": -0.04,
+            "VeriThoughts-Instruct-7B": 0.01,
+            "Code Llama 70B": 0.0,
+            "StarCoder2": -0.022,
+            "DeepSeek-Coder-33B": -0.012,
+            "yang-z/CodeV-QC-7B": 0.0,
+            "Mixtral": 0.0,
+        }
+
+        for j, i in enumerate(cluster_idx):
+            xi, yi = x[i], y[i]
+            name = model_names[i]
+            tx = xi + extra_x.get(name, 0.03)
+
+            ty = label_ys[j] + extra_y.get(name, 0.0)
+
+            # keep inside axes
+            ty = min(ty, ylim[1] - 0.015)
+            ty = max(ty, ylim[0] + 0.015)
+
+            ax.plot(
+                [xi, tx],
+                [yi, ty],
+                linestyle=(0, (3, 3)),
+                color="black",
+                linewidth=1.2,
+                alpha=0.9,
+                zorder=2,
+            )
+
+            if ty >= yi:
+                va = "bottom"
+                ty_text = ty + 0.006
+            else:
+                va = "top"
+                ty_text = ty - 0.006
+
+            ax.text(
+                tx,
+                ty_text,
+                name,
+                fontsize=10,
+                ha="center",
+                va=va,
+                zorder=4,
+            )
+
+    ax.set_xlim(*xlim)
+    ax.set_ylim(*ylim)
+    ax.set_xlabel(f"Functional Correctness (Pass@{k_value})", fontsize=14)
+    ax.set_ylabel(f"Code Efficiency (Eff@{k_value})", fontsize=14)
+    ax.tick_params(labelsize=10, width=1.2, length=6)
+    ax.grid(True, alpha=0.35, linewidth=1.2)
+    ax.set_axisbelow(True)
+
+    for spine in ax.spines.values():
+        spine.set_linewidth(1.2)
+
+    plt.tight_layout()
+    plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    plt.close()
+
+
 if __name__ == "__main__":
     models = [
+        "GPT-3.5",
+        "GPT-4o-mini",
         "llama3.3:70b",
         "llama3.1:8b",
         "Mistral 7B",
         "Mixtral",
-        "CodeLlama 70B",
+        "StarCoder2",
+        "Code Llama 70B",
         "DeepSeek-Coder-33B",
-        # "RTLCoder-DeepSeek-V1",
-        "VeriThoughts-I-7B",
-        "Qwen2.5-Coder-7B-I",
+        "yang-z/CodeV-QC-7B",
+        "RTLCoder-DeepSeek-V1",
+        "VeriThoughts-Instruct-7B",
+        "Qwen2.5-Coder-7B-Instruct",
     ]
 
     pass_scores = [
+        0.3419666667,
+        0.4865,
         0.4649333333,
         0.1666666667,
         0.094,
         0.2072,
+        0.6735666667,
         0.5841666667,
         0.6959666667,
-        # 0.5445333333,
+        0.2526,
+        0.5445333333,
         0.6221333333,
         0.4890666667,
     ]
 
-    # average eff@1 = (Area + Delay + Power) / 3
+    # eff@1 = average of area / delay / power
     eff_scores = [
+        0.1880,  # GPT-3.5
+        0.3152,  # GPT-4o-mini
         0.3100,  # llama3.3:70b
         0.0963,  # llama3.1:8b
         0.0567,  # Mistral 7B
         0.1324,  # Mixtral
+        0.3650,  # StarCoder2
         0.3178,  # Code Llama 70B
         0.4038,  # DeepSeek-Coder-33B
-        # 0.2914,  # RTLCoder-DeepSeek-V1
-        0.3333,  # VeriThoughts-Instruct-7B
+        0.1384,  # yang-z/CodeV-QC-7B
+        0.2914,  # RTLCoder-DeepSeek-V1
+        0.3331,  # VeriThoughts-Instruct-7B
         0.2593,  # Qwen2.5-Coder-7B-Instruct
     ]
 
@@ -169,7 +358,7 @@ if __name__ == "__main__":
         save_path="pass_eff_scatter_k1.png",
         k_value=1,
         xlim=(0.05, 0.75),
-        ylim=(0.05, 0.75),
+        ylim=(0.05, 0.55),
     )
 
     plot_pass_eff_gap(
@@ -177,4 +366,20 @@ if __name__ == "__main__":
         pass_scores,
         eff_scores,
         save_path="pass_eff_gap_k1.png",
+        k_value=1,
+    )
+
+    plot_passk_effk_tradeoff(
+        models,
+        pass_scores,
+        eff_scores,
+        save_path="pass_eff_tradeoff_k1.png",
+        k_value=1,
+        figsize=(8.8, 3.2),
+        point_size=70,
+        xlim=(0.05, 0.75),
+        ylim=(0.05, 0.55),
+        cluster_x_threshold=0.45,
+        cluster_label_y_start=0.22,
+        cluster_label_y_end=0.42,
     )
