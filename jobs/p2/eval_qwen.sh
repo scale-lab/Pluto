@@ -38,7 +38,9 @@ export HF_CACHE_DIR="/oscar/data/sreda/mnouh/cache"
 
 # python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 0.5 --upper_bound unopt --output_dir ./output-eval-ub-unopt-alpha0.5
 
-python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 0.5 --upper_bound opt --output_dir ./output-eval-final/alpha_0.5
+# python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 0.5 --upper_bound opt --output_dir ./output-eval-final/alpha_0.5
+
+python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 5 --upper_bound opt --output_dir ./output-eval-final/alpha_5
 
 # python core/eval/evaluator.py  --model qwen2.5-coder --num_samples 10 --batch_size 2  --p 2 --alpha 2 --upper_bound opt --output_dir ./output-eval-qwen/alpha_2 --metrics area delay power
 

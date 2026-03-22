@@ -27,6 +27,6 @@ source /oscar/data/sreda/mabdelat/MetricTune/pluto/bin/activate
 
 # python core/eval/evaluator.py --model "$1" --p 1
 
-python core/eval/evaluator.py --p 2  --model deepseek-v3  --num_samples 10 --batch_size 8  --alpha 0.5 --output_dir ./output-eval-final/alpha_0.5
+python core/eval/evaluator.py --p 2  --model deepseek-v3  --num_samples 10 --batch_size 8  --alpha 0.5 --output_dir ./output-eval-final/alpha_0.5 --metrics adpp
 
 # python core/eval/evaluator.py  --model deepseek-v3 --num_samples 10 --batch_size 1 --p 2 --alpha 0.5 --upper_bound unopt --output_dir ./output-eval-ub-unopt-alpha0.5

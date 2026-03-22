@@ -32,4 +32,4 @@ source /oscar/data/sreda/mabdelat/MetricTune/pluto/bin/activate
 # accelerate launch --multi_gpu --main_process_port 29601 core/eval/evaluator.py  --model  verithoughts-i:7b   --num_samples 20 --batch_size 2  --p 1
 
 
-python core/eval/evaluator.py  --model  verithoughts-i:7b   --num_samples 10 --batch_size 4  --p 1  --alpha 0.5  --upper_bound opt --output_dir ./output-eval-final/alpha_0.5 
+python core/eval/evaluator.py  --model  verithoughts-i:7b   --num_samples 10 --batch_size 4  --p 1  --alpha 0.5  --upper_bound opt --output_dir ./output-eval-final/alpha_0.5 --metrics adp app adpp pdp

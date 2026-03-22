@@ -4,7 +4,7 @@
 #SBATCH -t 72:00:00
 
 # Ask for the GPU partition and 1 GPU
-#SBATCH -p gpu --gres=gpu:1 
+#SBATCH -p gpu-he --gres=gpu:1 -C a6000
 
 #Default resources are 1 core with 2.8GB of memory, SBATCH -p gpu-he --gres=gpu:1 -C ampere.
 
@@ -47,4 +47,14 @@ source /oscar/data/sreda/mabdelat/MetricTune/pluto/bin/activate
 
 # python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 4.5 --upper_bound opt --output_dir ./output-alpha-4.5 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
 
-python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 5 --upper_bound opt --output_dir ./output-alpha-5 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
+python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 5.5 --upper_bound opt --output_dir ./output-alpha-5.5 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
+
+python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 6 --upper_bound opt --output_dir ./output-alpha-6 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
+
+python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 6.5 --upper_bound opt --output_dir ./output-alpha-6.5 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
+
+python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 7 --upper_bound opt --output_dir ./output-alpha-7 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
+
+python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 7.5 --upper_bound opt --output_dir ./output-alpha-7.5 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
+
+python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 8 --upper_bound opt --output_dir ./output-alpha-8 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl

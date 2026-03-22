@@ -29,4 +29,5 @@ source /oscar/data/sreda/mabdelat/MetricTune/pluto/bin/activate
 
 # python core/eval/evaluator.py --p 2   --model codellama:70b --num_samples 20 --batch_size 1
 
-python core/eval/evaluator.py  --model codellama:70b --num_samples 10 --batch_size 2  --p 2 --alpha 0.5 --upper_bound opt --output_dir ./output-eval-final/alpha_0.5 --metrics area delay power
+python core/eval/evaluator.py  --model codellama:70b --num_samples 10 --batch_size 2  --p 2 --alpha 0.5 --upper_bound opt --output_dir ./output-eval-final/alpha_0.5 --metrics adp app adpp pdp
+# --metrics area delay power

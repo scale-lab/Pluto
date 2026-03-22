@@ -125,6 +125,7 @@ def main():
         for batch in dataloader:
             state = {
                 "problem": batch["specs"][0],
+                "header": batch["headers"][0],
                 "module_name": "opt_model",
                 "metric": metric,
                 "liberty_path": liberty,
@@ -133,15 +134,40 @@ def main():
                 "testbench": batch["testbenches"][0],
                 "max_iterations": max_iters,
                 "model": model,
-                "p": p
+                "p": p,
+                "num_samples": num_samples  
             }
             output = runner.forward(state)
 
             answers = [output.get("best_verilog", output.get("current_verilog", ""))]
+            # best_verilog = output.get("best_verilog", output.get("current_verilog", ""))
+            # rewritten_candidates = output.get("rewritten_code_candidates", [])
+
+            # answers = []
+            # seen = set()
+
+            # def add_candidate(code):
+            #     if isinstance(code, str) and code.strip() and code not in seen:
+            #         answers.append(code)
+            #         seen.add(code)
+
+            # add_candidate(best_verilog)
+
+            # for code in rewritten_candidates:
+            #     if len(answers) >= num_samples:
+            #         break
+            #     add_candidate(code)
+
+            # if len(answers) < num_samples:
+            #     for code in output.get("initial_candidate_codes", []):
+            #         if len(answers) >= num_samples:
+            #             break
+            #         add_candidate(code)
 
             with open(output_path, "a", encoding="utf-8") as f:
                 record = {
                     "problems": batch["problems"],
+                    "headers": batch["headers"],
                     "unopt": batch["unopt"],    
                     "opt": batch["opt"],
                     "testbench": batch["testbenches"],

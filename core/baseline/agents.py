@@ -56,6 +56,8 @@ def _evaluate_candidate(
             target_clock_period=target_clock_period,
             output_dir=str(workdir),
         )
+        synth_metrics['power'] = synth_metrics['total_power']
+
         compile_ok = all(v != -1 for v in synth_metrics.values())
         yosys_log = ""
     except Exception as e:
@@ -240,6 +242,8 @@ def run_synthesis(state: AgentState) -> AgentState:
             output_dir=str(workdir),
         )
 
+        metrics['power'] = metrics['total_power']
+        
         compile_ok = all(value != -1 for value in metrics.values())
 
         return {

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Request half an hour of runtime:
-#SBATCH -t 72:00:00
+#SBATCH -t 24:00:00
 
 # Ask for the GPU partition and 1 GPU
 #SBATCH -p gpu --gres=gpu:1 

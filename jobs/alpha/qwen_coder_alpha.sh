@@ -4,7 +4,7 @@
 #SBATCH -t 72:00:00
 
 # Ask for the GPU partition and 1 GPU
-#SBATCH -p gpu-he --gres=gpu:1 -C h100
+#SBATCH -p gpu --gres=gpu:1
 
 #Default resources are 1 core with 2.8GB of memory, SBATCH -p gpu-he --gres=gpu:1 -C ampere.
 
@@ -35,16 +35,16 @@ python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 1 --upper_bo
 
 python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 1.5 --upper_bound opt --output_dir ./output-alpha-1.5 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
 
-python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 2 --upper_bound opt --output_dir ./output-alpha-2 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
+# python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 2 --upper_bound opt --output_dir ./output-alpha-2 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
 
-python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 2.5 --upper_bound opt --output_dir ./output-alpha-2.5 --answers  /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
+# python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 2.5 --upper_bound opt --output_dir ./output-alpha-2.5 --answers  /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
 
-python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 3 --upper_bound opt --output_dir ./output-alpha-3 --answers  /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
+# python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 3 --upper_bound opt --output_dir ./output-alpha-3 --answers  /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
 
-python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 3.5 --upper_bound opt --output_dir ./output-alpha-3.5 --answers  /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
+# python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 3.5 --upper_bound opt --output_dir ./output-alpha-3.5 --answers  /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
 
-python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 4 --upper_bound opt --output_dir ./output-alpha-4 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
+# python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 4 --upper_bound opt --output_dir ./output-alpha-4 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
 
-python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 4.5 --upper_bound opt --output_dir ./output-alpha-4.5 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
+# python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 4.5 --upper_bound opt --output_dir ./output-alpha-4.5 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
 
-python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 5 --upper_bound opt --output_dir ./output-alpha-5 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl
+# python core/eval/evaluator.py  --model qwen2.5-coder  --p 2 --alpha 5 --upper_bound opt --output_dir ./output-alpha-5 --answers /oscar/data/sreda/mabdelat/Pluto/output-eval/answers.jsonl

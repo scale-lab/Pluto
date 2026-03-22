@@ -27,4 +27,4 @@ source /oscar/data/sreda/mabdelat/MetricTune/pluto/bin/activate
 
 # python core/eval/evaluator.py --model "$1" --p 1
 
-python core/eval/evaluator.py  --model haiku --num_samples 10 --batch_size 1  --alpha 0.5  --upper_bound opt --output_dir ./output-eval-final/alpha_0.5
+python core/eval/evaluator.py  --model haiku --num_samples 10 --batch_size 1  --alpha 0.5  --upper_bound opt --output_dir ./output-eval-final/alpha_0.5 --metrics power 
