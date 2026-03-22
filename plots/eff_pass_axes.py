@@ -8,7 +8,7 @@ def plot_pass_eff_onepanel(
     save_path,
     *,
     k_value=1,
-    figsize=(7, 3.2),
+    figsize=(8, 3.2),
     point_size=90,
     xlim=(0.05, 0.75),
     ylim=(0.05, 0.75),
@@ -179,15 +179,15 @@ def plot_passk_effk_tradeoff(
     noncluster_idx = [i for i, xi in enumerate(x) if xi <= cluster_x_threshold]
 
     noncluster_extra_x = {
-        "Mixtral": -0.02,
+        "Mixtral": -0.03,
         "yang-z/CodeV-QC-7B": 0.0,
-        "GPT-3.5": 0.0,
+        # "GPT-3.5": 0.0,
     }
 
     noncluster_extra_y = {
-        "Mixtral": 0.01,
+        "Mixtral": 0.03,
         "yang-z/CodeV-QC-7B": -0.005,
-        "GPT-3.5": 0.0,
+        # "GPT-3.5": 0.0,
     }
 
     for i in noncluster_idx:
@@ -221,28 +221,34 @@ def plot_passk_effk_tradeoff(
 
         # extra per-model vertical adjustments
         extra_y = {
-            "GPT-4o-mini": 0.08,
-            "llama3.3:70b": 0.00,
-            "Qwen2.5-Coder-7B-Instruct": -0.09,
+            "GPT-3.5": 0.0,
+            "GPT-4o-mini": -0.18,
+            "llama3.3:70b": -0.1,
+            "DeepSeek-V3": 0.08,
+            "Sonnet-haiku": -0.09,
+            "Qwen2.5-Coder-7B-Instruct": -0.17,
             "RTLCoder-DeepSeek-V1": 0.16,
-            "VeriThoughts-Instruct-7B": -0.090,
-            "Code Llama 70B": 0.040,
-            "StarCoder2": 0.025,
-            "DeepSeek-Coder-33B": 0.045,
+            "VeriThoughts-Instruct-7B": 0.18,
+            "Code Llama 70B": 0.02,
+            "StarCoder2": -0.2,
+            "DeepSeek-Coder-33B": 0.07,
             "yang-z/CodeV-QC-7B": 0.0,
             "Mixtral": 0.1,
 
         }
         
         extra_x = {
-            "GPT-4o-mini": 0.0,
+            "GPT-3.5": 0.03,
+            "GPT-4o-mini": 0.04,
             "llama3.3:70b": 0.0,
-            "Qwen2.5-Coder-7B-Instruct": 0.08,
+            "DeepSeek-V3": -0.04,
+            "Sonnet-haiku": -0.03,
+            "Qwen2.5-Coder-7B-Instruct": 0.03,
             "RTLCoder-DeepSeek-V1": -0.04,
-            "VeriThoughts-Instruct-7B": 0.01,
-            "Code Llama 70B": 0.0,
-            "StarCoder2": -0.022,
-            "DeepSeek-Coder-33B": -0.012,
+            "VeriThoughts-Instruct-7B": 0.02,
+            "Code Llama 70B": -0.11,
+            "StarCoder2": 0.06,
+            "DeepSeek-Coder-33B": 0.06,
             "yang-z/CodeV-QC-7B": 0.0,
             "Mixtral": 0.0,
         }
@@ -351,6 +357,66 @@ if __name__ == "__main__":
         0.2593,  # Qwen2.5-Coder-7B-Instruct
     ]
 
+
+    models = [
+        "GPT-3.5",
+        "GPT-4o-mini",
+        "llama3.3:70b",
+        "DeepSeek-V3", 
+        "Sonnet-haiku",
+        "llama3.1:8b",
+        # "Mistral 7B",
+        "Mixtral",
+        "StarCoder2",
+        "Code Llama 70B",
+        "DeepSeek-Coder-33B",
+        # "yang-z/CodeV-QC-7B",
+        "RTLCoder-DeepSeek-V1",
+        "VeriThoughts-Instruct-7B",
+        "Qwen2.5-Coder-7B-Instruct",
+    ]
+
+    # pass@1 (from table)
+    pass_scores = [
+        0.2250,
+        0.3824666667,
+        0.3727,
+        0.5867666667,  # DeepSeek-V3
+        0.5925666667,  # Sonnet-haiku
+
+        0.08853333333,
+        
+        # 0.02243333333, # mistral skip 
+
+        0.0704,
+        0.2293333333,
+        0.2112,
+        0.2643666667,
+        # 0.2592,
+        0.2094666667,
+        0.2149666667,
+        0.1965333333,
+    ]
+
+    # eff@1 = average(Area, Delay, Power)
+    eff_scores = [
+        0.1323,  # GPT-3.5  (0.1334+0.1179+0.1456)/3
+        0.21597, # GPT-4o-mini
+        0.23207, # llama3.3:70b
+        0.4023,  # DeepSeek-V3
+        0.3844,  # Sonnet-haiku
+        0.04827, # llama3.1:8b
+        # 0.01777, # Mistral 7B
+        0.04340, # Mixtral
+        0.13537, # StarCoder2
+        0.12800, # Code Llama 70B
+        0.16327, # DeepSeek-Coder-33B
+        # 0.15310, # yang-z/CodeV-QC-7B
+        0.12257, # RTLCoder-DeepSeek-V1
+        0.13233, # VeriThoughts-Instruct-7B
+        0.11620, # Qwen2.5-Coder-7B-Instruct
+    ]
+
     plot_pass_eff_onepanel(
         models,
         pass_scores,
@@ -377,9 +443,9 @@ if __name__ == "__main__":
         k_value=1,
         figsize=(8.8, 3.2),
         point_size=70,
-        xlim=(0.05, 0.75),
-        ylim=(0.05, 0.55),
-        cluster_x_threshold=0.45,
+        xlim=(0.05, 0.6),
+        ylim=(0.0, 0.6),
+        cluster_x_threshold=0.15,
         cluster_label_y_start=0.22,
         cluster_label_y_end=0.42,
     )
