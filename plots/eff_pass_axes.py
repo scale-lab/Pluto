@@ -441,7 +441,7 @@ if __name__ == "__main__":
         eff_scores,
         save_path="pass_eff_tradeoff_k1.png",
         k_value=1,
-        figsize=(8.8, 3.2),
+        figsize=(8.8, 8.2),
         point_size=70,
         xlim=(0.05, 0.6),
         ylim=(0.0, 0.6),
