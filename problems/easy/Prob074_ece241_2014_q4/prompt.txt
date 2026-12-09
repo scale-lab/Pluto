@@ -1,20 +1,16 @@
-I would like you to implement a module with the following
-interface. All input and output ports are one bit unless otherwise
-specified.
+Implement a finite state machine using the provided opt_model interface.
 
- - input  clk
- - input  x
- - output z
+Input and Output Signals
+- clk — Single-bit clock input.
+- x — Single-bit input.
+- z — Single-bit output.
 
-The module should implement a finite state machine with the following
-behavior. Input x goes to three different two-input gates: an XOR, an
-AND, and a OR gate. Each of the three gates is connected to the input of
-a D flip-flop and then the flip-flop outputs all go to a three-input
-NOR gate, whose output is Z. The second input of the XOR is its corresponding
-flip-flop's output, the second input of the AND is its corresponding
-flip-flop's complemented output, and finally the second input of the OR
-is its corresponding flip-flop's complementary output.
+The machine contains three state bits, initially zero. On each rising edge of clk, update all three state bits simultaneously according to the following equations, using their previous values:
 
-Assume that the D flip-flops are initially reset to zero before the
-machine begins. Assume all sequential logic is triggered on the positive
-edge of the clock.
+- A_next = A XOR x
+- B_next = (NOT B) AND x
+- C_next = (NOT C) OR x
+
+The output z is the NOR of the three current state bits.
+
+The initial state is explicitly initialized to zero in the reference implementation. No external reset input is provided.
