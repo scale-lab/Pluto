@@ -1,11 +1,21 @@
-Given a clocked sequence of unsigned values, output the second-largest value seen so far in the sequence. If only one value is seen, then the output (dout) should equal 0. Note that repeated values are treated as separate candidates for being the second largest value.
+Given a clocked sequence of unsigned values, output the second-largest value seen so far in the sequence.
 
-When the reset-low signal (resetn) goes low, all previous values seen in the input sequence should no longer be considered for the calculation of the second largest value, and the output dout should restart from 0 on the next cycle.
+Repeated values are treated as separate candidates. For example, after receiving the values 5 and 5, the second-largest value is 5.
 
-Input and Output Signals
-clk - Clock signal
-resetn - Synchronous reset-low signal
-din - Input data sequence
-dout - Second-largest value seen so far
-Output signals during reset
-dout - 0 when resetn is active
+The parameter DATA_WIDTH specifies the input and output widths and defaults to 32 bits.
+
+Input and Output Signals:
+- clk — Rising-edge clock signal.
+- resetn — Active-low synchronous reset signal.
+- din — Unsigned DATA_WIDTH-bit input value.
+- dout — Unsigned DATA_WIDTH-bit second-largest value.
+
+On each rising edge of clk:
+- If resetn is low, discard all previously received values, ignore din, and set dout to zero.
+- Otherwise, incorporate the current din value into the sequence and update dout to reflect the second-largest value, including the newly sampled input.
+
+When fewer than two values have been received following reset, dout is zero.
+
+Every non-reset rising clock edge supplies a new input value. No input-valid or enable signal is provided.
+
+The output retains its value between rising clock edges.
