@@ -1,16 +1,11 @@
-Design a circuit that counts incrementally for a maximum number of cycles, MAX_CYCLES.   At all cycles, the circuit should determine whether or not the counter value is evenly divisible by parameters FIZZ, BUZZ, or both.  
-
-The counter value should monotonically increase when the reset signal (resetn) is de-asserted. The counter sequence is expected to start from 0 and be MAX_CYCLES long, restarting from 0 when MAX_CYCLES is reached (e.g. for MAX_CYCLES = 100:  0, 1, 2, 3, ..., 99, 0, 1, ...).
-
-As the circuit counts, output fizz should be asserted if the current counter value is evenly divisible by FIZZ.  buzz should output 1 when the current counter value is divisible by BUZZ.  Finally, output fizzbuzz should be 1 when counter is evenly divisible by both FIZZ and BUZZ. 
-
+Design a circuit that counts incrementally for MAX_CYCLES cycles and determines whether the current counter value is evenly divisible by FIZZ, BUZZ, or both.
+Parameters: FIZZ defaults to 3, BUZZ to 5, MAX_CYCLES to 100. FIZZ and BUZZ must be positive integers; MAX_CYCLES must be an integer greater than or equal to 2.
+The counter increments on each rising edge of clk when resetn is deasserted. The sequence starts at 0 and wraps to 0 after MAX_CYCLES-1.
+The counter is internal and not exposed as an output port. The three outputs are combinational functions of the current counter value.
 Input and Output Signals
-clk - Clock signal
-resetn - Synchronous, active low, reset signal
-fizz - Output Fizz
-buzz - Output Buzz
-fizzbuzz - Output FizzBuzz
-Output signals during reset
-fizz - 1
-buzz - 1
-fizzbuzz - 1
+- clk - Clock signal.
+- resetn - Synchronous active-low reset.
+- fizz - Single-bit output asserted when the counter is divisible by FIZZ.
+- buzz - Single-bit output asserted when the counter is divisible by BUZZ.
+- fizzbuzz - Single-bit output asserted when both divisibility conditions hold.
+On a rising edge with resetn low, the counter resets to 0 and all three outputs are asserted.
