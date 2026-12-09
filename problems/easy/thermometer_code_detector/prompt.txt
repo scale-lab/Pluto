@@ -1,7 +1,15 @@
-Thermometer (a.k.a. unary) coding is frequently used in digital systems applications to represent a natural number.  In a thermometer code, a N-bit binary number is represented by a (2 ** N)-bit digital word, which has m zeros followed by (N - m) ones or vice-versa.
+Implement a thermometer code detector supporting both increasing and decreasing thermometer representations.
 
-Implement a thermometer code detector.  The module has two ports, codeIn and isThermemeter.  The former is a DATA_WIDTH-bit unsigned binary word, and the latter is the signal that indicates whether or not the input is a thermometer code.  The circuit must support both types of thermometer representations.  For instance, for an input word that is N-bit long, the detector must detect thermometer representations that use m zeros followed by (N - m) ones or m ones followed by (N - m) zeros.  Output isThermemeter is one when a thermometer word is detected at the input and zero otherwise.
+The parameter DATA_WIDTH specifies the width of the thermometer input word and defaults to 8 bits. DATA_WIDTH must be at least 2.
 
-Input and Output Signals
-codeIn - Thermometer input word
-isThermometer - Output bit that indicates whether or not an input word is a thermometer code
+Input and Output Signals:
+- codeIn — Unsigned DATA_WIDTH-bit input word.
+- isThermometer — Single-bit output indicating whether the input is a thermometer code.
+
+A valid thermometer word consists of a nonempty sequence of zeros followed by a nonempty sequence of ones, or a nonempty sequence of ones followed by a nonempty sequence of zeros.
+
+The output isThermometer is 1 if exactly one transition occurs between adjacent input bits and is 0 otherwise.
+
+All-zero and all-one input words produce an output of zero, consistent with the reference implementation.
+
+The circuit operates combinationally.
