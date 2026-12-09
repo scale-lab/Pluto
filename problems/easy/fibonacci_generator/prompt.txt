@@ -1,20 +1,11 @@
 Design a circuit which generates the Fibonacci sequence starting with 1 and 1 as the first two numbers.
-
-The Fibonacci sequence is a sequence of numbers where each number is the sum of the two previous numbers. More formally this can be expressed as:
-
-F0 = 1
-F1 = 1
-Fn = Fn-1 + Fn-2 for n > 1.
-
-Following the definition of the Fibonacci sequence above we can see that the sequence is 1, 1, 2, 3, 5, 8, 13, etc.
-
-The sequence should be produced when the active low signal (resetn) becomes active. In other words, the sequence should restart from 1 followed by another 1 (the Fibonacci sequence's initial condition) as soon as resetn becomes active.
+F0 = 1; F1 = 1; Fn = Fn-1 + Fn-2 for n > 1.
+The sequence is 1, 1, 2, 3, 5, 8, 13, etc.
+The parameter DATA_WIDTH specifies the output width and defaults to 32 bits. Fibonacci arithmetic wraps modulo 2^DATA_WIDTH.
 
 Input and Output Signals
-clk - Clock signal
-resetn - Synchronous reset-low signal
-out - Current Fibonacci number
-valid — Indicates when out is a new Fibonacci value
-Output signals during reset
-out - 1 when resetn is active (the first 1 of the Fibonacci sequence)
-valid - 0 when resetn is active
+- clk - Rising-edge clock signal.
+- resetn - Synchronous active-low reset signal.
+- out [DATA_WIDTH-1:0] - Current unsigned Fibonacci number.
+- valid - Indicates when out contains a valid Fibonacci value.
+On each rising edge with resetn low, out is set to 1 and valid to 0. On the first rising edge after reset release, out is 1 and valid becomes 1. On subsequent rising edges, out advances to the next Fibonacci number and valid remains asserted until reset.
