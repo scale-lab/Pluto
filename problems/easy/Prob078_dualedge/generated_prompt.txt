@@ -1,0 +1,9 @@
+Implement a hardware module with the following interface. All input and output ports are one bit unless otherwise specified.
+
+- input clk
+- input d
+- output q
+
+The module implements a dual-edge triggered flip-flop that triggers on both the rising and falling edges of the clock signal clk. Since FPGAs do not natively support dual-edge triggered flip-flops and using an always block sensitive to both posedge and negedge of clk is not allowed, the design must emulate this behavior using available FPGA resources.
+
+Note: The output q has an undefined initial value before the first clock edge. There is no reset, initialization, enable, or valid signal provided. Therefore, the state of q is unknown until the first triggering clock edge occurs. This unspecified startup behavior is inherent to the interface and the FPGA fabric emulation approach.
