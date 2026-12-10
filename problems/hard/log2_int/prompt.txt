@@ -1,4 +1,1 @@
-Write a Verilog module to compute the integer logarithm base 2 of x, where x is a signed 16-bit integer, and the output y is a signed 8-bit integer. If the input is smaller than 0, then set the output to 0.
-
-in_0 - Signed 16-bit input representing the value for integer logarithm base 2 computation (operational range: -32,768 to +32,767, with non-positive values handled as special cases)
-out - Signed 8-bit output containing the computed integer logarithm base 2 value (operational range: 0 to 14 for valid positive inputs, 0 for non-positive inputs)
+Implement a combinational integer base-2 logarithm with signed input in_0[15:0] and signed output out[7:0]. If in_0<=0, output zero. Otherwise output floor(log2(in_0)), equivalently the index of its highest asserted bit. Positive inputs produce values 0 through 14. Retain the signed eight-bit output for interface compatibility even though all results are nonnegative.
