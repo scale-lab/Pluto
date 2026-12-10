@@ -1,9 +1,2 @@
-Implement a Verilog module to multiply a 4x4 matrix by a 4x1 vector. The output should be a 4x1 vector. The input and output should be flattened
-
-Input and Output Signals:
-
-clk - Primary system clock signal (positive edge triggered for synchronous operation, frequency-independent design)
-rst - Synchronous reset signal (active high logic, forces deterministic output state initialization)
-matrix_flat - Flattened 4×4 matrix representation as packed vector (16×DATA_WIDTH bits, row-major ordering with signed elements)
-vector_flat - Flattened 4×1 vector representation as packed vector (4×DATA_WIDTH bits, linear ordering with signed elements)
-result_flat - Registered flattened 4×1 result vector as packed output (4×2×DATA_WIDTH bits, extended precision with synchronized timing)
+Implement a 4x4 matrix times 4x1 vector module with positive integer parameter DATA_WIDTH=4. Let D=DATA_WIDTH. Inputs clk, rst, signed packed matrix_flat[16*D-1:0] and vector_flat[4*D-1:0]; registered signed packed output result_flat[8*D-1:0]. Each element is independently interpreted as signed two's-complement. Matrix element (i,j) is matrix_flat[(4*i+j)*D +: D]; vector element j is vector_flat[j*D +: D], for indices 0..3.
+Compute row sum R[i]=sum over j=0..3 of M[i,j]*V[j]. Products have 2*D bits and signed row sums have 2*D+2 bits. Retain the low 2*D bits of each row sum (wraparound, no saturation or rounding) in result_flat[i*2*D +: 2*D]. Row zero occupies the least significant field. On each rising edge of clk, rst=1 clears result_flat to zero; otherwise register the result from the inputs at that edge. No enable, valid or additional handshake is present. Inputs must meet timing; output holds between edges.
