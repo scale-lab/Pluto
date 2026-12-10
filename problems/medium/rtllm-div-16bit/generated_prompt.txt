@@ -1,0 +1,9 @@
+Implement a 16-bit divider module in combinational logic. The dividend is a 16-bit input, and the divisor is an 8-bit input. The division process extracts the higher bits of the dividend matching the bit width of the divisor, compares these bits with the divisor: if the dividend bits are greater, sets the quotient bit to 1; otherwise, sets it to 0, and uses the difference as the remainder. This remainder is concatenated with the next highest remaining bit of the dividend, and the process repeats until all dividend bits are processed.
+
+Input ports:
+    A: 16-bit dividend.
+    B: 8-bit divisor.
+
+Output ports:
+    result: 16-bit quotient.
+    remainder: 8-bit remainder (the remainder is always less than the divisor and fits within 8 bits).
