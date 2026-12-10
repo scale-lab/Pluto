@@ -1,0 +1,32 @@
+Module: Perpetual Calendar
+
+Description:
+This module implements a perpetual calendar counter that tracks hours, minutes, and seconds. The counters start at zero and increment with each clock cycle. Seconds and minutes count from 0 to 59, wrapping back to 0 after reaching 59. Hours count from 0 to 23, wrapping back to 0 after reaching 23.
+
+Inputs:
+- CLK: Clock input signal.
+- RST: Active high asynchronous reset signal.
+
+Outputs:
+- Hours: 6-bit output register representing the current hour value, valid range 0 to 23 inclusive.
+- Mins: 6-bit output register representing the current minute value, valid range 0 to 59 inclusive.
+- Secs: 6-bit output register representing the current second value, valid range 0 to 59 inclusive.
+
+Behavior:
+- On the rising edge of CLK or RST:
+  - If RST is high, Hours, Mins, and Secs are asynchronously reset to 0.
+  - Otherwise, Secs increments by 1 each clock cycle. When Secs reaches 59, it wraps to 0 on the next cycle.
+  - When Secs wraps from 59 to 0, Mins increments by 1. Mins counts from 0 to 59 and wraps to 0 after 59.
+  - When both Mins and Secs wrap from 59 to 0, Hours increments by 1. Hours counts from 0 to 23 and wraps to 0 after 23.
+
+Notes on Hours Output Width and Validity:
+- Although Hours is a 6-bit output (capable of encoding 0 to 63), only values 0 through 23 are valid during normal operation after reset.
+- The internal logic ensures Hours cycles correctly within 0 to 23.
+- The specification does not define behavior for invalid or corrupted Hours states outside this range.
+- The asynchronous reset (RST) ensures recovery to a valid Hours state (0) if corrupted or unknown states occur.
+
+Implementation Details:
+- Three separate always blocks triggered on posedge CLK or posedge RST update Secs, Mins, and Hours respectively.
+- Each always block handles reset and counting logic as described above.
+
+This specification assumes that the 6-bit width for Hours is acceptable and relies on internal logic and reset to maintain valid values. No additional validity or error signaling is provided for invalid Hours encodings.
