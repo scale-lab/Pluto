@@ -11,4 +11,5 @@ Output ports:
     C32: Carry-out output.
 
 Implementation:
-The top module adder_32bit consists of several instances of the 16 bit CLA block you design.
+The top module using the supplied interface consists of several instances of the 16 bit CLA block you design.
+The lower CLA block has carry-in fixed to zero; no external carry-in port exists. C32 is the unsigned carry-out.
