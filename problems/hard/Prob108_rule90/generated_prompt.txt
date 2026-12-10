@@ -1,0 +1,30 @@
+Implement a hardware module with the following interface. All input and output ports are one bit unless otherwise specified.
+
+- input clk
+- input load
+- input [511:0] data
+- output reg [511:0] q
+
+The module implements Rule 90, a one-dimensional cellular automaton with 512 cells represented by q[511:0]. At each positive edge of clk, the module updates q as follows:
+
+- If load is asserted (high), q is synchronously loaded with the input data.
+- Otherwise, each cell in q updates to the XOR of its two neighbors' current states according to Rule 90.
+
+Boundary conditions assume that the cells outside the range (q[-1] and q[512]) are zero (off).
+
+There is no reset or initialization input signal. Therefore, the initial value of q at time zero is undefined until the first load event occurs. The output register q updates synchronously on the positive edge of clk according to the above rules.
+
+Rule 90 truth table for each cell's next state:
+
+  Left | Center | Right | Center's next state
+  -------------------------------------------
+  1    | 1      | 1     | 0
+  1    | 1      | 0     | 1
+  1    | 0      | 1     | 0
+  1    | 0      | 0     | 1
+  0    | 1      | 1     | 1
+  0    | 1      | 0     | 0
+  0    | 0      | 1     | 1
+  0    | 0      | 0     | 0
+
+The module advances the cellular automaton by one time step on each clock cycle when load is not asserted.
