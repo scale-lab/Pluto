@@ -1,0 +1,32 @@
+Design a state machine-based calculator that performs a sequence of multiplication operations on an input data value. The module should execute three consecutive multiplications with different constant values when triggered by a start signal, accumulating results as it progresses through the computation stages. The design should be synchronous and support configurable data width via a parameter with a default value of 16 bits for input and 32 bits for output.
+Input and Output Signals:
+
+clk - Clock signal for synchronous operation
+rst - Active-high synchronous reset signal
+start - Trigger signal to begin the calculation sequence
+data_in - Input data value [DATA_WIDTH-1:0]
+result - Output accumulator containing the computation result [2*DATA_WIDTH-1:0]
+done - Status flag indicating completion of all calculations
+
+Functional Requirements:
+
+The module must implement a state machine with at least IDLE, CALC1, CALC2, CALC3, and DONE states
+When start is asserted in IDLE state, begin the calculation sequence:
+
+CALC1: Multiply the input data by constant 5 (0x0005) and store in result
+CALC2: Multiply the input data by constant 10 (0x000A) and add to the previous result
+CALC3: Multiply the input data by constant 15 (0x000F) and add to the previous result
+
+
+The done signal should be asserted when all calculations are complete
+The module should return to IDLE state after completion, ready for the next calculation
+When reset is asserted, clear the result and return to IDLE state
+Results should be accumulated/updated on each clock cycle as the FSM progresses
+
+Example Computation Flow:
+For an input value of 100 (0x64):
+
+CALC1: result = 100 × 5 = 500
+CALC2: result = 500 + (100 × 10) = 500 + 1000 = 1500
+CALC3: result = 1500 + (100 × 15) = 1500 + 1500 = 3000
+DONE: done = 1, final result = 3000
