@@ -6,4 +6,4 @@ Input and Output Signals
 - gray [DATA_WIDTH-1:0] - Unsigned input Gray code value.
 - bin [DATA_WIDTH-1:0] - Unsigned binary index.
 The circuit operates combinationally without a clock, reset, or internal storage.
-In four-state simulation of the reference implementation, unknown or high-impedance input bits propagate through the corresponding XOR operations.
+In four-state simulation, unknown or high-impedance input bits propagate through the corresponding XOR operations.
