@@ -10,4 +10,4 @@ Input and Output Signals:
 
 The output represents the lower 2*W bits of the mathematical result. Arithmetic overflow is handled by truncation modulo 2^(2*W), without saturation or overflow indication.
 
-In the unoptimized reference implementation, y is updated on each rising edge of clk using the sampled operands. When resetn is sampled low, y is set to zero.
+On each rising edge of clk, y is set to zero if resetn is low. Otherwise, y is updated using the input operands sampled on that edge.
