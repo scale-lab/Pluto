@@ -5,4 +5,4 @@ Input and Output Signals
 - onehot - Single-bit output that is 1 if exactly one input bit is set to 1, and 0 otherwise.
 For binary-valued inputs, an all-zero input or an input containing two or more set bits produces 0.
 The circuit operates combinationally without a clock, reset, or internal storage.
-In four-state simulation of the unoptimized reference implementation, an input containing unknown (X) or high-impedance (Z) bits produces an unknown output.
+In four-state simulation, the output is unspecified for inputs containing unknown (X) or high-impedance (Z) bits.
