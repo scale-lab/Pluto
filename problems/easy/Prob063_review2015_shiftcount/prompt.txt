@@ -1,19 +1,17 @@
-Implement a module using the provided interface:
+Implement a module with the following interface. All input and output ports are one bit unless otherwise specified.
 
-- clk — Single-bit clock input.
-- shift_ena — Single-bit shift enable.
-- count_ena — Single-bit count enable.
-- data — Single-bit serial data input.
-- q — 4-bit unsigned output.
+- input clk
+- input shift_ena
+- input count_ena
+- input data
+- output q (4 bits)
 
-The module implements a four-bit shift register that also acts as a down counter. All sequential operations occur on rising edges of clk.
+The module should implement a four-bit shift register that also acts as a down counter. All sequential operations occur on the rising edge of clk.
 
 When shift_ena is high, shift the stored value toward the most significant bit and insert data into the least significant bit. Serial data is supplied most-significant-bit first.
 
-When shift_ena is low and count_ena is high, decrement the stored value by one using four-bit arithmetic.
+When shift_ena is low and count_ena is high, decrement the stored value by one using four-bit unsigned arithmetic.
 
-When both enables are low, retain the stored value.
+When both enables are low, retain the stored value. If both enables are high, shifting takes priority.
 
-The system does not use both enables simultaneously. The reference implementation gives shifting priority if both are asserted.
-
-No reset input or deterministic initial value is provided. The initial state can be established by shifting in four known bits.
+No reset or initial register value is required. Four consecutive enabled shift operations with known input bits establish a known register state.
