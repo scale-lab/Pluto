@@ -2,7 +2,7 @@ Design a simple combinational Arithmetic Logic Unit (ALU) which performs a set o
 
 The ALU is an important part of many modern computing systems. Conventional ALUs receive two operands from an external control unit, as well as an opcode which determines the type of calculation to perform. For this question, we've simplified the behavior such that the ALU produces all outputs at once.
 
-Implement the ALU in SystemVerilog using the opt_model interface provided in header.v. DATA_WIDTH defaults to 32 and defines the width of both inputs and all six outputs. All ports are unsigned four-state vectors with range [DATA_WIDTH-1:0]; outputs are declared as logic.
+Implement the ALU in SystemVerilog using a module named opt_model. DATA_WIDTH defaults to 32 and defines the width of both inputs and all six outputs. All ports are unsigned four-state vectors with range [DATA_WIDTH-1:0]; outputs are declared as logic.
 
 Input and Output Signals
 a - First operand input
