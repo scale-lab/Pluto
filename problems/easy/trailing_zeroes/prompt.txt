@@ -3,15 +3,17 @@ Find the number of consecutive trailing zero bits in the binary representation o
 The parameter DATA_WIDTH specifies the input width and defaults to 32 bits. DATA_WIDTH is a positive integer.
 
 Input and Output Signals:
-- din [DATA_WIDTH-1:0] — Unsigned binary input vector.
-- dout [$clog2(DATA_WIDTH):0] — Unsigned binary count of consecutive trailing zero bits.
+- din — Unsigned binary input vector of DATA_WIDTH bits.
+- dout — Unsigned binary count of consecutive trailing zero bits.
 
-The output width is $clog2(DATA_WIDTH) + 1 bits, as defined by the supplied module interface.
+The output width is the base-2 logarithm of DATA_WIDTH, rounded up to the nearest integer, plus one bit.
 
-Count consecutive zero bits starting from din[0] and proceeding toward the most significant bit until a set bit is encountered.
+Count consecutive zero bits starting from the least significant bit and proceeding toward the most significant bit until a set bit is encountered.
 
-If din[0] is 1, dout is zero. If all input bits are zero, dout equals DATA_WIDTH. Otherwise, dout equals the index of the least significant set bit.
+If the least significant bit is 1, dout is zero. If all input bits are zero, dout equals DATA_WIDTH. Otherwise, dout equals the index of the least significant set bit, with indexing starting at zero.
+
+Unused upper output bits are zero.
 
 The circuit operates combinationally, without a clock, reset, or enable signal.
 
-The functional requirements apply to binary-valued inputs. No common deterministic behavior for unknown or high-impedance input bits is required across implementations.
+The output is unspecified for inputs containing unknown (X) or high-impedance (Z) bits.
