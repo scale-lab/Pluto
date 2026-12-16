@@ -1,1 +1,22 @@
-Design a pipelined accumulator summing nonoverlapping groups of four unsigned 8-bit samples. Inputs clk, rst (single bit), x[7:0]; output out[15:0] unsigned registered. Asynchronous active-high rst clears accumulation, sample count and out. Each rising clk edge outside reset samples x. On every fourth such edge out becomes the sum of that group, including the current sample, and a new group begins on the next edge. Between group completions out holds its previous value. No valid or handshake port is provided.
+Design an accumulator that sums a stream of unsigned 8-bit inputs over groups of four clock cycles.
+
+Input and Output Signals:
+
+clk - Rising-edge clock signal.
+rst - Asynchronous active-high reset signal.
+x - Unsigned 8-bit input sample, ranging from 0 to 255.
+out - Registered unsigned 16-bit output representing the sum of four input samples.
+
+Operation:
+
+When rst is asserted, discard any incomplete accumulation and set out to zero.
+
+On each rising edge of clk while rst is low, sample x. Accumulate nonoverlapping groups of four consecutive samples.
+
+On every fourth sampling edge, update out with the sum of the four samples, including the current sample. Begin a new accumulation group on the following rising edge.
+
+Between completed groups, out retains its previous value. Following reset, out remains zero until the first group is completed.
+
+The accumulated result ranges from 0 to 1020. The upper six output bits are zero for binary-valued input samples.
+
+Every rising clock edge outside reset supplies a valid input sample. No input-valid, output-valid, enable, or handshake signals are provided. Stalls and backpressure are not supported.
