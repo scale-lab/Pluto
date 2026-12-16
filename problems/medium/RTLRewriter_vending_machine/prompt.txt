@@ -1,13 +1,57 @@
-Design a vending machine discount circuit using the supplied interface. Parameters DATA_WIDTH=64 and K=16 define the unsigned discountA, discountB, discountC, discountD and total_discount widths as K*DATA_WIDTH bits. clk, reset, condition, sel and sell_signal are single-bit signals. Reset is asynchronous active-high and sets the state to S0; otherwise state updates on rising clk edges. total_discount is combinational: sel=1 selects discountA+discountB, sel=0 selects discountC+discountD, retaining the low K*DATA_WIDTH bits. sell_signal is combinational from current state. State table (state: next when condition=0, next when condition=1, sell_signal):
-S0: S1,S2,1
-S1: S3,S5,1
-S2: S5,S4,0
-S3: S1,S6,1
-S4: S5,S2,0
-S5: S4,S3,0
-S6: S5,S6,0
-S7: S9,S4,0
-S8: S10,S6,1
-S9: S2,S0,0
-S10: S0,S5,1
-Other states: S0,S0,0. Reset does not gate the discount calculation.
+Design a Circuit for a Vending Machine
+
+This circuit simulates the operation of a vending machine. The machine processes discounts based on the selection signal sel and uses a finite state machine to control the sale signal based on the condition input.
+
+The circuit models discount calculation and sale indication only. It does not model payment processing, credit storage, or product dispensing.
+
+Parameters
+
+DATA_WIDTH defaults to 64.
+K defaults to 16.
+DATA_WIDTH and K are positive integers.
+The discount input and output widths are K multiplied by DATA_WIDTH bits.
+
+Input and Output Signals
+
+clk - Rising-edge clock signal.
+reset - Asynchronous active-high reset signal.
+condition - Single-bit control signal determining state transitions.
+sel - Single-bit selection signal determining which discounts to sum.
+discountA, discountB, discountC, discountD - Unsigned discount input values.
+total_discount - Unsigned calculated discount output.
+sell_signal - Single-bit signal indicating whether a sale should occur.
+
+Each discount is interpreted as a single unsigned binary integer.
+
+State Machine Behavior
+
+Reset asynchronously sets the state to S0. Otherwise, the condition input is sampled and the state updates on each rising edge of clk according to the following table.
+
+Current State | condition=0 | condition=1 | sell_signal
+S0            | S1          | S2          | 1
+S1            | S3          | S5          | 1
+S2            | S5          | S4          | 0
+S3            | S1          | S6          | 1
+S4            | S5          | S2          | 0
+S5            | S4          | S3          | 0
+S6            | S5          | S6          | 0
+S7            | S9          | S4          | 0
+S8            | S10         | S6          | 1
+S9            | S2          | S0          | 0
+S10           | S0          | S5          | 1
+Other         | S0          | S0          | 0
+
+The sell_signal output is combinational and depends on the current state. While reset is asserted, the state is S0 and sell_signal is 1.
+
+The sale indication is level-sensitive rather than a transaction pulse.
+
+Discount Calculation
+
+When sel is 1, total_discount equals discountA + discountB.
+When sel is 0, total_discount equals discountC + discountD.
+
+The output retains the least significant K multiplied by DATA_WIDTH bits of the sum. Overflow is handled by truncation rather than saturation.
+
+The discount calculation operates combinationally and independently of the state machine, condition, and reset signals.
+
+Functional requirements apply to binary-valued inputs. Behavior for inputs containing unknown (X) or high-impedance (Z) bits is unspecified.
