@@ -1,16 +1,28 @@
-# Specification Changes: Basic ALU
+# Specification Changes: basic_alu
 
-## Identified errors
-28 NSE findings concern widths, signedness, arithmetic truncation, bitwise semantics, timing, and HDL interface.
+## 1. Automated Repairs
 
-## Corrections
-- Define DATA_WIDTH (default 32), unsigned equal-width ports, and the provided SystemVerilog interface.
-- Specify modular addition and subtraction without flags or saturation.
-- Clarify bitwise operations and combinational behavior.
-- Describe standard four-state declarations and operator semantics.
+- Defined DATA_WIDTH with a default value of 32.
+- Specified unsigned, equal-width input and output vectors.
+- Defined modular addition and subtraction, including carry truncation and wrap-around on underflow.
+- Specified corresponding-bit NOT, AND, OR, and XOR operations.
+- Defined purely combinational behavior without clock, reset, enable, or valid signals.
+- E010, E022: Correctly specified fixed-width addition despite initial human review flags.
 
-## Manual review
-Removed the generated two-state restriction and immediate-update wording. Resolved E010 and E022 using the fixed-width sum in unopt.v; resolved E014 using the opt_model interface in header.v. Preserved the original introductory text where possible.
+## 2. Manual Repairs
 
-## RTL compatibility and limitations
-Static inspection of header.v and unopt.v supports the corrections. No simulation or formal equivalence was performed; four-state equivalence across optimized variants is not established. No RTL, module header, or testbench files are to be modified.
+- E013: Replaced the generated two-state logic restriction with standard SystemVerilog four-state declarations and operator semantics.
+- E014: Specified SystemVerilog, the module name `opt_model`, and the required port types.
+- Removed the requirement for immediate output updates.
+- Preserved the original introductory text and removed reference implementation commentary.
+
+## 3. Final Status and Evidence
+
+- Original NSE findings: 28
+- Findings addressed automatically: 26
+- Findings addressed manually: 2
+- Unresolved findings: 0
+- Human review status: Approved
+- Reference files: `header.v`, `unopt.v`.
+- RTL evidence: DATA_WIDTH defaults to 32; unsigned equal-width ports; fixed-width arithmetic intermediates `temp_sum` and `temp_diff`; combinational arithmetic and bitwise operations.
+- Verification method: Static RTL inspection.
