@@ -1,4 +1,4 @@
-Given a clocked sequence of unsigned values, output the second-largest value seen so far in the sequence.
+Given a clocked sequence of unsigned values, output the second-largest value seen so far in the sequence. If fewer than two input values have been sampled since reset, the output is zero.
 
 Repeated values are treated as separate candidates. For example, after receiving the values 5 and 5, the second-largest value is 5.
 
@@ -14,8 +14,8 @@ On each rising edge of clk:
 - If resetn is low, discard all previously received values, ignore din, and set dout to zero.
 - Otherwise, incorporate the current din value into the sequence and update dout to reflect the second-largest value, including the newly sampled input.
 
-When fewer than two values have been received following reset, dout is zero.
-
 Every non-reset rising clock edge supplies a new input value. No input-valid or enable signal is provided.
 
 The output retains its value between rising clock edges.
+
+Input values are assumed to contain only binary logic values when sampled. The output is unspecified before the first rising clock edge at which resetn is low.
