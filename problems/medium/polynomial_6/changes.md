@@ -1,44 +1,28 @@
-# polynomial_6
+# Specification Changes: polynomial_6
 
-Approved by user. Static review of original prompt and reference RTL.
+## 1. Automated Repairs
 
-No simulation or equivalence verification performed.
+- E001, E003, E004: Attempted to prevent arithmetic overflow by increasing the output width, which conflicts with the existing RTL interface.
+- E002, E005, E008: Attempted to correct arithmetic precision and sign-extension requirements.
+- E006, E007, E009: Attempted to define intermediate arithmetic widths and overflow prevention.
+- The proposed output width change was incompatible with the existing hardware interface.
 
-```diff
---- original
-+++ proposed
-@@ -1,32 +1 @@
--Design a purely combinational Verilog module that evaluates the quadratic polynomial
--
--y = a2 * x^2 + a1 * x + a0
--
--using signed two’s-complement arithmetic.
--
--Parameters
--
--W (integer, default 16): data bit-width for x, a2, a1, a0.
--
--
--Inputs and Outputs Signals
--x : logic signed [W-1:0] — polynomial variable (two’s-complement).
--a2 : logic signed [W-1:0] — quadratic coefficient.
--a1 : logic signed [W-1:0] — linear coefficient.
--a0 : logic signed [W-1:0] — constant term.
--
--y : logic signed [2*W:0] — result of y = a2 * x^2 + a1 * x + a0 wide enough to preserve sign and accommodate two multiplies and additions under normal two’s-complement width rules
--
--Functional requirements
--
--For any inputs x, a2, a1, a0, the output y must equal 
--y = a2 * x^2 + a1 * x + a0
--after normal combinational propagation delay.
--
--The design is stateless: no clock, no reset, no internal registers required by the spec.
--
--Numerical/width rules
--
--All operations are signed.
--
--Intermediate products and sums must be sign-extended so that the final y fits in 2W+1 bits (e.g., x*x has width 2W, products with coefficients are extended accordingly, and additions preserve sign).+Design a purely combinational signed two's-complement quadratic polynomial evaluator y=a2*x*x+a1*x+a0. Parameter W=16. Inputs x,a2,a1,a0 are signed [W-1:0]; y is signed [2*W:0]. Return the low 2*W+1 bits of the mathematical polynomial, interpreted as signed two's complement. Overflow wraps rather than saturates; no overflow flag. No clock or reset. Algebraically equivalent implementations are permitted.
+## 2. Manual Repairs
 
-```
+- E001, E003, E004: Preserved the existing 2*W+1-bit output width and defined truncation to the least significant output bits.
+- E002, E005, E008: Removed incorrect claims that sign extension prevents arithmetic overflow and explicitly defined wraparound behavior.
+- E006, E007, E009: Defined the required mathematical result without prescribing intermediate arithmetic widths.
+- Permitted algebraically equivalent polynomial evaluation methods.
+- Preserved the existing signed input and output representations and combinational operation.
+- Reformatted the specification for readability without changing functional requirements.
+
+## 3. Final Status and Evidence
+
+- Original NSE findings: 9
+- Findings addressed automatically: 0
+- Findings addressed manually: 9
+- Unresolved findings: 0
+- Human review status: Approved
+- Reference files: `header.v`, `unopt.v`, `opt_area.v`, `opt_delay.v`, `opt_power.v`.
+- RTL evidence: Signed W-bit inputs; signed 2*W+1-bit output; combinational quadratic polynomial evaluation; truncation to the existing output width; direct and algebraically equivalent evaluation methods.
+- Verification method: Static RTL inspection.

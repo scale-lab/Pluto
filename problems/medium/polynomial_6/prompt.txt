@@ -1,1 +1,22 @@
-Design a purely combinational signed two's-complement quadratic polynomial evaluator y=a2*x*x+a1*x+a0. Parameter W=16. Inputs x,a2,a1,a0 are signed [W-1:0]; y is signed [2*W:0]. Return the low 2*W+1 bits of the mathematical polynomial, interpreted as signed two's complement. Overflow wraps rather than saturates; no overflow flag. No clock or reset. Algebraically equivalent implementations are permitted.
+Design a purely combinational signed two's-complement quadratic polynomial evaluator:
+
+y = a2*x*x + a1*x + a0
+
+Parameter:
+
+W - Input bit width, default value 16.
+
+Input and Output Signals:
+
+x, a2, a1, a0 - Signed [W-1:0] inputs.
+y - Signed [2*W:0] output.
+
+Operation:
+
+Return the low 2*W+1 bits of the mathematical polynomial, interpreted as signed two's complement.
+
+Overflow wraps rather than saturates. No overflow flag is provided.
+
+The module operates combinationally without clock or reset signals.
+
+Algebraically equivalent implementations are permitted.
