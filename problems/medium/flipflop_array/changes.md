@@ -1,39 +1,31 @@
-# flipflop_array
+# Specification Changes: flipflop_array
 
-Approved by user. Static review of original prompt and reference RTL.
+## 1. Automated Repairs
 
-No simulation or equivalence verification performed.
+- E001: Defined synchronous read operation and registered output timing.
+- E002, E009: Defined synchronous active-low reset, reset priority, and initialization of stored data and outputs.
+- E003, E007, E010: Clarified error behavior and zero-valued reads from unwritten entries.
+- E004, E008: Corrected spelling and specified SystemVerilog as the implementation language.
+- E005: Clarified that separate validity bits are unnecessary because unwritten entries return zero following reset.
+- E006: Defined write suppression when read and write requests are asserted simultaneously.
+- Omitted explicit dout and error values during successful write operations.
 
-```diff
---- original
-+++ proposed
-@@ -1,26 +1 @@
--Design a simple 1-read/write (1RW) register file (RF) by using a multidimentional array of flip-flops in Verilog.
--
--The RF should have 8 entries with each entry being an 8-bit digital word. 
--
--The input word din is written to one of the 8 entries of the RF by using the 3-bit port addr and asserting signal wr.  
--
--An entry is retrieved from the RF by selecting the address and asserting the rd signal.  
--
--If one tries to read from an address that has never been written to, then dout and error should both output zero.
--
--This is a simple RF so it should support only one operation per clock cycle, either a read or write. 
--
--If both rd and wr ports are set to logic level high in a cycle, then error is asserted, and dout is set to zero in order to indicate the operation has failed.
--
--Input and Output Signals
--din - Input data port
--addr - Address input to the flip-flop array
--wr - Write-enable input signal
--rd - Read-enable input signal
--clk - Clock signal
--resetn - Synchronous, active-low, reset signal
--dout - Output data port
--error - Error signal - Invalid operation
--Output signals during reset
--dout - 0
--error - 0
-+Design an eight-entry, eight-bit 1RW register file. Inputs din[7:0], addr[2:0], wr, rd, clk, resetn; outputs dout[7:0], error. All operations and outputs update on rising clk edges. Synchronous active-low reset clears all entries and both outputs. Otherwise (wr,rd)=00: hold memory, clear outputs; 10: write din at addr, clear outputs; 01: read addressed entry into dout, clear error; 11: hold memory, set dout=0 and error=1. Entries not written since reset read as zero without error. Outputs hold between edges.
+## 2. Manual Repairs
 
-```
+- Restored the requirement that dout and error are cleared during successful write operations.
+- Explicitly defined output and storage behavior for all four combinations of read and write enables.
+- Clarified that unwritten entries and entries containing a written zero are not distinguished.
+- Specified output retention between rising clock edges.
+- Preserved the SystemVerilog language requirement.
+- Reorganized the specification for readability without prescribing internal storage architecture.
+
+## 3. Final Status and Evidence
+
+- Original NSE findings: 10
+- Findings addressed automatically: 10
+- Findings addressed manually: 0
+- Unresolved findings: 0
+- Human review status: Approved
+- Reference files: `header.v`, `unopt.v`.
+- RTL evidence: Eight 8-bit storage entries; synchronous active-low reset; registered read and write operations; zero initialization of all entries; write suppression and error assertion during simultaneous read and write requests; output clearing during idle and successful write operations.
+- Verification method: Static RTL inspection.

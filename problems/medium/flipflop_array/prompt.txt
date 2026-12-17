@@ -1,1 +1,35 @@
-Design an eight-entry, eight-bit 1RW register file. Inputs din[7:0], addr[2:0], wr, rd, clk, resetn; outputs dout[7:0], error. All operations and outputs update on rising clk edges. Synchronous active-low reset clears all entries and both outputs. Otherwise (wr,rd)=00: hold memory, clear outputs; 10: write din at addr, clear outputs; 01: read addressed entry into dout, clear error; 11: hold memory, set dout=0 and error=1. Entries not written since reset read as zero without error. Outputs hold between edges.
+Design a simple single-port read/write (1RW) register file in SystemVerilog.
+
+The register file contains eight entries, each storing an 8-bit digital word. It supports at most one read or write operation per clock cycle.
+
+Input and Output Signals:
+
+din - 8-bit input data.
+addr - 3-bit address selecting one of the eight entries.
+wr - Single-bit active-high write-enable signal.
+rd - Single-bit active-high read-enable signal.
+clk - Rising-edge clock signal.
+resetn - Synchronous active-low reset signal.
+dout - Registered 8-bit output data.
+error - Single-bit registered error signal.
+
+Operation:
+
+All read and write operations and output updates occur on rising edges of clk.
+
+When resetn is high:
+
+- wr = 0, rd = 0: Retain all stored data and set dout and error to zero.
+- wr = 1, rd = 0: Write din to the entry selected by addr and set dout and error to zero.
+- wr = 0, rd = 1: Read the entry selected by addr into dout and set error to zero. Retain all stored data.
+- wr = 1, rd = 1: Retain all stored data, set dout to zero, and assert error.
+
+Reset Behavior:
+
+On every rising edge of clk while resetn is low, clear all eight storage entries, dout, and error to zero. Reset takes priority over read and write operations.
+
+Reading an entry that has not been written since reset returns zero without asserting error.
+
+Unwritten entries and entries containing a written zero are not distinguished.
+
+Both outputs retain their values between rising clock edges.
