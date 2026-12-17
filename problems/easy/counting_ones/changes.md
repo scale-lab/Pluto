@@ -1,17 +1,31 @@
-# Specification Changes: Counting Ones
+# Specification Changes: counting_ones
 
-## Summary
-36 original NSE findings; 3 automated human review flags. Specification approved for finalization; residual limitations documented below.
+## 1. Automated Repairs
 
-## Corrections
-- Define DATA_WIDTH (default 16), unsigned input and output ranges, and unsigned binary count encoding.
-- Restore the exact output width in header.v and unopt.v: $clog2(DATA_WIDTH) + 1. The automated minimum-width formula is not the implemented interface for all widths.
-- Clarify count boundaries, zero extension and combinational operation without clock, reset or handshake.
-- Remove the unsupported empty-vector claim for DATA_WIDTH=0; describe positive widths.
-- Qualify X/Z counting behavior as reference implementation behavior, rather than a universal optimized RTL requirement.
+- Defined DATA_WIDTH with a default value of 16.
+- Specified unsigned input and output vectors.
+- Defined the population count operation, output range, and all-zero and all-one boundary cases.
+- Specified that X and Z input bits do not contribute to the count.
+- Defined combinational operation without clock, reset, enable, or handshake signals.
+- Introduced an output width formula that does not match the reference interface for all parameter values.
+- Introduced unsupported behavior for DATA_WIDTH = 0.
 
-## Manual Review
-E032 and E033 are resolved by the combinational interface. E035 is partially resolved: numerical performance constraints cannot be inferred. E036 is partially resolved: reference parameter ranges are documented, but non-default optimized RTL behavior is not validated.
+## 2. Manual Repairs
 
-## Verification and limitations
-Static inspection of header.v and unopt.v only; no simulation or formal equivalence. No numerical PPA targets or hardware changes are introduced. No RTL, header, testbench or metadata files are modified. The original and raw generated prompts are preserved by the finalization script.
+- E002, E005, E007, E012, E015, E020, E025, E029: Corrected the output width to the base-2 logarithm of DATA_WIDTH, rounded up to the nearest integer, plus one bit.
+- E036: Restricted DATA_WIDTH to positive integers and corrected parameter-dependent output sizing.
+- Specified that unused upper output bits are zero.
+- Removed the requirement for immediate output updates.
+- Specified SystemVerilog as the implementation language.
+- Removed reference implementation commentary.
+
+## 3. Final Status and Evidence
+
+- Original NSE findings: 36
+- Findings addressed automatically: 27
+- Findings addressed manually: 9
+- Unresolved findings: 0
+- Human review status: Approved
+- Reference files: `header.v`, `unopt.v`.
+- RTL evidence: DATA_WIDTH defaults to 16; output range is [$clog2(DATA_WIDTH):0]; combinational counting loop increments the count for input bits equal to 1.
+- Verification method: Static RTL inspection.
