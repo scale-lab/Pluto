@@ -1,1 +1,47 @@
-Design a Verilog elevator controller with single-bit clk, reset, up_request, down_request and state[1:0]. Output encodings are IDLE=00, MOVING_UP=01, MOVING_DOWN=10. The existing three-bit state parameters IDLE=001, MOVING_UP=010, MOVING_DOWN=100 are retained. Active-high asynchronous reset enters IDLE. On rising clk edges in IDLE, enter MOVING_UP if up_request is high, otherwise MOVING_DOWN if down_request is high, otherwise remain IDLE. In MOVING_UP remain there while up_request is high, otherwise enter IDLE. In MOVING_DOWN remain there while down_request is high, otherwise enter IDLE. No direct reversal or separate floor/stop input is provided.
+Design a Verilog module for a simple elevator controller FSM with states IDLE, MOVING_UP, and MOVING_DOWN. The controller models directional movement commands based on the input signals up_request and down_request.
+
+Input and Output Signals:
+
+clk - Rising-edge clock signal.
+reset - Asynchronous active-high reset signal.
+up_request - Single-bit active-high upward movement request.
+down_request - Single-bit active-high downward movement request.
+state - Two-bit current state output.
+
+State Output Encoding:
+
+IDLE        = 00
+MOVING_UP   = 01
+MOVING_DOWN = 10
+
+State Parameters:
+
+Preserve the following three-bit state parameters and their default values:
+
+IDLE        = 001
+MOVING_UP   = 010
+MOVING_DOWN = 100
+
+State Transitions:
+
+When reset is asserted, immediately enter IDLE.
+
+Otherwise, state transitions occur on rising edges of clk.
+
+From IDLE:
+- If up_request is high, enter MOVING_UP.
+- Otherwise, if down_request is high, enter MOVING_DOWN.
+- Otherwise, remain in IDLE.
+
+From MOVING_UP:
+- Remain in MOVING_UP while up_request is high.
+- Return to IDLE when up_request is low.
+
+From MOVING_DOWN:
+- Remain in MOVING_DOWN while down_request is high.
+- Return to IDLE when down_request is low.
+
+Upward requests take priority over downward requests in IDLE.
+Direct transitions between MOVING_UP and MOVING_DOWN are not permitted.
+
+The controller models directional movement commands only. Physical floor detection, movement completion detection, motor control, and safety interlocks are outside its scope.
