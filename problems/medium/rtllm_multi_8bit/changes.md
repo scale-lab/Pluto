@@ -1,32 +1,27 @@
-# rtllm_multi_8bit
+# Specification Changes: rtllm_multi_8bit
 
-Approved by user. Static review of original prompt and reference RTL.
+## 1. Automated Repairs
 
-No simulation or equivalence verification performed.
+- E001: Attempted to define sequential iteration timing and operation completion.
+- E002: Introduced reset, output validity, and result retention requirements.
+- E003: Introduced additional clock and control ports.
+- The proposed sequential operation and additional ports conflict with the existing combinational RTL interface.
 
-```diff
---- original
-+++ proposed
-@@ -1,19 +1 @@
--Please act as a professional Verilog designer.
--
--Implement a module of an 8-bit multiplier based on shifting and adding operations.
--
--    
--Input ports:
--    A [7:0]: First 8-bit input operand (representing a multiplicand).
--    B [7:0]: Second 8-bit input operand (representing a multiplier).
--Output ports:
--    product [15:0]: 16-bit output representing the product of the two 8-bit inputs (A * B).
--
--Implementation:
--Multiplication: The module performs multiplication of A and B using the shift-and-add method.
--- The algorithm iterates through each bit of the multiplier (B). For each bit that is set (1), the multiplicand (A) is added to the product at the corresponding shifted position.
--- The process continues until all bits of the multiplier have been processed.
--
--Shifting: After each addition, the multiplicand is logically shifted left by one bit to prepare for the next addition, simulating the traditional multiplication process.
--
--The final product is stored in the output port, which is 16 bits wide to accommodate the maximum possible product of two 8-bit numbers.
-+Implement an unsigned eight-bit multiplier based on shifting and adding operations. Inputs A[7:0],B[7:0]; output product[15:0]. Compute the sum of A shifted left by i for each set bit B[i], i=0..7, with shifts and accumulation wide enough for the 16-bit result. All iterations are combinational, not clock cycles. No clock, reset, start, busy or valid port is provided.
+## 2. Manual Repairs
 
-```
+- E001: Clarified that shift-and-add iterations represent combinational operations rather than clock cycles.
+- E002: Removed sequential timing, reset, output validity, and result retention requirements.
+- E003: Preserved the existing three-port combinational interface without additional control signals.
+- Explicitly permitted equivalent multiplication implementations.
+- Reformatted the specification for readability.
+
+## 3. Final Status and Evidence
+
+- Original NSE findings: 3
+- Findings addressed automatically: 0
+- Findings addressed manually: 3
+- Unresolved findings: 0
+- Human review status: Approved
+- Reference files: `header.v`, `unopt.v`, `opt_area.v`, `opt_delay.v`, `opt_power.v`.
+- RTL evidence: Unsigned eight-bit operands and a combinational 16-bit product. The unoptimized implementation uses shift-and-add operations, while the optimized implementations use direct multiplication. No clock, reset, or handshake signals exist.
+- Verification method: Static RTL inspection.

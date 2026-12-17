@@ -1,1 +1,23 @@
-Implement an unsigned eight-bit multiplier based on shifting and adding operations. Inputs A[7:0],B[7:0]; output product[15:0]. Compute the sum of A shifted left by i for each set bit B[i], i=0..7, with shifts and accumulation wide enough for the 16-bit result. All iterations are combinational, not clock cycles. No clock, reset, start, busy or valid port is provided.
+Implement an unsigned eight-bit multiplier.
+
+Input Signals:
+
+A - Unsigned 8-bit multiplicand.
+B - Unsigned 8-bit multiplier.
+
+Output Signals:
+
+product - Unsigned 16-bit multiplication result.
+
+Operation:
+
+Compute product = A * B.
+
+The shift-and-add method computes the sum of A shifted
+left by i for each set bit B[i], for i=0 through 7,
+with sufficient arithmetic width for the 16-bit result.
+
+All operations are combinational, not clock cycles.
+Equivalent multiplication implementations are permitted.
+
+No clock, reset, start, busy, or valid port is provided.
