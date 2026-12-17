@@ -1,1 +1,39 @@
-Compute the unsigned dot product of two three-element vectors. Inputs din[7:0], clk, resetn; outputs dout[17:0] unsigned and run (single bit), both registered. On rising clk edges with resetn low, discard partial groups, set dout=0 and run=1. Otherwise sample din on every rising edge, in repeated groups ordered a1,a2,a3,b1,b2,b3. On the sixth edge publish a1*b1+a2*b2+a3*b3 and set run=1. On other non-reset edges run=0 and dout holds its previous value. The first non-reset edge samples a1 and clears run. No additional enable or handshake is provided.
+Implement a module that produces the dot product (scalar product) of two three-element vectors, A = [a1, a2, a3] and B = [b1, b2, b3].
+
+The module receives the vector elements sequentially through a single input port.
+
+Input and Output Signals:
+
+din - Unsigned 8-bit input data.
+clk - Rising-edge clock signal.
+resetn - Synchronous active-low reset signal.
+dout - Registered unsigned 18-bit dot product result.
+run - Single-bit registered status signal.
+
+Operation:
+
+On every rising edge of clk while resetn is high, sample din. Input elements are received in repeated, nonoverlapping groups of six, in the order a1, a2, a3, b1, b2, b3.
+
+On the rising edge that captures the sixth element, update dout with the result:
+
+dout = a1*b1 + a2*b2 + a3*b3
+
+Assert run on that same edge.
+
+The dot product is computed using unsigned arithmetic without overflow or truncation. The result ranges from 0 to 195075.
+
+On all other non-reset rising edges, run is zero and dout retains its previous value.
+
+The first element of the next vector pair is accepted on the rising edge immediately following completion of the previous pair.
+
+Reset Behavior:
+
+On any rising edge of clk with resetn low, discard any incomplete input group, set dout to zero, and set run to one.
+
+The assertion of run during reset indicates reset status rather than completion of a dot product.
+
+The first rising edge with resetn high following reset samples a1 and sets run to zero.
+
+No input-valid, enable, or handshake signals are provided. Every non-reset rising clock edge supplies a new input element.
+
+The functional requirements apply to binary-valued inputs. Behavior for inputs containing unknown (X) or high-impedance (Z) bits is unspecified.
