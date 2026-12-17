@@ -1,1 +1,37 @@
-Implement a 64-bit arithmetic shift register with inputs clk, load, ena, amount[1:0], data[63:0] and output q[63:0]. On a rising edge of clk, load=1 loads data regardless of ena. Otherwise, if ena=1, amount 00 shifts left by 1, 01 shifts left by 8, 10 shifts right by 1, and 11 shifts right by 8. Left shifts insert zeros and discard high bits; right shifts replicate q[63] and discard low bits. If load=0 and ena=0, hold q. There is no reset or guaranteed initial value; a rising edge with load=1 and known data establishes a known state. Controls are assumed binary.
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  load
+ - input  ena
+ - input  amount (2 bits)
+ - input  data (64 bits)
+ - output q (64 bits)
+
+The module should implement a 64-bit arithmetic shift register, with
+synchronous load. The shifter can shift both left and right, and by 1 or
+8 bit positions, selected by "amount." Right shifts are arithmetic.
+
+Signals are defined as below:
+
+  (1) load: Loads shift register with data[63:0] instead of shifting.
+      Active high.
+  (2) ena: Chooses whether to shift. Active high.
+  (3) amount: Chooses which direction and how much to shift.
+      (a) 2'b00: shift left by 1 bit.
+      (b) 2'b01: shift left by 8 bits.
+      (c) 2'b10: shift right by 1 bit.
+      (d) 2'b11: shift right by 8 bits.
+  (4) q: The contents of the shifter.
+
+On each rising edge of clk, load takes priority over ena.
+If neither load nor ena is asserted, q retains its previous value.
+
+Left shifts fill vacated bits with zeros. Arithmetic right shifts
+fill vacated bits with the sign bit q[63].
+
+There is no reset or guaranteed power-up state. A rising clock edge
+with load asserted and known input data establishes a known state.
+
+Control signals are assumed to have binary values.
