@@ -7431,11 +7431,5 @@
       ],
       "processing": []
     }
-  },
-  "sha256": {
-    "original_prompt.txt": "221d878677a66412f1d8f1b8a9578d9d01912c93d741e434f251b1de2b8bf4ea",
-    "generated_prompt.txt": "5a644f87fe95a97827f012b52076896774421fbe07aa968c9f5fa6fc4f2bced2",
-    "prompt.txt": "6f7a342f9d23608fc64f43e0f3ee2a0380ce5433559ecdfeba3b3a67ae3516c6",
-    "changes.md": "9518a0f5885469a46c50d44a885f79e9ae9935f1d74ee00b10d900abd05b1f60"
   }
 }

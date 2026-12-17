@@ -197,11 +197,5 @@
       "human": [],
       "processing": []
     }
-  },
-  "sha256": {
-    "original_prompt.txt": "172ac64e0551d60193d2a80601bda540d7f76e840d28c5bdd45ff1d57218d147",
-    "generated_prompt.txt": "20c187d981801329ec26309afefd889b744a2fab8fa755ccca028a90c8444bd4",
-    "prompt.txt": "6790dacf6b1a10a553368d3deaf5ba5b45fa2bc5ad4325c9bd25ce63a20e48e3",
-    "changes.md": "e59e1cb27b4b3c606b1604db22e2fb892912ab969ac2295526f976660f685cdd"
   }
 }

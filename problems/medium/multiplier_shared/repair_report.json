@@ -124,11 +124,5 @@
       "human": [],
       "processing": []
     }
-  },
-  "sha256": {
-    "original_prompt.txt": "edf032441e4b186cee945e350c981b8f8650a464262d84a7853f0e565db7e211",
-    "generated_prompt.txt": "7a22012376d4db235a64a99cf32c57a56d18e42c6849a66051c617ff7a7ea9f1",
-    "prompt.txt": "cda8c90c1267fe8ed140aede4981d3bed51dd0dd97813fc0a627cff3e975348e",
-    "changes.md": "4d016cd73f20beb36a2c829c213f209c801070cc64cbb7445e660cda29302d8f"
   }
 }

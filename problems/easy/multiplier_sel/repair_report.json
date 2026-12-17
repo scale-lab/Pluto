@@ -402,11 +402,5 @@
       "processing": []
     }
   },
-  "rtl_modified": false,
-  "sha256": {
-    "original_prompt.txt": "b8113ee3f9bbfc9ef6f6bc4dcf508705b9b911320662099ca403fa6413fef4ee",
-    "generated_prompt.txt": "04e843b65ee3e1695712e4d30498aaea3e1a0432cfbf5469dffcb0b94f08d425",
-    "prompt.txt": "03768697db52e9d24dc55fe362f55c5aa056312699face481d8738c1665dacbd",
-    "changes.md": "434edd4b4adc62263a5147f69dbceedb0a73177cd756d4278f4e3db76ec9215a"
-  }
+  "rtl_modified": false
 }

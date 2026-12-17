@@ -2474,11 +2474,5 @@
       "processing": []
     }
   },
-  "rtl_modified": false,
-  "sha256": {
-    "original_prompt.txt": "40064b8a3645cfa3b91fc2fa2c14bca4350f122073cf8ee526ffdca67a80c28f",
-    "generated_prompt.txt": "483c7fb95453067f3a8967eda7a0d0eabf21ea63c0f37c1fa0de179376b61a09",
-    "prompt.txt": "c6d834493d4acd2ba77b536d75b69289c5911b34cad9dc89d1edc595bc00e944",
-    "changes.md": "d16455d683afe0d7546951d1d83d908f7e907517855d9934cb5e4383dbfdc552"
-  }
+  "rtl_modified": false
 }

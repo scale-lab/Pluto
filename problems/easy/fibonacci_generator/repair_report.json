@@ -183,11 +183,5 @@
       "processing": []
     }
   },
-  "rtl_modified": false,
-  "sha256": {
-    "original_prompt.txt": "ecc5b700cc8339f29a1a193084f55d31d0c89bdab428d3d7792c784e1c117cd0",
-    "generated_prompt.txt": "146973b536e90fcd62efb78cb4ef8052b1acc7e9cd30147aac605a2a9d6945ee",
-    "prompt.txt": "89a4c5e2479fa4e85bc5b8f4db50d5dac7a529b9845b7d936a881f570c5b54d5",
-    "changes.md": "94f89c0bfcbc9eb382ac452900e3b048344613d53cf806efbdf7c99ef473eb9f"
-  }
+  "rtl_modified": false
 }

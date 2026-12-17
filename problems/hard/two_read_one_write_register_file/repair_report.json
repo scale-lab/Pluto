@@ -6721,11 +6721,5 @@
       "human": [],
       "processing": []
     }
-  },
-  "sha256": {
-    "original_prompt.txt": "474114ef44db70b6ef7ad332958b7049f5bbc0dee194261c404bf696ca56cc8c",
-    "generated_prompt.txt": "c5770b8607ab1e8237bc8d266c116d82b098822b3911608878e54d981b11b9f5",
-    "prompt.txt": "0aeb03ff1cb061851f8ac2c8154afce7cc5fd154a13ddda495a1002254b0dddc",
-    "changes.md": "c93c977343b034b967cca98bc643df2658b9421e859dc67b7decc3f42a601f9f"
   }
 }

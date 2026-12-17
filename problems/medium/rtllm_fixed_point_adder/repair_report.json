@@ -5463,11 +5463,5 @@
       ],
       "processing": []
     }
-  },
-  "sha256": {
-    "original_prompt.txt": "5ac9caf82878cb86302e2586e8040491d96084b3629d9e33e204eb3b98637f69",
-    "generated_prompt.txt": "47c869d349bc348e35e93318df5dd32b06c043a191b20a82fcc9b0fdd323d24b",
-    "prompt.txt": "0288b42081c3433d0a9586c551fa9530a1adcc3446e8197c6302c7f6986b5d4c",
-    "changes.md": "0caaba96c6c32647760137d6c36924da7cfb1a221cbccb19d1647df4cf60a747"
   }
 }
