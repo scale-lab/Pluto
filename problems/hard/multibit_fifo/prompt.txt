@@ -1,1 +1,47 @@
-Implement a two-entry write-only FIFO-style history buffer with positive integer parameter DATA_WIDTH=8. Depth is fixed at two. Inputs clk, resetn, wr and din[DATA_WIDTH-1:0]; outputs dout[DATA_WIDTH-1:0], full and empty. Active-low asynchronous reset clears both entries and occupancy. On each rising edge with resetn=1 and wr=1, insert din as newest entry, shift the previous newest entry to the older slot, and increase occupancy up to two. With wr=0, hold state. When full, a write discards the oldest entry and full remains high. Empty is true only at occupancy zero; full is true only at occupancy two. Combinational dout is zero when empty, the sole stored word when occupancy is one, and the older retained word when occupancy is two. Output reflects storage after the write edge without an additional output register, not direct combinational bypass from din. There is no dequeue, read-enable or ready interface; occupancy cannot decrease except on reset.
+Design a multi-bit FIFO-style history buffer with two entries
+of DATA_WIDTH bits each. DATA_WIDTH is a positive integer
+parameter with a default value of 8.
+
+The buffer supports write operations and provides the oldest
+retained word at its output without an additional output
+register.
+
+Input and Output Signals:
+
+clk - Clock signal.
+resetn - Active-low reset signal.
+din - DATA_WIDTH-bit input data.
+wr - Active-high write enable.
+dout - DATA_WIDTH-bit output data.
+full - Full buffer indicator.
+empty - Empty buffer indicator.
+
+Functional Requirements:
+
+On each rising edge of clk, when resetn is high:
+
+- If wr is high, insert din as the newest entry and retain
+  the previous newest entry as the older entry.
+- If wr is low, retain the current state.
+
+There are three occupancy states:
+
+1. Empty: No valid entries. dout = 0, empty = 1, full = 0.
+2. Intermediate: One valid entry. dout reflects that entry,
+   empty = 0, full = 0.
+3. Full: Two valid entries. dout reflects the older entry,
+   empty = 0, full = 1.
+
+Writing to a full buffer is valid and discards the oldest
+entry. The buffer remains full.
+
+The output reflects the stored data combinationally after
+each write edge, without an additional clock cycle of latency.
+
+There is no read-enable, dequeue, or consumer handshake.
+Occupancy cannot decrease except through reset.
+
+Reset takes priority over writes and returns the buffer
+to the empty state. Reset may be synchronous or asynchronous.
+Internal storage need not be cleared if the required empty
+state and output behavior are preserved.
