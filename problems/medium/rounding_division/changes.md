@@ -1,18 +1,32 @@
-# rounding_division
+# Specification Changes: rounding_division
 
-Approved by user. Static review of original prompt and reference RTL.
+## 1. Automated Repairs
 
-Parameter domain inferred from slice expressions; other overrides not validated.
+- E001, E026, E031: Corrected the divisor notation to explicitly represent exponentiation.
+- E003, E004, E008, E011, E012, E017, E025, E033: Defined unsigned integer arithmetic and eliminated ambiguity concerning negative inputs and signed rounding.
+- E005, E009, E035, E038: Defined input and output widths, signedness, and parameterized sizing.
+- E006, E007, E014, E016, E020, E021, E029, E036, E037: Defined unsigned saturation limits and overflow behavior after rounding.
+- E015, E022, E023, E024, E030, E039: Clarified the interface and combinational operation without clock, reset, or handshake signals.
+- E019: Defined the quotient, remainder, and rounding threshold.
+- E040: Explicitly left X/Z input behavior unspecified.
+- Incorrectly included DIV_LOG2=0 in the supported parameter domain.
 
-```diff
---- original
-+++ proposed
-@@ -1,5 +1 @@
--Divide an input number by a power of two and round the result to the nearest integer. The power of two is calculated using 2DIV_LOG2 where DIV_LOG2 is a module parameter. Remainders of 0.5 or greater should be rounded up to the nearest integer. If the output were to overflow, then the result should be saturated instead.
--
--Input and Output Signals
--din - Input number
--dout - Rounded result
-+Divide unsigned din by 2**DIV_LOG2 and round to nearest integer, ties upward, saturating at the maximum unsigned output value. Parameters DIV_LOG2=3, OUT_WIDTH=32, IN_WIDTH=OUT_WIDTH+DIV_LOG2. Inputs din[IN_WIDTH-1:0], output dout[OUT_WIDTH-1:0]. For the supported width relationship IN_WIDTH=OUT_WIDTH+DIV_LOG2, with DIV_LOG2>=1 and OUT_WIDTH>=1, compute q=floor(din/2**DIV_LOG2), add one if din[DIV_LOG2-1] is set, and saturate at 2**OUT_WIDTH-1. Combinational, no clock or reset. Other width relationships are not guaranteed to implement mathematical saturation.
+## 2. Manual Repairs
 
-```
+- E002, E010, E027, E032: Corrected the supported parameter domain to require DIV_LOG2>=1 and OUT_WIDTH>=1, with IN_WIDTH=OUT_WIDTH+DIV_LOG2.
+- E013, E018, E028, E034: Restricted rounding behavior to the supported positive division exponent, consistent with the existing RTL bit-selection expressions.
+- Added the default output width of 32 bits.
+- Removed implementation-specific requirements for intermediate carry detection, allowing equivalent saturation logic.
+- Clarified that other width relationships are not guaranteed to implement mathematical saturation.
+- Reformatted the specification for readability.
+
+## 3. Final Status and Evidence
+
+- Original NSE findings: 40
+- Findings addressed automatically: 32
+- Findings addressed manually: 8
+- Unresolved findings: 0
+- Human review status: Approved
+- Reference files: `header.v`, `unopt.v`, `opt_area.v`, `opt_delay.v`, `opt_power.v`.
+- RTL evidence: Unsigned combinational division by a power of two, rounding using din[DIV_LOG2-1], and saturation at the maximum unsigned output value. The unoptimized implementation detects rounding overflow using an additional carry bit, while all three optimized implementations suppress the rounding increment when the truncated quotient is already at its maximum value.
+- Verification method: Static RTL inspection.

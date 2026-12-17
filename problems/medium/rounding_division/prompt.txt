@@ -1,1 +1,32 @@
-Divide unsigned din by 2**DIV_LOG2 and round to nearest integer, ties upward, saturating at the maximum unsigned output value. Parameters DIV_LOG2=3, OUT_WIDTH=32, IN_WIDTH=OUT_WIDTH+DIV_LOG2. Inputs din[IN_WIDTH-1:0], output dout[OUT_WIDTH-1:0]. For the supported width relationship IN_WIDTH=OUT_WIDTH+DIV_LOG2, with DIV_LOG2>=1 and OUT_WIDTH>=1, compute q=floor(din/2**DIV_LOG2), add one if din[DIV_LOG2-1] is set, and saturate at 2**OUT_WIDTH-1. Combinational, no clock or reset. Other width relationships are not guaranteed to implement mathematical saturation.
+Divide an unsigned input number by 2**DIV_LOG2 and round
+the result to the nearest integer, with ties rounded upward.
+Saturate at the maximum unsigned output value.
+
+Parameters:
+
+DIV_LOG2 - Division exponent, default 3.
+OUT_WIDTH - Output width, default 32.
+IN_WIDTH - Input width, default OUT_WIDTH+DIV_LOG2.
+
+Input and Output Signals:
+
+din - Unsigned IN_WIDTH-bit input.
+dout - Unsigned OUT_WIDTH-bit output.
+
+Operation:
+
+For the supported width relationship
+IN_WIDTH = OUT_WIDTH + DIV_LOG2,
+DIV_LOG2 and OUT_WIDTH must both be at least 1.
+
+Compute the truncated quotient and increment it if
+din[DIV_LOG2-1] is set.
+
+Saturate the rounded result at 2**OUT_WIDTH-1.
+
+The module is purely combinational, with no clock or reset.
+
+Other width relationships are not guaranteed to implement
+mathematical saturation.
+
+Behavior for X and Z input values is unspecified.
