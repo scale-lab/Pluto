@@ -1,1 +1,40 @@
-Implement a combinational fixed-point adder. Parameters Q=15, N=32; inputs a[N-1:0], b[N-1:0], output c[N-1:0]. Sign-magnitude encoding: MSB is sign, remaining N-1 bits unsigned magnitude scaled by 2**(-Q). Let A,B be magnitudes and sa,sb signs. If signs match, output sign sa and magnitude (A+B) modulo 2**(N-1). Otherwise subtract smaller magnitude from larger and use sign of larger operand; equal magnitudes produce positive zero. Same-sign negative zero is preserved, including magnitude wrap to zero. No saturation, overflow flag, rounding or rescaling. Q describes the binary point; it does not change the arithmetic logic.
+Implement a combinational fixed-point adder.
+
+Parameters:
+
+Q - Number of fractional bits, default 15.
+N - Total bit width, default 32.
+
+N must be at least 2, and Q must be between 0 and N-1.
+
+Input and Output Signals:
+
+a, b - N-bit input operands.
+c - N-bit addition result.
+
+Numeric Representation:
+
+Use sign-magnitude encoding. The most significant bit
+is the sign bit, and the remaining N-1 bits represent
+an unsigned magnitude scaled by 2**(-Q).
+
+Operation:
+
+Let A and B be the input magnitudes, and sa and sb
+be their respective sign bits.
+
+- If the signs match, the output sign is sa and the
+  output magnitude is (A+B) modulo 2**(N-1).
+- If the signs differ, subtract the smaller magnitude
+  from the larger and use the sign of the larger operand.
+- Opposite-sign operands with equal magnitudes produce
+  positive zero.
+
+Same-sign negative zero is preserved, including when
+the magnitude wraps to zero.
+
+No saturation, overflow flag, rounding, or rescaling
+is provided.
+
+Q describes the binary point and does not change
+the arithmetic logic.
