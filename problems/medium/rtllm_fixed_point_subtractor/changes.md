@@ -1,46 +1,33 @@
-# rtllm_fixed_point_subtractor
+# Specification Changes: rtllm_fixed_point_subtractor
 
-Approved by user. Static review of original prompt and reference RTL.
+## 1. Automated Repairs
 
-Reference is not conventional subtraction; e.g. positive A=1,B=2 wraps magnitude instead of yielding negative one.
+- E001, E013, E015, E020, E027, E029, E037, E042, E048, E051: Defined sign-magnitude encoding, sign-bit position, and unsigned magnitude fields.
+- E008, E014, E028, E038, E039, E050: Defined parameter constraints and fixed-point format.
+- E003, E018, E032, E040, E055: Replaced separate integer and fractional subtraction with full-magnitude arithmetic.
+- E009, E010, E024, E025, E030, E035, E047, E052, E061: Defined fixed-width magnitude wraparound and absence of saturation or additional precision.
+- E011, E012, E016, E017, E031, E036, E045, E046, E053, E062: Clarified the interface and combinational operation.
+- E006, E049: Defined unsigned magnitude comparisons.
+- Introduced conventional subtraction rules that contradicted the existing RTL and the draft's own implementation summary.
+- Incorrectly required universal positive-zero normalization.
 
-```diff
---- original
-+++ proposed
-@@ -1,33 +1 @@
--Please act as a professional Verilog designer.
--
--Implement a module of a fixed-point subtractor for precise arithmetic operations with fixed precision.
--
--Module name:
--    fixed_point_subtractor
--
--Parameterized values:
--    Q: Represents the number of fractional bits in the fixed-point representation.
--    N: Represents the total number of bits (both integer and fractional) used for inputs and outputs.
--
--Input ports:
--    a [N-1:0]: First N-bit fixed-point input operand.
--    b [N-1:0]: Second N-bit fixed-point input operand.
--
--Output ports:
--
--    c [N-1:0]: N-bit output representing the result of the fixed-point subtraction.
--Internal registers:
--    res [N-1:0]: N-bit register used to store the result of the subtraction operation.
--
--Implementation:
--    Same Sign Subtraction: When the signs of a and b are the same, their fractional and integer parts are subtracted. The sign of the result will be the same as the inputs.
--
--Different Sign Subtraction:
--    If a is positive and b is negative, the absolute values of a and b are added. The result will have a positive sign if a is greater than b, and a negative sign otherwise.
--    If a is negative and b is positive, the same logic applies, with the result's sign depending on the relative sizes of a and b.
--
--Handling Zero: 
--    When the result is zero, the sign bit is explicitly set to 0 to handle this edge case.
--
--Precision: 
--    The fixed-point precision is defined by the parameters Q (fractional bits) and N (total bits). This ensures that the subtraction is performed accurately while maintaining the necessary precision for both integer and fractional parts.
-+Implement the supplied combinational fixed-point subtractor behavior. Parameters Q=15,N=32; inputs a[N-1:0],b[N-1:0], output c[N-1:0]. Use sign-magnitude encoding, MSB sign and remaining unsigned magnitude scaled by 2**(-Q). Let A,B be magnitudes, sa,sb signs and M=2**(N-1). If sa=sb, output magnitude (A-B) modulo M and sign sa, even for zero. Otherwise output magnitude (A+B) modulo M. If sa=0 and sb=1, output sign 0 when A>B or the resulting magnitude is zero, otherwise 1. If sa=1 and sb=0, output sign 1 only when A>B and the resulting magnitude is nonzero, otherwise 0. No saturation, overflow indication or rescaling. These rules describe the existing reference bit-level behavior, which is not conventional mathematical subtraction for all operands.
+## 2. Manual Repairs
 
-```
+- E002, E019, E033, E041, E054: Defined same-sign subtraction as (A-B) modulo 2**(N-1), retaining the common input sign.
+- E004, E005, E021, E022, E026, E043, E056, E057, E058: Corrected opposite-sign arithmetic and result-sign selection to match the existing bit-level behavior.
+- E007, E023, E034, E044, E059, E060: Corrected zero handling, allowing negative zero for same-sign subtraction and requiring positive zero for opposite-sign addition when the truncated magnitude is zero.
+- Removed mandatory internal register and procedural implementation requirements.
+- Preserved default parameter values Q=15 and N=32.
+- Restored the valid parameter range and reformatted the specification.
+- Explicitly distinguished the required bit-level behavior from conventional mathematical subtraction.
+
+## 3. Final Status and Evidence
+
+- Original NSE findings: 62
+- Findings addressed automatically: 42
+- Findings addressed manually: 20
+- Unresolved findings: 0
+- Human review status: Approved
+- Reference files: `header.v`, `unopt.v`, `opt_area.v`, `opt_delay.v`, `opt_power.v`.
+- RTL evidence: All four implementations perform combinational sign-magnitude arithmetic. Same-sign operands produce a truncated magnitude difference with the common sign. Opposite-sign operands produce a truncated magnitude sum with sign selection based on magnitude comparison and zero detection. Q does not affect the arithmetic logic.
+- Verification method: Static RTL inspection.
