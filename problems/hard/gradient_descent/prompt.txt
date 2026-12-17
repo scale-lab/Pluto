@@ -1,3 +1,59 @@
-Implement a registered gradient-descent update datapath with parameters DATA_WIDTH=16, LR_WIDTH=8 and FRAC_BITS=8. DATA_WIDTH and LR_WIDTH are positive integers and FRAC_BITS is nonnegative. Inputs: clk, rst, enable, signed gradient[DATA_WIDTH-1:0], unsigned learning_rate[LR_WIDTH-1:0], signed current_weight[DATA_WIDTH-1:0]. Output: signed updated_weight[DATA_WIDTH-1:0]. The gradient and weight use FRAC_BITS fractional bits; the learning-rate code is scaled by 2^(-FRAC_BITS).
-For reference compatibility, let M=DATA_WIDTH+LR_WIDTH. Multiply the unsigned bit patterns of gradient and learning_rate after zero-extension to M bits; retain the low M bits and interpret them as a signed two's-complement value P. Compute S as the low DATA_WIDTH bits of the arithmetic right shift P >>> FRAC_BITS. Compute the new weight as the low DATA_WIDTH bits of current_weight minus S. The shift discards low bits (floor for signed P); no rounding-to-nearest, saturation or overflow flag is provided. This mixed-signedness rule intentionally describes the reference, not ideal signed gradient multiplication.
-On each rising edge, rst=1 clears updated_weight to zero; otherwise enable=1 registers the result from the current external inputs; otherwise hold the output. Reset has priority. There is no internal feedback or additional handshake. Inputs must meet clock timing.
+Implement a Verilog module to perform a single step of gradient
+descent for the weight update. The inputs are the gradient,
+learning rate, and current weight. The output is the updated weight.
+
+Parameters:
+
+DATA_WIDTH - Gradient and weight bit width, default 16.
+LR_WIDTH - Learning rate bit width, default 8.
+FRAC_BITS - Number of fractional bits, default 8.
+
+DATA_WIDTH and LR_WIDTH must be positive integers.
+FRAC_BITS must be a nonnegative integer.
+
+Input and Output Signals:
+
+clk - Rising-edge system clock.
+rst - Synchronous, active-high reset.
+enable - Active-high conditional update enable.
+gradient - Signed DATA_WIDTH-bit gradient.
+learning_rate - Unsigned LR_WIDTH-bit learning rate.
+current_weight - Signed DATA_WIDTH-bit current weight.
+updated_weight - Registered signed DATA_WIDTH-bit updated weight.
+
+The gradient, learning rate, and weight values use FRAC_BITS
+fractional bits.
+
+Functional Requirements:
+
+Let M = DATA_WIDTH + LR_WIDTH.
+
+Multiply the unsigned bit patterns of gradient and learning_rate
+after zero-extension to M bits. Interpret the resulting M-bit
+product P as a signed two's-complement value.
+
+Arithmetically right shift P by FRAC_BITS and retain the lowest
+DATA_WIDTH bits as the scaled update S.
+
+Compute updated_weight as current_weight minus S, retaining
+the lowest DATA_WIDTH bits.
+
+Rescaling discards fractional bits using arithmetic right-shift
+semantics. Arithmetic overflow wraps around. No saturation,
+rounding-to-nearest, or overflow indicator is required.
+
+Each rising clock edge with enable asserted and rst deasserted
+accepts a new update using the external input values.
+
+The result may be registered at the sampling edge or two rising
+clock edges later, depending on the implementation. Accepted
+updates must remain in order.
+
+The output retains its previous value when no accepted update
+is completing.
+
+Synchronous reset takes priority, clears updated_weight to zero,
+and cancels any pending updates.
+
+There is no internal weight feedback or additional handshake.
+Inputs must satisfy clock timing requirements.
