@@ -1,18 +1,21 @@
-# multiplier_shared
+# Specification Changes: multiplier_shared
 
-Approved by user. Static review of original prompt and reference RTL.
+## 1. Automated Repairs
 
-No simulation or equivalence verification performed.
+- E001: Defined registered output updates on rising clock edges and clarified reset behavior without requiring additional output-valid, enable, or handshake signals.
 
-```diff
---- original
-+++ proposed
-@@ -14,4 +14,6 @@
- 2'b10: Multiply in1 × in3
- 2'b11: Multiply in2 × in4
- 
--result - Output word containing the multiplication result [2*DATA_WIDTH-1:0]+result - Output word containing the multiplication result [2*DATA_WIDTH-1:0]
-+
-+On each rising clk edge, rst high clears result to zero; otherwise result becomes the unsigned selected product of operands sampled at that edge. No valid or enable port is provided.
+## 2. Manual Repairs
 
-```
+- Clarified the default input data width of 16 bits without requiring or prohibiting parameterization.
+- Preserved implementation flexibility because unopt.v supports configurable operand widths, while the header and optimized RTL implementations use fixed 16-bit operands.
+
+## 3. Final Status and Evidence
+
+- Original NSE findings: 1
+- Findings addressed automatically: 1
+- Findings addressed manually: 0
+- Unresolved findings: 0
+- Human review status: Approved
+- Reference files: `header.v`, `unopt.v`, `opt_area.v`, `opt_delay.v`, `opt_power.v`.
+- RTL evidence: Four selectable unsigned multiplication operations; registered output; synchronous active-high reset; default 16-bit operands and 32-bit result. Parameterization differs between existing implementations.
+- Verification method: Static RTL inspection.
