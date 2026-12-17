@@ -1,29 +1,30 @@
-# rtllm_fsm
+# Specification Changes: rtllm_fsm
 
-Approved by user. Static review of original prompt and reference RTL.
+## 1. Automated Repairs
 
-No simulation or equivalence verification performed.
+- E001, E010, E013, E022, E025, E030, E038, E039: Distinguished clocked state transitions from combinational Mealy output evaluation.
+- E002, E011, E012, E023, E024, E031, E040: Defined active-high asynchronous reset.
+- E003, E018, E032, E041: Defined reset to the initial state s0.
+- E009, E029, E049: Defined signal widths, clocking, and reset requirements.
+- E020, E043, E046: Clarified consecutive input sampling and sequence detection.
+- Introduced contradictory MATCH timing requirements by describing both a combinational output and a fixed one-clock-cycle pulse.
+- Described generic prefix fallback instead of the exact state transition table.
 
-```diff
---- original
-+++ proposed
-@@ -1,16 +1 @@
--Please act as a professional verilog designer.
--
--Implement a Mealy FSM detection circuit that detects a single-bit input IN. When the input is 10011, output MATCH is 1, and MATCH is 0 in other cases. Support for continuous input and loop detection. 
--
--          
--Input ports:
--    IN: Input signal to the FSM.
--    CLK: Clock signal used for synchronous operation.
--    RST: Reset signal to initialize the FSM.
--Output ports:
--    MATCH: Output signal indicating a match condition based on the FSM state.
--
--Implementation:
--The module implements an FSM detection.
--On every change in the input signal (IN) or positive edge of CLK or RST, if RST is active, the output signal MATCH is set to 0.
--If the sequence of inputs IN is 1, 0, 0, 1, 1, the MATCH signal is 1 at the same time as the last occurrence of IN=1. If the sequence of inputs IN is 1, 0, 0, 1, 1, 0, 0, 1, 1, the MATCH signal becomes 1 at the fifth and ninth of IN; otherwise, it is set to 0.
-+Implement a Mealy FSM detecting overlapping occurrences of 10011. Single-bit inputs IN,CLK,RST; single-bit output MATCH. Active-high asynchronous RST resets state to s0 and forces MATCH low. State updates on rising CLK edges using IN. Existing state parameters s0..s5 default to 0..5. Transition table (state: next for IN=0, next for IN=1): s0:s0,s1; s1:s2,s1; s2:s3,s1; s3:s0,s4; s4:s2,s5; s5:s2,s1. MATCH is combinational, high exactly when RST is low, current state is s4 and IN=1. It is not a registered one-cycle pulse. Continuous input and overlapping detection are supported.
+## 2. Manual Repairs
 
-```
+- E004, E005, E006, E008, E014, E015, E017, E026, E027, E033, E034, E036, E037, E042, E044, E048: Defined MATCH as a combinational output based on the current state and IN, without a fixed pulse-width requirement.
+- E007, E016, E021, E028, E035, E045, E047: Defined the complete state transition table, including mismatch and post-match transitions.
+- E019: Defined input setup and hold assumptions relative to CLK without requiring an additional input synchronizer.
+- Removed mandatory state parameterization and permitted equivalent state encodings.
+- Reformatted the specification for readability.
+
+## 3. Final Status and Evidence
+
+- Original NSE findings: 49
+- Findings addressed automatically: 25
+- Findings addressed manually: 24
+- Unresolved findings: 0
+- Human review status: Approved
+- Reference files: `header.v`, `unopt.v`, `opt_area.v`, `opt_delay.v`, `opt_power.v`.
+- RTL evidence: All four implementations use active-high asynchronous state reset, rising-edge state transitions, and combinational MATCH generation. The unoptimized, area, and power implementations use three-bit state encodings, while the delay implementation uses six-bit one-hot encoding. All four implement the specified transition table for binary inputs.
+- Verification method: Static RTL inspection.
