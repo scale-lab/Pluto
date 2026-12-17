@@ -9,3 +9,7 @@ Input ports:
 Output ports:
     result: 16-bit quotient.
     odd: 16-bit unsigned remainder. For nonzero B, odd[15:8] is zero and odd[7:0] contains the remainder. Preserve the port name and width.
+
+Both A and B are interpreted as unsigned operands.
+
+Division-by-zero behavior is unspecified.
