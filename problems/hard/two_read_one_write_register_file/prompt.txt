@@ -1,2 +1,78 @@
-Implement a 32-entry 2-read 1-write register file with positive integer parameter DATA_WIDTH=32. Inputs: clk, resetn, wen1, ren1, ren2, din[DATA_WIDTH-1:0], wad1[4:0], rad1[4:0], rad2[4:0]. Registered outputs: dout1[DATA_WIDTH-1:0], dout2[DATA_WIDTH-1:0], collision. All data words are binary bit vectors; addresses 0..31 are legal. All eight combinations of enables are supported.
-On each rising edge with resetn=0, clear both read outputs, collision and all entry-valid bits; suppress writes. Stored data need not be physically cleared. Otherwise, if wen1=1, store din at wad1 and mark that entry valid. Independently for each read port i: if reni=0, register zero; else if wen1=1 and radi=wad1, register din (write-first forwarding); else if the addressed entry was valid before the edge, register its stored word; otherwise register zero. Validity persists until reset. Register collision as (wen1 && ren1 && wad1==rad1) || (wen1 && ren2 && wad1==rad2) || (ren1 && ren2 && rad1==rad2). Collisions do not suppress operations. Outputs hold between edges. No initial state is guaranteed before reset; binary controls and addresses must meet clock timing.
+Implement a programmable bitwidth, 32-word, two-read
+one-write (2R1W) register file (RF).
+
+The RF has 32 entries, each containing a DATA_WIDTH-bit
+binary word. DATA_WIDTH is a positive integer parameter
+with a default value of 32.
+
+The RF supports up to three operations per clock cycle:
+two reads and one write. All eight combinations of the
+three enable signals are supported.
+
+Input and Output Signals:
+
+din - DATA_WIDTH-bit input data.
+wad1 - 5-bit write address.
+rad1 - 5-bit read address for port 1.
+rad2 - 5-bit read address for port 2.
+wen1 - Write-enable signal.
+ren1 - Read-enable signal for port 1.
+ren2 - Read-enable signal for port 2.
+clk - Clock signal.
+resetn - Synchronous, active-low reset signal.
+dout1 - DATA_WIDTH-bit registered read output for port 1.
+dout2 - DATA_WIDTH-bit registered read output for port 2.
+collision - Registered address collision indicator.
+
+All addresses from 0 through 31 are legal.
+
+Write Operation:
+
+On each rising edge of clk with resetn high, if wen1
+is asserted, write din to the entry addressed by wad1
+and mark that entry valid.
+
+Read Operations:
+
+On the same rising clock edge, independently update
+each read output according to the following priority:
+
+1. If its read-enable signal is low, output zero.
+2. If an enabled write targets the same address,
+   output din (write-first forwarding).
+3. If the addressed entry is valid, output its stored word.
+4. Otherwise, output zero.
+
+Collision Detection:
+
+Register collision as 1 when at least one of the
+following conditions is true:
+
+- wen1 and ren1 are asserted, and wad1 equals rad1.
+- wen1 and ren2 are asserted, and wad1 equals rad2.
+- ren1 and ren2 are asserted, and rad1 equals rad2.
+
+Otherwise, register collision as zero.
+
+Collisions do not suppress read or write operations.
+
+Reset Behavior:
+
+On a rising clock edge with resetn low:
+
+- Set dout1, dout2, and collision to zero.
+- Mark all entries invalid.
+- Suppress writes.
+
+Stored data need not be physically cleared.
+Entry validity persists until reset.
+
+Timing:
+
+All operations use inputs sampled at the rising clock
+edge. Outputs update following that edge and retain
+their values between edges.
+
+No initial state is guaranteed before reset.
+Binary control signals and addresses must satisfy
+clock timing requirements.
