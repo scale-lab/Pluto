@@ -1,2 +1,64 @@
-Implement a 4x4 matrix times 4x1 vector module with positive integer parameter DATA_WIDTH=4. Let D=DATA_WIDTH. Inputs clk, rst, signed packed matrix_flat[16*D-1:0] and vector_flat[4*D-1:0]; registered signed packed output result_flat[8*D-1:0]. Each element is independently interpreted as signed two's-complement. Matrix element (i,j) is matrix_flat[(4*i+j)*D +: D]; vector element j is vector_flat[j*D +: D], for indices 0..3.
-Compute row sum R[i]=sum over j=0..3 of M[i,j]*V[j]. Products have 2*D bits and signed row sums have 2*D+2 bits. Retain the low 2*D bits of each row sum (wraparound, no saturation or rounding) in result_flat[i*2*D +: 2*D]. Row zero occupies the least significant field. On each rising edge of clk, rst=1 clears result_flat to zero; otherwise register the result from the inputs at that edge. No enable, valid or additional handshake is present. Inputs must meet timing; output holds between edges.
+Implement a Verilog module to multiply a 4x4 matrix by a
+4x1 vector. The output should be a 4x1 vector.
+The input and output vectors should be flattened.
+
+DATA_WIDTH defines the positive integer bit width of each
+matrix and input vector element.
+
+Input and Output Signals:
+
+clk - Rising-edge system clock.
+rst - Synchronous, active-high reset.
+matrix_flat - Signed packed matrix, 16*DATA_WIDTH bits.
+vector_flat - Signed packed input vector, 4*DATA_WIDTH bits.
+result_flat - Registered signed packed output vector,
+              4*(2*DATA_WIDTH) bits.
+
+Data Packing:
+
+The matrix is packed in row-major order, with element
+M[0][0] occupying the least significant DATA_WIDTH bits.
+
+The input vector is packed with element V[0] occupying
+the least significant DATA_WIDTH bits.
+
+The output vector contains four consecutive elements,
+each 2*DATA_WIDTH bits wide, with R[0] occupying the
+least significant field.
+
+Each individual element is interpreted as a signed
+two's-complement number.
+
+Functional Requirements:
+
+For each row i from 0 to 3, compute:
+
+R[i] = M[i][0]*V[0] + M[i][1]*V[1]
+     + M[i][2]*V[2] + M[i][3]*V[3]
+
+Retain the lowest 2*DATA_WIDTH bits of each mathematical
+row sum. Overflow wraps around without saturation or
+rounding.
+
+The internal arithmetic widths and accumulation architecture
+may vary provided the required output values are preserved.
+
+Timing and Reset:
+
+Accept a new matrix and vector on each rising edge of clk
+when rst is low.
+
+The result is registered either at the sampling edge or
+four rising clock edges later, depending on the implementation.
+Results must be produced in input sampling order.
+
+When rst is high at a rising clock edge, clear result_flat
+to zero and clear any pending computations. Following reset,
+pipeline stages, if present, initially contain zero.
+
+The output holds its value between clock edges.
+
+No enable, valid, or additional handshake signals are required.
+Inputs must satisfy clock timing requirements.
+
+Behavior for unknown or high-impedance inputs is unspecified.
