@@ -1,17 +1,25 @@
-# rtllm_freq_divbyfrac
+# Specification Changes: rtllm_freq_divbyfrac
 
-Approved by user. Static review of original prompt and reference RTL.
+## 1. Automated Repairs
 
-No validity port; uniform period claim in original is not independently verified.
+- E001: Attempted to define output validity and downstream clock usage by introducing a clk_div_valid output.
+- The proposed additional port and phase-alignment guarantees are unsupported by the existing RTL.
 
-```diff
---- original
-+++ proposed
-@@ -15,3 +15,5 @@
- It generates two uneven clock periods: one with 4 source clock cycles and another with 3 source clock cycles.
- In the next cycle, phase-shifted versions of the divided clock are generated. One phase is delayed by half a clock period, and the other is advanced by half a clock period.
- Finally, the two intermediate clocks are logically OR-ed to produce the final fractional divided clock output, ensuring the divided clock signal has a uniform period.
-+
-+Reset assertion is asynchronous active-low and clears clk_div. There is no output enable, lock, valid or reset-complete port; no independent phase-alignment or safe-clock-use guarantee is provided.
+## 2. Manual Repairs
 
-```
+- E001: Preserved the existing three-port interface and clarified that no output enable, lock, valid, or reset-complete indication is provided.
+- Defined active-low asynchronous reset behavior.
+- Left independent phase-alignment and safe-clock-use guarantees unspecified.
+- Removed the unconditional uniform output period guarantee.
+- Clarified that MUL2_DIV_CLK=7 is the default parameter value.
+
+## 3. Final Status and Evidence
+
+- Original NSE findings: 1
+- Findings addressed automatically: 0
+- Findings addressed manually: 1
+- Unresolved findings: 0
+- Human review status: Approved
+- Reference files: `header.v`, `unopt.v`, `opt_area.v`, `opt_delay.v`, `opt_power.v`.
+- RTL evidence: All four implementations use rising-edge and falling-edge intermediate signals combined through OR logic, active-low asynchronous reset, and a default MUL2_DIV_CLK value of 7. No output validity or lock indication exists.
+- Verification method: Static RTL inspection.
