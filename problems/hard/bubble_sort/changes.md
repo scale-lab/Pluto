@@ -25,8 +25,8 @@
 ## 3. Final Status and Evidence
 
 - Original NSE findings: 61
-- Findings addressed automatically: 18
-- Findings addressed manually: 43
+- Findings addressed automatically: 20
+- Findings addressed manually: 41
 - Unresolved findings: 0
 - Human review status: Approved
 - Reference files: `header.v`, `unopt.v`, `opt_area.v`, `opt_delay.v`, `opt_power.v`.

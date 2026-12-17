@@ -1,24 +1,22 @@
-# Specification Changes: Prob078_dualedge
+# Specification Changes: Prob074_ece241_2014_q4
 
 ## 1. Automated Repairs
 
-- E001, E002: Clarified that no deterministic initial output value is required before the first capturing clock edge.
-- Clarified that no reset or initialization signal is provided.
+- E001, E003: Defined zero initialization without introducing an external reset input.
+- Clarified rising-edge state transitions and NOR output logic.
 
 ## 2. Manual Repairs
 
-- Approved the unspecified startup behavior flagged for human review in E001.
-- Explicitly specified data capture on rising and falling clock edges.
-- Defined output retention between clock edges.
-- Simplified the initialization description.
+- E002, E004, E005: Approved initial zero state instead of an external reset mechanism, preserving the existing interface.
+- Removed prescribed internal register architecture while retaining the state transition equations.
 
 ## 3. Final Status and Evidence
 
-- Original NSE findings: 2
+- Original NSE findings: 5
 - Findings addressed automatically: 2
-- Additional findings addressed manually: 0
+- Findings addressed manually: 3
 - Unresolved findings: 0
 - Human review status: Approved
 - Reference files: `header.v`, `unopt.v`.
-- RTL evidence: Separate rising-edge and falling-edge registers with output selection through `clk ? qp : qn`. No reset or initialization logic is present.
+- RTL evidence: Three state bits initialized to zero, rising-edge state transitions, and combinational NOR output.
 - Verification method: Static RTL inspection.

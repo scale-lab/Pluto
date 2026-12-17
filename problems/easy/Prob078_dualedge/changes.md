@@ -16,7 +16,7 @@
 
 - Original NSE findings: 2
 - Findings addressed automatically: 2
-- Additional findings addressed manually: 0
+- Findings addressed manually: 0
 - Unresolved findings: 0
 - Human review status: Approved
 - Reference files: `header.v`, `unopt.v`.

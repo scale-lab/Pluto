@@ -17,7 +17,8 @@
 - Prescribed internal counter, memory array, and intermediate arithmetic widths.
 
 ## 2. Manual Repairs
-\n- E035: Defined the valid input domain and explicitly left X/Z input behavior unspecified.
+
+- E035: Defined the valid input domain and explicitly left X/Z input behavior unspecified.
 
 - Removed prescribed internal counter and memory architecture.
 - Removed unnecessary intermediate arithmetic width requirements while preserving full arithmetic precision.
