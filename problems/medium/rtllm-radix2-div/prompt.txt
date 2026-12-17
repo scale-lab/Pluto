@@ -1,1 +1,40 @@
-Implement a simplified radix-2 divider using the supplied interface. Inputs clk,rst,sign,opn_valid,res_ready (single bit), dividend[7:0], divisor[7:0]; outputs res_valid and result[15:0], remainder in upper byte and quotient in lower byte. Active-high synchronous reset aborts operation, clears result state and res_valid. Accept a request on a rising edge when idle, opn_valid=1 and res_valid=0. Capture operands; perform eight division steps on the next eight rising edges, asserting res_valid on the eighth. Hold the completed result until a rising edge with res_valid and res_ready high; no new request is accepted on that consumption edge. For nonzero divisor, sign=0 selects unsigned division; sign=1 selects signed two's-complement division with quotient truncated toward zero and remainder sign following dividend. Results are eight-bit fields; signed overflow wraps. Keep sign stable from acceptance through consumption because reference output sign correction uses the live input. No divide-by-zero or overflow status port exists; division by zero is outside the guaranteed arithmetic domain.
+Implement a simplified radix-2 divider supporting signed and unsigned 8-bit operands.
+
+Input Signals:
+
+clk - Clock.
+rst - Active-high synchronous reset.
+sign - Signed operation when high, unsigned operation when low.
+opn_valid - Valid operation request.
+res_ready - Consumer ready to accept the result.
+dividend - 8-bit dividend.
+divisor - 8-bit divisor.
+
+Output Signals:
+
+res_valid - Indicates a valid result.
+result - 16-bit result containing the remainder in the upper eight bits and the quotient in the lower eight bits.
+
+Operation:
+
+Accept a request on a rising clock edge when idle, opn_valid=1 and res_valid=0.
+
+Capture the operands and perform eight division steps on the next eight rising clock edges, asserting res_valid on the eighth.
+
+Hold the completed result until a rising clock edge with res_valid and res_ready high. No new request is accepted on that consumption edge.
+
+Keep sign stable from request acceptance through result consumption.
+
+Arithmetic:
+
+For a nonzero divisor, sign=0 selects unsigned division and sign=1 selects signed two's-complement division.
+
+Signed division truncates the quotient toward zero, with the remainder sign following the dividend.
+
+The quotient and remainder are eight-bit fields. Signed overflow wraps.
+
+Division by zero is outside the guaranteed arithmetic domain. No division-by-zero or overflow status port exists.
+
+Reset:
+
+Active-high synchronous reset aborts the operation, clears the result state, and deasserts res_valid.
