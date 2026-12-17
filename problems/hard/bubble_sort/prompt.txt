@@ -1,3 +1,43 @@
-Implement an eight-word bubble sorter with parameter BITWIDTH=3 (positive integer). Inputs are clk, resetn, sortit and unsigned din[BITWIDTH-1:0]. Output dout[8*BITWIDTH:0] is registered. The storage consists of eight BITWIDTH-bit words and a circular write index initially zero.
-On a rising edge with resetn=0, clear storage, write index and dout. Otherwise, when sortit=0, write din at the current index, advance the index modulo eight and set dout to zero. When sortit=1, ignore din and hold the write index; sort the eight stored unsigned words using combinational bubble-sort comparisons and swaps, and register the sorted result on that edge. Sorting is level-controlled, not a one-shot request. No fill counter or valid port exists; unwritten locations after reset initially contain zero. For a complete fresh vector, provide eight capture edges before sorting. The reference also writes the sorted order back into storage during sorting.
-For sorted words s[0]>=s[1]>=...>=s[7], dout[i*BITWIDTH +: BITWIDTH]=s[i] for i=0..7, and dout[8*BITWIDTH]=0. Output holds between clock edges. Inputs including sortit must meet timing at sampling edges; no internal synchronizer is provided. No guarantee is made for asynchronous transitions violating timing. The reference has conflicting procedural drivers of storage, so behavior under such races is not guaranteed.
+Design a module that implements the bubble sort algorithm on eight
+unsigned words, each BITWIDTH bits wide, within one clock cycle.
+
+The default value of BITWIDTH is 3. BITWIDTH must be a positive integer.
+
+Input and Output Signals:
+
+din - BITWIDTH-bit unsigned data input word.
+sortit - 1-bit sort control signal.
+clk - Clock signal.
+resetn - Synchronous, active-low reset signal.
+dout - (8*BITWIDTH+1)-bit registered unsigned output.
+
+When resetn is low at a rising clock edge, clear the stored words,
+write index, and dout to zero.
+
+When sortit is low, capture din on each rising clock edge,
+advance the write index modulo eight, and set dout to zero.
+
+When sortit is high, ignore din, hold the write index, sort the
+eight stored words, and register the sorted vector on the rising
+clock edge. The sorted order is also written back into storage.
+
+Sorting is level-controlled. Eight capture edges are required
+to supply a complete fresh vector. Unwritten locations initially
+contain zero after reset. Further captures overwrite existing
+words in circular order.
+
+The sorted vector is packed with the largest value in the
+least significant BITWIDTH bits and the smallest value in the
+most significant BITWIDTH-bit data field. The additional most
+significant output bit is zero.
+
+For sorted words s[0] through s[7], ordered from largest to
+smallest, word s[i] occupies output bits from i*BITWIDTH through
+(i+1)*BITWIDTH-1.
+
+The output retains its value between rising clock edges.
+
+Inputs, including sortit, must satisfy timing requirements at
+the sampling edges. No internal synchronizer or separate
+output-valid signal is provided. No behavior is guaranteed
+for asynchronous transitions violating these timing requirements.
