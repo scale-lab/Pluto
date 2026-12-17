@@ -1,1 +1,19 @@
-Implement a combinational priority encoder with input in[7:0] and output pos[2:0]. For binary inputs, pos is the index of the least significant asserted bit, or zero if no bit is asserted. Both an all-zero input and an input with bit 0 asserted produce pos=0; there is no separate valid indicator. For example, 8'b10010000 produces 3'd4. X/Z inputs are outside the binary functional contract.
+I would like you to implement a combinational module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (8 bits)
+ - output pos (3 bits)
+
+The module should implement a priority encoder for an 8-bit input. Given
+an 8-bit vector, the output should report the first (least significant)
+bit in the vector that is 1, using zero-based indexing.
+
+Report zero if the input vector has no bits that are high. For example,
+the input 8'b10010000 should output 3'd4, because bit[4] is the first
+bit that is high.
+
+Both an all-zero input and an input with bit[0] asserted produce pos=0.
+No separate validity indicator is provided.
+
+Behavior for X and Z inputs is unspecified.
