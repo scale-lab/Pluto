@@ -1,0 +1,22 @@
+{
+  "status": "OK",
+  "ports": {
+    "din": {
+      "direction": "input",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "onehot": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    }
+  },
+  "parameter_defaults": {
+    "DATA_WIDTH": "00000000000000000000000000100000"
+  }
+}

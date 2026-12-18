@@ -1,0 +1,15 @@
+Implement a module with the following interface. All input and output ports are one bit unless otherwise specified.
+
+- input clk
+- input x
+- output z
+
+The module should implement a finite state machine containing three state bits, initially zero. On each rising edge of clk, update all three state bits simultaneously according to the following equations, using their previous values:
+
+- A_next = A XOR x
+- B_next = (NOT B) AND x
+- C_next = (NOT C) OR x
+
+The output z is the NOR of the three current state bits.
+
+No external reset input is provided.

@@ -1,0 +1,43 @@
+{
+  "status": "OK",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "rst": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "matrix_flat": {
+      "direction": "input",
+      "width": 128,
+      "offset": 0,
+      "upto": 0,
+      "signed": 1
+    },
+    "vector_flat": {
+      "direction": "input",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 1
+    },
+    "result_flat": {
+      "direction": "output",
+      "width": 64,
+      "offset": 0,
+      "upto": 0,
+      "signed": 1
+    }
+  },
+  "parameter_defaults": {
+    "DATA_WIDTH": "00000000000000000000000000001000"
+  }
+}

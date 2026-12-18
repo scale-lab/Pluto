@@ -1,0 +1,5 @@
+Implement a Verilog module to generate the Fibonacci sequence up to n terms, where n is a signed 8-bit integer and each Fibonacci number is a signed 16-bit integer
+
+Input and Output Signals:
+in_0 - Signed 8-bit input representing the desired Fibonacci sequence term index (operational range: typically 0 to 127, with negative values handled as edge cases)
+out - Signed 16-bit output containing the computed Fibonacci sequence value corresponding to the input index (with extended precision for mathematical accuracy)

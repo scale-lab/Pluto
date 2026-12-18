@@ -1,0 +1,20 @@
+Yosys not found on the system. Running within Singularity container.
+Generating LALR tables
+WARNING: 183 shift/reduce conflicts
+Top Module:  freq_divider
+OpenSTA not found on the system. Running within Singularity container.
+{
+  "area": 487.968,
+  "gate_count": 49.0,
+  "gate_count_before_techmap": 45.0,
+  "num_wires": 37.0,
+  "num_wires_before_techmap": 33.0,
+  "comb_cells": 37.0,
+  "seq_cells": 12.0,
+  "delay": 1.12,
+  "static_power": 2.09e-10,
+  "switching_power": 7.06e-06,
+  "internal_power": 0.000498,
+  "total_power": 0.000505,
+  "time": 3.5926389694213867
+}

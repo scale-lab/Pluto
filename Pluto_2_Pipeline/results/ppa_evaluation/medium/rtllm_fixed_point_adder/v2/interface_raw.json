@@ -1,0 +1,794 @@
+{
+  "creator": "Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)",
+  "modules": {
+    "fixed_point_adder": {
+      "attributes": {
+        "dynports": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001",
+        "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:1.1-65.10"
+      },
+      "parameter_default_values": {
+        "N": "00000000000000000000000000100000",
+        "Q": "00000000000000000000000000001111"
+      },
+      "ports": {
+        "a": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ]
+        },
+        "b": {
+          "direction": "input",
+          "bits": [ 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65 ]
+        },
+        "c": {
+          "direction": "output",
+          "bits": [ 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97 ]
+        }
+      },
+      "cells": {
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:29$2": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:29.28-29.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, "0" ],
+            "B": [ 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, "0" ],
+            "Y": [ 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129 ]
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:26$1": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:26.25-26.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 33 ],
+            "B": [ 65 ],
+            "Y": [ 130 ]
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:34$4": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000011111",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000011111",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:34.20-34.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 ],
+            "B": [ 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64 ],
+            "Y": [ 131 ]
+          }
+        },
+        "$lt$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:33$3": {
+          "hide_name": 1,
+          "type": "$lt",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000011111",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000011111",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:33.20-33.25"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 ],
+            "B": [ 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64 ],
+            "Y": [ 132 ]
+          }
+        },
+        "$procmux$10": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000011111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:51.26-51.32|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:51.22-59.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 ],
+            "B": [ 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194 ],
+            "S": [ 132 ],
+            "Y": [ 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225 ]
+          }
+        },
+        "$procmux$13": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000011111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:47.17-47.23|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:47.13-59.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 131 ],
+            "Y": [ 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256 ]
+          }
+        },
+        "$procmux$16": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000011111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:41.13-41.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:41.9-60.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 130 ],
+            "Y": [ 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287 ]
+          }
+        },
+        "$procmux$19": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:51.26-51.32|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:51.22-59.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 33 ],
+            "B": [ 65 ],
+            "S": [ 132 ],
+            "Y": [ 288 ]
+          }
+        },
+        "$procmux$22": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:47.17-47.23|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:47.13-59.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 288 ],
+            "B": [ "x" ],
+            "S": [ 131 ],
+            "Y": [ 289 ]
+          }
+        },
+        "$procmux$25": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:41.13-41.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:41.9-60.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 289 ],
+            "B": [ "x" ],
+            "S": [ 130 ],
+            "Y": [ 290 ]
+          }
+        },
+        "$procmux$28": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000011111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:47.17-47.23|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:47.13-59.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 131 ],
+            "Y": [ 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321 ]
+          }
+        },
+        "$procmux$31": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000011111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:41.13-41.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:41.9-60.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 130 ],
+            "Y": [ 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352 ]
+          }
+        },
+        "$procmux$34": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:47.17-47.23|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:47.13-59.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 290 ],
+            "B": [ "0" ],
+            "S": [ 131 ],
+            "Y": [ 353 ]
+          }
+        },
+        "$procmux$37": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:41.13-41.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:41.9-60.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 353 ],
+            "B": [ "x" ],
+            "S": [ 130 ],
+            "Y": [ 354 ]
+          }
+        },
+        "$procmux$40": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000011111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:41.13-41.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:41.9-60.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352 ],
+            "B": [ 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128 ],
+            "S": [ 130 ],
+            "Y": [ 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96 ]
+          }
+        },
+        "$procmux$43": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:41.13-41.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:41.9-60.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 354 ],
+            "B": [ 33 ],
+            "S": [ 130 ],
+            "Y": [ 97 ]
+          }
+        },
+        "$sub$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:54$6": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000011111",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000011111",
+            "Y_WIDTH": "00000000000000000000000000011111"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:54.25-54.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64 ],
+            "B": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 ],
+            "Y": [ 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194 ]
+          }
+        },
+        "$sub$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:58$7": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000011111",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000011111",
+            "Y_WIDTH": "00000000000000000000000000011111"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:58.25-58.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 ],
+            "B": [ 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64 ],
+            "Y": [ 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0\\c_mag[30:0]": {
+          "hide_name": 1,
+          "bits": [ 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:40.5-61.8"
+          }
+        },
+        "$0\\c_sign[0:0]": {
+          "hide_name": 1,
+          "bits": [ 97 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:40.5-61.8"
+          }
+        },
+        "$1\\c_mag[30:0]": {
+          "hide_name": 1,
+          "bits": [ 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:40.5-61.8"
+          }
+        },
+        "$1\\c_sign[0:0]": {
+          "hide_name": 1,
+          "bits": [ 97 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:40.5-61.8"
+          }
+        },
+        "$2\\c_mag[30:0]": {
+          "hide_name": 1,
+          "bits": [ 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:40.5-61.8"
+          }
+        },
+        "$2\\c_sign[0:0]": {
+          "hide_name": 1,
+          "bits": [ 354 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:40.5-61.8"
+          }
+        },
+        "$3\\c_mag[30:0]": {
+          "hide_name": 1,
+          "bits": [ 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:40.5-61.8"
+          }
+        },
+        "$3\\c_sign[0:0]": {
+          "hide_name": 1,
+          "bits": [ 290 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:40.5-61.8"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:29$2_Y": {
+          "hide_name": 1,
+          "bits": [ 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:29.28-29.49"
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:26$1_Y": {
+          "hide_name": 1,
+          "bits": [ 130 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:26.25-26.33"
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:34$4_Y": {
+          "hide_name": 1,
+          "bits": [ 131 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:34.20-34.26"
+          }
+        },
+        "$lt$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:33$3_Y": {
+          "hide_name": 1,
+          "bits": [ 132 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:33.20-33.25"
+          }
+        },
+        "$procmux$10_Y": {
+          "hide_name": 1,
+          "bits": [ 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225 ],
+          "attributes": {
+          }
+        },
+        "$procmux$11_CMP": {
+          "hide_name": 1,
+          "bits": [ 132 ],
+          "attributes": {
+          }
+        },
+        "$procmux$13_Y": {
+          "hide_name": 1,
+          "bits": [ 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256 ],
+          "attributes": {
+          }
+        },
+        "$procmux$14_CMP": {
+          "hide_name": 1,
+          "bits": [ 131 ],
+          "attributes": {
+          }
+        },
+        "$procmux$16_Y": {
+          "hide_name": 1,
+          "bits": [ 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287 ],
+          "attributes": {
+          }
+        },
+        "$procmux$17_CMP": {
+          "hide_name": 1,
+          "bits": [ 130 ],
+          "attributes": {
+          }
+        },
+        "$procmux$19_Y": {
+          "hide_name": 1,
+          "bits": [ 288 ],
+          "attributes": {
+          }
+        },
+        "$procmux$20_CMP": {
+          "hide_name": 1,
+          "bits": [ 132 ],
+          "attributes": {
+          }
+        },
+        "$procmux$22_Y": {
+          "hide_name": 1,
+          "bits": [ 289 ],
+          "attributes": {
+          }
+        },
+        "$procmux$23_CMP": {
+          "hide_name": 1,
+          "bits": [ 131 ],
+          "attributes": {
+          }
+        },
+        "$procmux$25_Y": {
+          "hide_name": 1,
+          "bits": [ 290 ],
+          "attributes": {
+          }
+        },
+        "$procmux$26_CMP": {
+          "hide_name": 1,
+          "bits": [ 130 ],
+          "attributes": {
+          }
+        },
+        "$procmux$28_Y": {
+          "hide_name": 1,
+          "bits": [ 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321 ],
+          "attributes": {
+          }
+        },
+        "$procmux$29_CMP": {
+          "hide_name": 1,
+          "bits": [ 131 ],
+          "attributes": {
+          }
+        },
+        "$procmux$31_Y": {
+          "hide_name": 1,
+          "bits": [ 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352 ],
+          "attributes": {
+          }
+        },
+        "$procmux$32_CMP": {
+          "hide_name": 1,
+          "bits": [ 130 ],
+          "attributes": {
+          }
+        },
+        "$procmux$34_Y": {
+          "hide_name": 1,
+          "bits": [ 353 ],
+          "attributes": {
+          }
+        },
+        "$procmux$35_CMP": {
+          "hide_name": 1,
+          "bits": [ 131 ],
+          "attributes": {
+          }
+        },
+        "$procmux$37_Y": {
+          "hide_name": 1,
+          "bits": [ 354 ],
+          "attributes": {
+          }
+        },
+        "$procmux$38_CMP": {
+          "hide_name": 1,
+          "bits": [ 130 ],
+          "attributes": {
+          }
+        },
+        "$procmux$40_Y": {
+          "hide_name": 1,
+          "bits": [ 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96 ],
+          "attributes": {
+          }
+        },
+        "$procmux$41_CMP": {
+          "hide_name": 1,
+          "bits": [ 130 ],
+          "attributes": {
+          }
+        },
+        "$procmux$43_Y": {
+          "hide_name": 1,
+          "bits": [ 97 ],
+          "attributes": {
+          }
+        },
+        "$procmux$44_CMP": {
+          "hide_name": 1,
+          "bits": [ 130 ],
+          "attributes": {
+          }
+        },
+        "$sub$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:54$6_Y": {
+          "hide_name": 1,
+          "bits": [ 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:54.25-54.30"
+          }
+        },
+        "$sub$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:58$7_Y": {
+          "hide_name": 1,
+          "bits": [ 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:58.25-58.30"
+          }
+        },
+        "A": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:23.18-23.19"
+          }
+        },
+        "A_eq_B": {
+          "hide_name": 0,
+          "bits": [ 131 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:34.10-34.16"
+          }
+        },
+        "A_lt_B": {
+          "hide_name": 0,
+          "bits": [ 132 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:33.10-33.16"
+          }
+        },
+        "B": {
+          "hide_name": 0,
+          "bits": [ 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:24.18-24.19"
+          }
+        },
+        "a": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:5.25-5.26"
+          }
+        },
+        "b": {
+          "hide_name": 0,
+          "bits": [ 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:6.25-6.26"
+          }
+        },
+        "c": {
+          "hide_name": 0,
+          "bits": [ 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:7.25-7.26"
+          }
+        },
+        "c_mag": {
+          "hide_name": 0,
+          "bits": [ 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:38.17-38.22"
+          }
+        },
+        "c_sign": {
+          "hide_name": 0,
+          "bits": [ 97 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:37.9-37.15"
+          }
+        },
+        "sa": {
+          "hide_name": 0,
+          "bits": [ 33 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:21.10-21.12"
+          }
+        },
+        "sb": {
+          "hide_name": 0,
+          "bits": [ 65 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:22.10-22.12"
+          }
+        },
+        "signs_equal": {
+          "hide_name": 0,
+          "bits": [ 130 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:26.10-26.21"
+          }
+        },
+        "sum_ext": {
+          "hide_name": 0,
+          "bits": [ 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:29.18-29.25"
+          }
+        },
+        "sum_mod": {
+          "hide_name": 0,
+          "bits": [ 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v:30.18-30.25"
+          }
+        }
+      }
+    }
+  }
+}

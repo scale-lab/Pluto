@@ -1,0 +1,20 @@
+{
+  "benchmark": "medium/rtllm-adder-32bit",
+  "equivalence": "NOT_RUN",
+  "v1_generation": "FAILED",
+  "v1_synthesis": "NOT_RUN",
+  "v2_generation": "OK",
+  "v2_synthesis": "OK",
+  "v2_area": 865.8304,
+  "v2_delay": 11.94,
+  "v2_total_power": 0.0299,
+  "v2_gate_count": 97.0,
+  "v1_rtl_valid": "UNKNOWN",
+  "v1_rtl_check": "NOT_RUN",
+  "v2_rtl_valid": "YES",
+  "v2_rtl_check": "OK",
+  "interface_match": "UNKNOWN",
+  "parameter_defaults_match": "UNKNOWN",
+  "ppa_comparable": "NO",
+  "failure_reason": "NOT_RUN; interface_match=UNKNOWN; parameter_defaults_match=UNKNOWN; v1_synthesis=NOT_RUN"
+}

@@ -1,0 +1,34 @@
+{
+  "status": "OK",
+  "ports": {
+    "A": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "B": {
+      "direction": "input",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "result": {
+      "direction": "output",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "odd": {
+      "direction": "output",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    }
+  },
+  "parameter_defaults": {}
+}

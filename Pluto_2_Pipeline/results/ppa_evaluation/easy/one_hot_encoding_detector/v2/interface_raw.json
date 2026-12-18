@@ -1,0 +1,190 @@
+{
+  "creator": "Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)",
+  "modules": {
+    "onehot_checker": {
+      "attributes": {
+        "dynports": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001",
+        "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:1.1-10.10"
+      },
+      "parameter_default_values": {
+        "DATA_WIDTH": "00000000000000000000000000100000"
+      },
+      "ports": {
+        "din": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ]
+        },
+        "onehot": {
+          "direction": "output",
+          "bits": [ 34 ]
+        }
+      },
+      "cells": {
+        "$and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8$3": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8.37-8.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ],
+            "B": [ 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66 ],
+            "Y": [ 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98 ]
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8$4": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8.36-8.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98 ],
+            "Y": [ 99 ]
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8$5": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8.21-8.59"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 100 ],
+            "B": [ 99 ],
+            "Y": [ 34 ]
+          }
+        },
+        "$ne$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8$1": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8.22-8.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ],
+            "Y": [ 100 ]
+          }
+        },
+        "$sub$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8$2": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8.44-8.51"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66 ]
+          }
+        }
+      },
+      "netnames": {
+        "$and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8$3_Y": {
+          "hide_name": 1,
+          "bits": [ 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8.37-8.52"
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8$4_Y": {
+          "hide_name": 1,
+          "bits": [ 99 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8.36-8.58"
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8$5_Y": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8.21-8.59"
+          }
+        },
+        "$ne$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8$1_Y": {
+          "hide_name": 1,
+          "bits": [ 100 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8.22-8.30"
+          }
+        },
+        "$sub$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8$2_Y": {
+          "hide_name": 1,
+          "bits": [ 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:8.44-8.51"
+          }
+        },
+        "din": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:4.34-4.37"
+          }
+        },
+        "onehot": {
+          "hide_name": 0,
+          "bits": [ 34 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/one_hot_encoding_detector/v2/generated.v:5.17-5.23"
+          }
+        }
+      }
+    }
+  }
+}

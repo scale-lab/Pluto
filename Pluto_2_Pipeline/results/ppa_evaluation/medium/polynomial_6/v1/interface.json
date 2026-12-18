@@ -1,0 +1,43 @@
+{
+  "status": "OK",
+  "ports": {
+    "x": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 1
+    },
+    "a2": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 1
+    },
+    "a1": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 1
+    },
+    "a0": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 1
+    },
+    "y": {
+      "direction": "output",
+      "width": 33,
+      "offset": 0,
+      "upto": 0,
+      "signed": 1
+    }
+  },
+  "parameter_defaults": {
+    "W": "00000000000000000000000000010000"
+  }
+}

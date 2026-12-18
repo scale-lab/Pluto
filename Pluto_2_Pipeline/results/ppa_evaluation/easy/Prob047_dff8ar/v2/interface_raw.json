@@ -1,0 +1,99 @@
+{
+  "creator": "Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)",
+  "modules": {
+    "opt_model": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob047_dff8ar/v2/generated.v:1.1-15.10"
+      },
+      "ports": {
+        "clk": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "areset": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "d": {
+          "direction": "input",
+          "bits": [ 4, 5, 6, 7, 8, 9, 10, 11 ]
+        },
+        "q": {
+          "direction": "output",
+          "bits": [ 12, 13, 14, 15, 16, 17, 18, 19 ]
+        }
+      },
+      "cells": {
+        "$procdff$4": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "1",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob047_dff8ar/v2/generated.v:8.1-13.4"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 4, 5, 6, 7, 8, 9, 10, 11 ],
+            "Q": [ 12, 13, 14, 15, 16, 17, 18, 19 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0\\q[7:0]": {
+          "hide_name": 1,
+          "bits": [ 4, 5, 6, 7, 8, 9, 10, 11 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob047_dff8ar/v2/generated.v:8.1-13.4"
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$3": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "areset": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob047_dff8ar/v2/generated.v:3.11-3.17"
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob047_dff8ar/v2/generated.v:2.11-2.14"
+          }
+        },
+        "d": {
+          "hide_name": 0,
+          "bits": [ 4, 5, 6, 7, 8, 9, 10, 11 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob047_dff8ar/v2/generated.v:4.17-4.18"
+          }
+        },
+        "q": {
+          "hide_name": 0,
+          "bits": [ 12, 13, 14, 15, 16, 17, 18, 19 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob047_dff8ar/v2/generated.v:5.22-5.23"
+          }
+        }
+      }
+    }
+  }
+}

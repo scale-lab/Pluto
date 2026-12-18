@@ -1,0 +1,134 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/interface.ys' --
+
+1. Executing Verilog-2005 frontend: /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v
+Parsing SystemVerilog input from `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v' to AST representation.
+Generating RTLIL representation for module `\radix2_divider_8bit'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Finding top of design hierarchy..
+root of   0 design levels: radix2_divider_8bit 
+Automatically selected radix2_divider_8bit as design top module.
+
+2.2. Analyzing design hierarchy..
+Top module:  \radix2_divider_8bit
+
+2.3. Analyzing design hierarchy..
+Top module:  \radix2_divider_8bit
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 7 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19 in module radix2_divider_8bit.
+Marked 1 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:42$13 in module radix2_divider_8bit.
+Marked 1 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27$2 in module radix2_divider_8bit.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 8 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19'.
+Found async reset \rst in `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:42$13'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~9 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19'.
+     1/23: $5$unnamed_block$1.final_quo[7:0]$53
+     2/23: $5$unnamed_block$1.final_rem[7:0]$47
+     3/23: $4$unnamed_block$1.final_quo[7:0]$40
+     4/23: $4$unnamed_block$1.final_rem[7:0]$39
+     5/23: $4$unnamed_block$1.quo_neg[0:0]$42
+     6/23: $4$unnamed_block$1.rem_neg[0:0]$41
+     7/23: $3$unnamed_block$1.quo_neg[0:0]$38
+     8/23: $3$unnamed_block$1.rem_neg[0:0]$37
+     9/23: $3$unnamed_block$1.final_quo[7:0]$36
+    10/23: $3$unnamed_block$1.final_rem[7:0]$35
+    11/23: $2$unnamed_block$1.quo_neg[0:0]$33
+    12/23: $2$unnamed_block$1.rem_neg[0:0]$32
+    13/23: $2$unnamed_block$1.final_quo[7:0]$31
+    14/23: $2$unnamed_block$1.final_rem[7:0]$30
+    15/23: $1$unnamed_block$1.quo_neg[0:0]$27
+    16/23: $1$unnamed_block$1.rem_neg[0:0]$26
+    17/23: $1$unnamed_block$1.final_quo[7:0]$25
+    18/23: $1$unnamed_block$1.final_rem[7:0]$24
+    19/23: $0\start_cnt[0:0]
+    20/23: $0\cnt[3:0]
+    21/23: $0\SR[8:0]
+    22/23: $0\result[15:0]
+    23/23: $0\res_valid[0:0]
+Creating decoders for process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:42$13'.
+     1/1: $0\NEG_DIVISOR[7:0]
+Creating decoders for process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27$2'.
+     1/4: $1\abs_divisor[7:0]
+     2/4: $1\abs_dividend[7:0]
+     3/4: $1\divisor_neg[0:0]
+     4/4: $1\dividend_neg[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\radix2_divider_8bit.\abs_dividend' from process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27$2'.
+No latch inferred for signal `\radix2_divider_8bit.\abs_divisor' from process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27$2'.
+No latch inferred for signal `\radix2_divider_8bit.\dividend_neg' from process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27$2'.
+No latch inferred for signal `\radix2_divider_8bit.\divisor_neg' from process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27$2'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\radix2_divider_8bit.\res_valid' using process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19'.
+  created $adff cell `$procdff$221' with positive edge clock and positive level reset.
+Creating register for signal `\radix2_divider_8bit.\result' using process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19'.
+  created $adff cell `$procdff$224' with positive edge clock and positive level reset.
+Creating register for signal `\radix2_divider_8bit.\SR' using process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19'.
+  created $adff cell `$procdff$227' with positive edge clock and positive level reset.
+Creating register for signal `\radix2_divider_8bit.\cnt' using process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19'.
+  created $adff cell `$procdff$230' with positive edge clock and positive level reset.
+Creating register for signal `\radix2_divider_8bit.\start_cnt' using process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19'.
+  created $adff cell `$procdff$233' with positive edge clock and positive level reset.
+Creating register for signal `\radix2_divider_8bit.$unnamed_block$1.final_rem' using process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19'.
+  created $dff cell `$procdff$238' with positive edge clock.
+Creating register for signal `\radix2_divider_8bit.$unnamed_block$1.final_quo' using process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19'.
+  created $dff cell `$procdff$243' with positive edge clock.
+Creating register for signal `\radix2_divider_8bit.$unnamed_block$1.rem_neg' using process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19'.
+  created $dff cell `$procdff$248' with positive edge clock.
+Creating register for signal `\radix2_divider_8bit.$unnamed_block$1.quo_neg' using process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19'.
+  created $dff cell `$procdff$253' with positive edge clock.
+Creating register for signal `\radix2_divider_8bit.\NEG_DIVISOR' using process `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:42$13'.
+  created $adff cell `$procdff$256' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19'.
+Removing empty process `radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55$19'.
+Found and cleaned up 1 empty switch in `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:42$13'.
+Removing empty process `radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:42$13'.
+Found and cleaned up 1 empty switch in `\radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27$2'.
+Removing empty process `radix2_divider_8bit.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27$2'.
+Cleaned up 9 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module radix2_divider_8bit.
+<suppressed ~13 debug messages>
+
+4. Executing JSON backend.
+
+End of script. Logfile hash: b610280f23, time: 0.03s, user: 0.01s, system: 0.01s, MEM: 61.36 MB peak
+Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 45% 2x read_verilog (0 sec), 17% 2x write_json (0 sec), ...

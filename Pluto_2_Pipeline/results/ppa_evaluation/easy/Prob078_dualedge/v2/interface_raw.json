@@ -1,0 +1,149 @@
+{
+  "creator": "Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)",
+  "modules": {
+    "dual_edge_ff": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:1.1-23.10"
+      },
+      "ports": {
+        "clk": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "d": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "q": {
+          "direction": "output",
+          "bits": [ 4 ]
+        }
+      },
+      "cells": {
+        "$procdff$4": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "0",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:16.5-18.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 3 ],
+            "Q": [ 5 ]
+          }
+        },
+        "$procdff$5": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:11.5-13.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 3 ],
+            "Q": [ 6 ]
+          }
+        },
+        "$ternary$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:21$3": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:21.16-21.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5 ],
+            "B": [ 6 ],
+            "S": [ 2 ],
+            "Y": [ 4 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0\\q_neg[0:0]": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:16.5-18.8"
+          }
+        },
+        "$0\\q_pos[0:0]": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:11.5-13.8"
+          }
+        },
+        "$ternary$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:21$3_Y": {
+          "hide_name": 1,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:21.16-21.35"
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:2.17-2.20"
+          }
+        },
+        "d": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:3.17-3.18"
+          }
+        },
+        "q": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:4.17-4.18"
+          }
+        },
+        "q_neg": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:8.9-8.14"
+          }
+        },
+        "q_pos": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v2/generated.v:7.9-7.14"
+          }
+        }
+      }
+    }
+  }
+}

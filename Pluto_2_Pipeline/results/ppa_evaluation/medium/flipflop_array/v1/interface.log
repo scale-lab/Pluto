@@ -1,0 +1,132 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/interface.ys' --
+
+1. Executing Verilog-2005 frontend: /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v
+Parsing SystemVerilog input from `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v' to AST representation.
+Generating RTLIL representation for module `\rf_1rw'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Finding top of design hierarchy..
+root of   0 design levels: rf_1rw              
+Automatically selected rf_1rw as design top module.
+
+2.2. Analyzing design hierarchy..
+Top module:  \rf_1rw
+
+2.3. Analyzing design hierarchy..
+Top module:  \rf_1rw
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 5 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13 in module rf_1rw.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 15 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~5 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+     1/26: $3$lookahead\written_mask$12[7:0]$51
+     2/26: $3$bitselwrite$pos$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:37$2[2:0]$47
+     3/26: $3$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:36$11_EN[7:0]$50
+     4/26: $3$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:36$11_DATA[7:0]$49
+     5/26: $3$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:36$11_ADDR[2:0]$48
+     6/26: $2$lookahead\written_mask$12[7:0]$46
+     7/26: $2$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:36$11_EN[7:0]$45
+     8/26: $2$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:36$11_DATA[7:0]$44
+     9/26: $2$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:36$11_ADDR[2:0]$43
+    10/26: $2$bitselwrite$pos$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:37$2[2:0]$42
+    11/26: $1\i[31:0]
+    12/26: $1$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$10_EN[7:0]$36
+    13/26: $1$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$9_EN[7:0]$35
+    14/26: $1$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$8_EN[7:0]$34
+    15/26: $1$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$7_EN[7:0]$33
+    16/26: $1$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$6_EN[7:0]$32
+    17/26: $1$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$5_EN[7:0]$31
+    18/26: $1$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$4_EN[7:0]$30
+    19/26: $1$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$3_EN[7:0]$29
+    20/26: $1$lookahead\written_mask$12[7:0]$40
+    21/26: $0\error[0:0]
+    22/26: $0\dout[7:0]
+    23/26: $1$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:36$11_EN[7:0]$39
+    24/26: $1$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:36$11_DATA[7:0]$38
+    25/26: $1$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:36$11_ADDR[2:0]$37
+    26/26: $1$bitselwrite$pos$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:37$2[2:0]$28
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\rf_1rw.\i' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$205' with positive edge clock.
+Creating register for signal `\rf_1rw.\dout' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$206' with positive edge clock.
+Creating register for signal `\rf_1rw.\error' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$207' with positive edge clock.
+Creating register for signal `\rf_1rw.\written_mask' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$208' with positive edge clock.
+Creating register for signal `\rf_1rw.$bitselwrite$pos$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:37$2' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$209' with positive edge clock.
+Creating register for signal `\rf_1rw.$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$3_EN' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$210' with positive edge clock.
+Creating register for signal `\rf_1rw.$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$4_EN' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$211' with positive edge clock.
+Creating register for signal `\rf_1rw.$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$5_EN' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$212' with positive edge clock.
+Creating register for signal `\rf_1rw.$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$6_EN' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$213' with positive edge clock.
+Creating register for signal `\rf_1rw.$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$7_EN' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$214' with positive edge clock.
+Creating register for signal `\rf_1rw.$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$8_EN' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$215' with positive edge clock.
+Creating register for signal `\rf_1rw.$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$9_EN' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$216' with positive edge clock.
+Creating register for signal `\rf_1rw.$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:23$10_EN' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$217' with positive edge clock.
+Creating register for signal `\rf_1rw.$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:36$11_ADDR' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$218' with positive edge clock.
+Creating register for signal `\rf_1rw.$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:36$11_DATA' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$219' with positive edge clock.
+Creating register for signal `\rf_1rw.$memwr$\rf$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:36$11_EN' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$220' with positive edge clock.
+Creating register for signal `\rf_1rw.$lookahead\written_mask$12' using process `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+  created $dff cell `$procdff$221' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 5 empty switches in `\rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+Removing empty process `rf_1rw.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/flipflop_array/v1/generated.v:17$13'.
+Cleaned up 5 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rf_1rw.
+<suppressed ~26 debug messages>
+
+4. Executing JSON backend.
+
+End of script. Logfile hash: a1d3c07b2d, time: 0.05s, user: 0.01s, system: 0.01s, MEM: 61.36 MB peak
+Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 49% 2x read_verilog (0 sec), 17% 2x write_json (0 sec), ...

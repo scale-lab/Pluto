@@ -1,0 +1,124 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-div-16bit/v1/interface.ys' --
+
+1. Executing Verilog-2005 frontend: /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-div-16bit/v1/generated.v
+Parsing SystemVerilog input from `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-div-16bit/v1/generated.v' to AST representation.
+Generating RTLIL representation for module `\divider_16_8_comb'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Finding top of design hierarchy..
+root of   0 design levels: divider_16_8_comb   
+Automatically selected divider_16_8_comb as design top module.
+
+2.2. Analyzing design hierarchy..
+Top module:  \divider_16_8_comb
+
+2.3. Analyzing design hierarchy..
+Top module:  \divider_16_8_comb
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\divider_16_8_comb.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-div-16bit/v1/generated.v:15$2'.
+Cleaned up 1 empty switch.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 31 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-div-16bit/v1/generated.v:15$2 in module divider_16_8_comb.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 22 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~31 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\divider_16_8_comb.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-div-16bit/v1/generated.v:15$2'.
+     1/47: $16\remainder[7:0]
+     2/47: $16\quotient[0:0]
+     3/47: $16\rem_shifted[15:0]
+     4/47: $15\remainder[7:0]
+     5/47: $15\quotient[1:1]
+     6/47: $15\rem_shifted[15:0]
+     7/47: $14\remainder[7:0]
+     8/47: $14\quotient[2:2]
+     9/47: $14\rem_shifted[15:0]
+    10/47: $13\remainder[7:0]
+    11/47: $13\quotient[3:3]
+    12/47: $13\rem_shifted[15:0]
+    13/47: $12\remainder[7:0]
+    14/47: $12\quotient[4:4]
+    15/47: $12\rem_shifted[15:0]
+    16/47: $11\remainder[7:0]
+    17/47: $11\quotient[5:5]
+    18/47: $11\rem_shifted[15:0]
+    19/47: $10\remainder[7:0]
+    20/47: $10\quotient[6:6]
+    21/47: $10\rem_shifted[15:0]
+    22/47: $9\remainder[7:0]
+    23/47: $9\quotient[7:7]
+    24/47: $9\rem_shifted[15:0]
+    25/47: $8\remainder[7:0]
+    26/47: $8\quotient[8:8]
+    27/47: $8\rem_shifted[15:0]
+    28/47: $7\remainder[7:0]
+    29/47: $7\quotient[9:9]
+    30/47: $7\rem_shifted[15:0]
+    31/47: $6\remainder[7:0]
+    32/47: $6\quotient[10:10]
+    33/47: $6\rem_shifted[15:0]
+    34/47: $5\remainder[7:0]
+    35/47: $5\quotient[11:11]
+    36/47: $5\rem_shifted[15:0]
+    37/47: $4\remainder[7:0]
+    38/47: $4\quotient[12:12]
+    39/47: $4\rem_shifted[15:0]
+    40/47: $3\remainder[7:0]
+    41/47: $3\quotient[13:13]
+    42/47: $3\rem_shifted[15:0]
+    43/47: $2\remainder[7:0]
+    44/47: $2\quotient[14:14]
+    45/47: $2\rem_shifted[15:0]
+    46/47: $1\remainder[7:0]
+    47/47: $1\quotient[15:15]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\divider_16_8_comb.\i' from process `\divider_16_8_comb.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-div-16bit/v1/generated.v:15$2'.
+No latch inferred for signal `\divider_16_8_comb.\quotient' from process `\divider_16_8_comb.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-div-16bit/v1/generated.v:15$2'.
+No latch inferred for signal `\divider_16_8_comb.\remainder' from process `\divider_16_8_comb.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-div-16bit/v1/generated.v:15$2'.
+No latch inferred for signal `\divider_16_8_comb.\rem_shifted' from process `\divider_16_8_comb.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-div-16bit/v1/generated.v:15$2'.
+No latch inferred for signal `\divider_16_8_comb.\rem_high' from process `\divider_16_8_comb.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-div-16bit/v1/generated.v:15$2'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 31 empty switches in `\divider_16_8_comb.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-div-16bit/v1/generated.v:15$2'.
+Removing empty process `divider_16_8_comb.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-div-16bit/v1/generated.v:15$2'.
+Cleaned up 31 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module divider_16_8_comb.
+
+4. Executing JSON backend.
+
+End of script. Logfile hash: 69d6dc5932, time: 0.02s, user: 0.01s, system: 0.01s, MEM: 61.36 MB peak
+Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 65% 2x read_verilog (0 sec), 12% 2x write_json (0 sec), ...

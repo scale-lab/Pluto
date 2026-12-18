@@ -1,0 +1,20 @@
+Yosys not found on the system. Running within Singularity container.
+Generating LALR tables
+WARNING: 183 shift/reduce conflicts
+Top Module:  thermometer_detector
+OpenSTA not found on the system. Running within Singularity container.
+{
+  "area": 142.6368,
+  "gate_count": 15.0,
+  "gate_count_before_techmap": 45.0,
+  "num_wires": 16.0,
+  "num_wires_before_techmap": 49.0,
+  "comb_cells": 15.0,
+  "seq_cells": 0.0,
+  "delay": 1.1,
+  "static_power": 6.88e-11,
+  "switching_power": 0.00138,
+  "internal_power": 0.00218,
+  "total_power": 0.00356,
+  "time": 3.575726270675659
+}

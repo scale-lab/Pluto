@@ -1,0 +1,739 @@
+{
+  "creator": "Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)",
+  "modules": {
+    "thermometer_detector": {
+      "attributes": {
+        "dynports": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001",
+        "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:1.1-42.10"
+      },
+      "parameter_default_values": {
+        "DATA_WIDTH": "00000000000000000000000000001000"
+      },
+      "ports": {
+        "codeIn": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ]
+        },
+        "isThermometer": {
+          "direction": "output",
+          "bits": [ 10 ]
+        }
+      },
+      "cells": {
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$3": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0" ],
+            "B": [ 11 ],
+            "Y": [ 12, 13, 14, 15 ]
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$4": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 12, 13, 14, 15 ],
+            "B": [ 16 ],
+            "Y": [ 17, 18, 19, 20 ]
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$5": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18, 19, 20 ],
+            "B": [ 21 ],
+            "Y": [ 22, 23, 24, 25 ]
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$6": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 22, 23, 24, 25 ],
+            "B": [ 26 ],
+            "Y": [ 27, 28, 29, 30 ]
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$7": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 27, 28, 29, 30 ],
+            "B": [ 31 ],
+            "Y": [ 32, 33, 34, 35 ]
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$8": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 32, 33, 34, 35 ],
+            "B": [ 36 ],
+            "Y": [ 37, 38, 39, 40 ]
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$9": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 37, 38, 39, 40 ],
+            "B": [ 41 ],
+            "Y": [ 42, 43, 44, 45 ]
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:36$10": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:36.23-36.51"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9 ],
+            "Y": [ 46 ]
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:37$11": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:37.23-37.51"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2, 3, 4, 5, 6, 7, 8, 9 ],
+            "B": [ "1", "1", "1", "1", "1", "1", "1", "1" ],
+            "Y": [ 47 ]
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40$12": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40.29-40.50"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 42, 43, 44, 45 ],
+            "B": [ "1", "0", "0", "0" ],
+            "Y": [ 48 ]
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40$14": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40.28-40.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 48 ],
+            "B": [ 49 ],
+            "Y": [ 50 ]
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40$16": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40.28-40.78"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 50 ],
+            "B": [ 51 ],
+            "Y": [ 10 ]
+          }
+        },
+        "$logic_not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40$13": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40.55-40.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 46 ],
+            "Y": [ 49 ]
+          }
+        },
+        "$logic_not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40$15": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40.69-40.78"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 47 ],
+            "Y": [ 51 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$17": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "B": [ 3 ],
+            "Y": [ 11 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$18": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 4 ],
+            "Y": [ 16 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$19": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 5 ],
+            "Y": [ 21 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$20": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5 ],
+            "B": [ 6 ],
+            "Y": [ 26 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$21": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6 ],
+            "B": [ 7 ],
+            "Y": [ 31 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$22": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 7 ],
+            "B": [ 8 ],
+            "Y": [ 36 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$23": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8 ],
+            "B": [ 9 ],
+            "Y": [ 41 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0\\count[3:0]": {
+          "hide_name": 1,
+          "bits": [ 42, 43, 44, 45 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:27.5-32.8"
+          }
+        },
+        "$0\\j[31:0]": {
+          "hide_name": 1,
+          "bits": [ "1", "1", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:27.5-32.8"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$3_Y": {
+          "hide_name": 1,
+          "bits": [ 12, 13, 14, 15 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$4_Y": {
+          "hide_name": 1,
+          "bits": [ 17, 18, 19, 20 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$5_Y": {
+          "hide_name": 1,
+          "bits": [ 22, 23, 24, 25 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$6_Y": {
+          "hide_name": 1,
+          "bits": [ 27, 28, 29, 30 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$7_Y": {
+          "hide_name": 1,
+          "bits": [ 32, 33, 34, 35 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$8_Y": {
+          "hide_name": 1,
+          "bits": [ 37, 38, 39, 40 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30$9_Y": {
+          "hide_name": 1,
+          "bits": [ 42, 43, 44, 45 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:30.21-30.43"
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:36$10_Y": {
+          "hide_name": 1,
+          "bits": [ 46 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:36.23-36.51"
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:37$11_Y": {
+          "hide_name": 1,
+          "bits": [ 47 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:37.23-37.51"
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40$12_Y": {
+          "hide_name": 1,
+          "bits": [ 48 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40.29-40.50"
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40$14_Y": {
+          "hide_name": 1,
+          "bits": [ 50 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40.28-40.65"
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40$16_Y": {
+          "hide_name": 1,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40.28-40.78"
+          }
+        },
+        "$logic_not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40$13_Y": {
+          "hide_name": 1,
+          "bits": [ 49 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40.55-40.65"
+          }
+        },
+        "$logic_not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40$15_Y": {
+          "hide_name": 1,
+          "bits": [ 51 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:40.69-40.78"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$17_Y": {
+          "hide_name": 1,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$18_Y": {
+          "hide_name": 1,
+          "bits": [ 16 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$19_Y": {
+          "hide_name": 1,
+          "bits": [ 21 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$20_Y": {
+          "hide_name": 1,
+          "bits": [ 26 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$21_Y": {
+          "hide_name": 1,
+          "bits": [ 31 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$22_Y": {
+          "hide_name": 1,
+          "bits": [ 36 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19$23_Y": {
+          "hide_name": 1,
+          "bits": [ 41 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:19.37-19.60"
+          }
+        },
+        "all_ones": {
+          "hide_name": 0,
+          "bits": [ 47 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:37.10-37.18"
+          }
+        },
+        "all_zeros": {
+          "hide_name": 0,
+          "bits": [ 46 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:36.10-36.19"
+          }
+        },
+        "codeIn": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:4.34-4.40"
+          }
+        },
+        "count": {
+          "hide_name": 0,
+          "bits": [ 42, 43, 44, 45 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:26.32-26.37"
+          }
+        },
+        "isThermometer": {
+          "hide_name": 0,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:5.34-5.47"
+          }
+        },
+        "j": {
+          "hide_name": 0,
+          "bits": [ "1", "1", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+          "signed": 1,
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:25.13-25.14"
+          }
+        },
+        "transition_count": {
+          "hide_name": 0,
+          "bits": [ 42, 43, 44, 45 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:24.33-24.49"
+          }
+        },
+        "transitions": {
+          "hide_name": 0,
+          "bits": [ 11, 16, 21, 26, 31, 36, 41 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/thermometer_code_detector/v2/generated.v:15.27-15.38"
+          }
+        }
+      }
+    }
+  }
+}

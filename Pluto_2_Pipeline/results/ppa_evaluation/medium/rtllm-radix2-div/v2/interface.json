@@ -1,0 +1,69 @@
+{
+  "status": "OK",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "rst": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "sign": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "opn_valid": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "res_ready": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "dividend": {
+      "direction": "input",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "divisor": {
+      "direction": "input",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "res_valid": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "result": {
+      "direction": "output",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    }
+  },
+  "parameter_defaults": {}
+}

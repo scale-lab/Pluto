@@ -1,0 +1,34 @@
+{
+  "status": "OK",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "areset": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "d": {
+      "direction": "input",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "q": {
+      "direction": "output",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    }
+  },
+  "parameter_defaults": {}
+}

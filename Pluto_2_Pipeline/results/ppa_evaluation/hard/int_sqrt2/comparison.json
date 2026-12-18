@@ -1,0 +1,20 @@
+{
+  "benchmark": "hard/int_sqrt2",
+  "equivalence": "RTL_SYNTAX_ERROR",
+  "v1_generation": "REUSED",
+  "v1_synthesis": "INCOMPLETE",
+  "v2_generation": "OK",
+  "v2_synthesis": "INCOMPLETE",
+  "v2_area": 43.792,
+  "v2_total_power": 4.81e-11,
+  "v2_gate_count": 9.0,
+  "eqy_exit_code": 1,
+  "v1_rtl_valid": "NO",
+  "v1_rtl_check": "SYNTAX_ERROR",
+  "v2_rtl_valid": "YES",
+  "v2_rtl_check": "OK",
+  "interface_match": "UNKNOWN",
+  "parameter_defaults_match": "UNKNOWN",
+  "ppa_comparable": "NO",
+  "failure_reason": "RTL_SYNTAX_ERROR; interface_match=UNKNOWN; parameter_defaults_match=UNKNOWN; v1_synthesis=INCOMPLETE; v2_synthesis=INCOMPLETE"
+}

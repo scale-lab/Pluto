@@ -1,0 +1,43 @@
+{
+  "status": "OK",
+  "ports": {
+    "din": {
+      "direction": "input",
+      "width": 3,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "sortit": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "resetn": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "dout": {
+      "direction": "output",
+      "width": 25,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    }
+  },
+  "parameter_defaults": {
+    "BITWIDTH": "00000000000000000000000000000011"
+  }
+}

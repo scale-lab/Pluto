@@ -1,0 +1,24 @@
+[gold]
+read_verilog -sv /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/fsm/v1/generated.v
+hierarchy -check -auto-top
+rename -top top
+
+[gate]
+read_verilog -sv /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/fsm/v2/generated.v
+hierarchy -check -auto-top
+rename -top top
+
+[script]
+prep -top top
+memory_map
+
+[collect top]
+group *
+
+[strategy sat]
+use sat
+depth 20
+
+[strategy prove]
+use sby
+engine smtbmc

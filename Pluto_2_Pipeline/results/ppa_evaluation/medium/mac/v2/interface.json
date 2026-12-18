@@ -1,0 +1,99 @@
+{
+  "status": "OK",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "rst": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "start": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "A1": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "A2": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "A3": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "A4": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "B1": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "B2": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "B3": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "B4": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "Z": {
+      "direction": "output",
+      "width": 34,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "done": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    }
+  },
+  "parameter_defaults": {
+    "W": "00000000000000000000000000010000"
+  }
+}

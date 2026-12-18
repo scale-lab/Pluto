@@ -1,0 +1,987 @@
+{
+  "creator": "Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)",
+  "modules": {
+    "fifo_history_buffer": {
+      "attributes": {
+        "dynports": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001",
+        "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:1.1-63.10"
+      },
+      "parameter_default_values": {
+        "DATA_WIDTH": "00000000000000000000000000001000"
+      },
+      "ports": {
+        "clk": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "resetn": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "din": {
+          "direction": "input",
+          "bits": [ 4, 5, 6, 7, 8, 9, 10, 11 ]
+        },
+        "wr": {
+          "direction": "input",
+          "bits": [ 12 ]
+        },
+        "dout": {
+          "direction": "output",
+          "bits": [ 13, 14, 15, 16, 17, 18, 19, 20 ]
+        },
+        "full": {
+          "direction": "output",
+          "bits": [ 21 ]
+        },
+        "empty": {
+          "direction": "output",
+          "bits": [ 22 ]
+        }
+      },
+      "cells": {
+        "$auto$proc_dff.cc:220:proc_dff$29": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 23 ]
+          }
+        },
+        "$auto$proc_dff.cc:220:proc_dff$34": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 24 ]
+          }
+        },
+        "$auto$proc_dff.cc:220:proc_dff$41": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 25 ]
+          }
+        },
+        "$auto$proc_dff.cc:242:proc_dff$38": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 26, 27, 28, 29, 30, 31, 32, 33 ],
+            "B": [ 34, 35, 36, 37, 38, 39, 40, 41 ],
+            "S": [ 3 ],
+            "Y": [ 42, 43, 44, 45, 46, 47, 48, 49 ]
+          }
+        },
+        "$auto$proc_dff.cc:242:proc_dff$45": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 50, 51, 52, 53, 54, 55, 56, 57 ],
+            "B": [ 58, 59, 60, 61, 62, 63, 64, 65 ],
+            "S": [ 3 ],
+            "Y": [ 66, 67, 68, 69, 70, 71, 72, 73 ]
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:23$1": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:23.20-23.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "Y": [ 76 ]
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:24$2": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:24.20-24.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "B": [ "1", "0" ],
+            "Y": [ 77 ]
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:27$5": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:27.21-27.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "Y": [ 22 ]
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:28$6": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:28.21-28.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "B": [ "0", "1" ],
+            "Y": [ 21 ]
+          }
+        },
+        "$logic_not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:31$8": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:31.13-31.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 78 ]
+          }
+        },
+        "$procdff$33": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:30.5-61.8"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 79, 80 ],
+            "Q": [ 74, 75 ]
+          }
+        },
+        "$procdff$40": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:30.5-61.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 42, 43, 44, 45, 46, 47, 48, 49 ],
+            "Q": [ 26, 27, 28, 29, 30, 31, 32, 33 ]
+          }
+        },
+        "$procdff$47": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:30.5-61.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 66, 67, 68, 69, 70, 71, 72, 73 ],
+            "Q": [ 50, 51, 52, 53, 54, 55, 56, 57 ]
+          }
+        },
+        "$procmux$10": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000011",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:47.24-47.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:36.17-57.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 50, 51, 52, 53, 54, 55, 56, 57 ],
+            "B": [ 4, 5, 6, 7, 8, 9, 10, 11, 4, 5, 6, 7, 8, 9, 10, 11, 4, 5, 6, 7, 8, 9, 10, 11 ],
+            "S": [ 81, 82, 83 ],
+            "Y": [ 84, 85, 86, 87, 88, 89, 90, 91 ]
+          }
+        },
+        "$procmux$11_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:47.24-47.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:36.17-57.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "B": [ "0", "1" ],
+            "Y": [ 81 ]
+          }
+        },
+        "$procmux$12_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:41.24-41.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:36.17-57.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "B": [ "1", "0" ],
+            "Y": [ 82 ]
+          }
+        },
+        "$procmux$13_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:36.33-36.33|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:36.17-57.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "Y": [ 83 ]
+          }
+        },
+        "$procmux$14": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:35.17-35.19|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:35.13-58.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 50, 51, 52, 53, 54, 55, 56, 57 ],
+            "B": [ 84, 85, 86, 87, 88, 89, 90, 91 ],
+            "S": [ 12 ],
+            "Y": [ 58, 59, 60, 61, 62, 63, 64, 65 ]
+          }
+        },
+        "$procmux$17": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000010",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:47.24-47.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:36.17-57.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 26, 27, 28, 29, 30, 31, 32, 33 ],
+            "B": [ 50, 51, 52, 53, 54, 55, 56, 57, 50, 51, 52, 53, 54, 55, 56, 57 ],
+            "S": [ 92, 93 ],
+            "Y": [ 94, 95, 96, 97, 98, 99, 100, 101 ]
+          }
+        },
+        "$procmux$18_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:47.24-47.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:36.17-57.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "B": [ "0", "1" ],
+            "Y": [ 92 ]
+          }
+        },
+        "$procmux$19_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:41.24-41.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:36.17-57.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "B": [ "1", "0" ],
+            "Y": [ 93 ]
+          }
+        },
+        "$procmux$20": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:35.17-35.19|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:35.13-58.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 26, 27, 28, 29, 30, 31, 32, 33 ],
+            "B": [ 94, 95, 96, 97, 98, 99, 100, 101 ],
+            "S": [ 12 ],
+            "Y": [ 34, 35, 36, 37, 38, 39, 40, 41 ]
+          }
+        },
+        "$procmux$23": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000011",
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:47.24-47.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:36.17-57.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0" ],
+            "B": [ 74, 75, "0", "1", "1", "0" ],
+            "S": [ 102, 103, 104 ],
+            "Y": [ 105, 106 ]
+          }
+        },
+        "$procmux$24_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:47.24-47.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:36.17-57.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "B": [ "0", "1" ],
+            "Y": [ 102 ]
+          }
+        },
+        "$procmux$25_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:41.24-41.24|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:36.17-57.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "B": [ "1", "0" ],
+            "Y": [ 103 ]
+          }
+        },
+        "$procmux$26_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:36.33-36.33|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:36.17-57.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "Y": [ 104 ]
+          }
+        },
+        "$procmux$27": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:35.17-35.19|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:35.13-58.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75 ],
+            "B": [ 105, 106 ],
+            "S": [ 12 ],
+            "Y": [ 79, 80 ]
+          }
+        },
+        "$ternary$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:23$4": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:23.19-25.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 107, 108, 109, 110, 111, 112, 113, 114 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 76 ],
+            "Y": [ 13, 14, 15, 16, 17, 18, 19, 20 ]
+          }
+        },
+        "$ternary$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:24$3": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:24.19-25.30"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 26, 27, 28, 29, 30, 31, 32, 33 ],
+            "B": [ 50, 51, 52, 53, 54, 55, 56, 57 ],
+            "S": [ 77 ],
+            "Y": [ 107, 108, 109, 110, 111, 112, 113, 114 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0\\entry_newer[7:0]": {
+          "hide_name": 1,
+          "bits": [ 58, 59, 60, 61, 62, 63, 64, 65 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:30.5-61.8"
+          }
+        },
+        "$0\\entry_older[7:0]": {
+          "hide_name": 1,
+          "bits": [ 34, 35, 36, 37, 38, 39, 40, 41 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:30.5-61.8"
+          }
+        },
+        "$0\\occupancy[1:0]": {
+          "hide_name": 1,
+          "bits": [ 79, 80 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:30.5-61.8"
+          }
+        },
+        "$auto$rtlil.cc:3255:Not$30": {
+          "hide_name": 1,
+          "bits": [ 23 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3255:Not$35": {
+          "hide_name": 1,
+          "bits": [ 24 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3255:Not$42": {
+          "hide_name": 1,
+          "bits": [ 25 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$32": {
+          "hide_name": 1,
+          "bits": [ 23 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$37": {
+          "hide_name": 1,
+          "bits": [ 24 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$44": {
+          "hide_name": 1,
+          "bits": [ 25 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3390:Mux$39": {
+          "hide_name": 1,
+          "bits": [ 42, 43, 44, 45, 46, 47, 48, 49 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3390:Mux$46": {
+          "hide_name": 1,
+          "bits": [ 66, 67, 68, 69, 70, 71, 72, 73 ],
+          "attributes": {
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:23$1_Y": {
+          "hide_name": 1,
+          "bits": [ 76 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:23.20-23.34"
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:24$2_Y": {
+          "hide_name": 1,
+          "bits": [ 77 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:24.20-24.34"
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:27$5_Y": {
+          "hide_name": 1,
+          "bits": [ 22 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:27.21-27.35"
+          }
+        },
+        "$eq$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:28$6_Y": {
+          "hide_name": 1,
+          "bits": [ 21 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:28.21-28.35"
+          }
+        },
+        "$logic_not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:31$8_Y": {
+          "hide_name": 1,
+          "bits": [ 78 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:31.13-31.20"
+          }
+        },
+        "$procmux$10_Y": {
+          "hide_name": 1,
+          "bits": [ 84, 85, 86, 87, 88, 89, 90, 91 ],
+          "attributes": {
+          }
+        },
+        "$procmux$11_CMP": {
+          "hide_name": 1,
+          "bits": [ 81 ],
+          "attributes": {
+          }
+        },
+        "$procmux$12_CMP": {
+          "hide_name": 1,
+          "bits": [ 82 ],
+          "attributes": {
+          }
+        },
+        "$procmux$13_CMP": {
+          "hide_name": 1,
+          "bits": [ 83 ],
+          "attributes": {
+          }
+        },
+        "$procmux$14_Y": {
+          "hide_name": 1,
+          "bits": [ 58, 59, 60, 61, 62, 63, 64, 65 ],
+          "attributes": {
+          }
+        },
+        "$procmux$15_CMP": {
+          "hide_name": 1,
+          "bits": [ 12 ],
+          "attributes": {
+          }
+        },
+        "$procmux$17_Y": {
+          "hide_name": 1,
+          "bits": [ 94, 95, 96, 97, 98, 99, 100, 101 ],
+          "attributes": {
+          }
+        },
+        "$procmux$18_CMP": {
+          "hide_name": 1,
+          "bits": [ 92 ],
+          "attributes": {
+          }
+        },
+        "$procmux$19_CMP": {
+          "hide_name": 1,
+          "bits": [ 93 ],
+          "attributes": {
+          }
+        },
+        "$procmux$20_Y": {
+          "hide_name": 1,
+          "bits": [ 34, 35, 36, 37, 38, 39, 40, 41 ],
+          "attributes": {
+          }
+        },
+        "$procmux$21_CMP": {
+          "hide_name": 1,
+          "bits": [ 12 ],
+          "attributes": {
+          }
+        },
+        "$procmux$23_Y": {
+          "hide_name": 1,
+          "bits": [ 105, 106 ],
+          "attributes": {
+          }
+        },
+        "$procmux$24_CMP": {
+          "hide_name": 1,
+          "bits": [ 102 ],
+          "attributes": {
+          }
+        },
+        "$procmux$25_CMP": {
+          "hide_name": 1,
+          "bits": [ 103 ],
+          "attributes": {
+          }
+        },
+        "$procmux$26_CMP": {
+          "hide_name": 1,
+          "bits": [ 104 ],
+          "attributes": {
+          }
+        },
+        "$procmux$27_Y": {
+          "hide_name": 1,
+          "bits": [ 79, 80 ],
+          "attributes": {
+          }
+        },
+        "$procmux$28_CMP": {
+          "hide_name": 1,
+          "bits": [ 12 ],
+          "attributes": {
+          }
+        },
+        "$ternary$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:23$4_Y": {
+          "hide_name": 1,
+          "bits": [ 13, 14, 15, 16, 17, 18, 19, 20 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:23.19-25.30"
+          }
+        },
+        "$ternary$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:24$3_Y": {
+          "hide_name": 1,
+          "bits": [ 107, 108, 109, 110, 111, 112, 113, 114 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:24.19-25.30"
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:4.34-4.37"
+          }
+        },
+        "din": {
+          "hide_name": 0,
+          "bits": [ 4, 5, 6, 7, 8, 9, 10, 11 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:6.34-6.37"
+          }
+        },
+        "dout": {
+          "hide_name": 0,
+          "bits": [ 13, 14, 15, 16, 17, 18, 19, 20 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:8.34-8.38"
+          }
+        },
+        "empty": {
+          "hide_name": 0,
+          "bits": [ 22 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:10.34-10.39"
+          }
+        },
+        "entry_newer": {
+          "hide_name": 0,
+          "bits": [ 50, 51, 52, 53, 54, 55, 56, 57 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:20.26-20.37"
+          }
+        },
+        "entry_older": {
+          "hide_name": 0,
+          "bits": [ 26, 27, 28, 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:19.26-19.37"
+          }
+        },
+        "full": {
+          "hide_name": 0,
+          "bits": [ 21 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:9.34-9.38"
+          }
+        },
+        "occupancy": {
+          "hide_name": 0,
+          "bits": [ 74, 75 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:17.15-17.24"
+          }
+        },
+        "resetn": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:5.34-5.40"
+          }
+        },
+        "wr": {
+          "hide_name": 0,
+          "bits": [ 12 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/multibit_fifo/v2/generated.v:7.34-7.36"
+          }
+        }
+      }
+    }
+  }
+}

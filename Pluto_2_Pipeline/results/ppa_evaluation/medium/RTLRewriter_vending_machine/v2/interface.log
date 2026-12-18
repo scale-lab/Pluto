@@ -1,0 +1,87 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/interface.ys' --
+
+1. Executing Verilog-2005 frontend: /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v
+Parsing SystemVerilog input from `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v' to AST representation.
+Generating RTLIL representation for module `\vending_machine'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Finding top of design hierarchy..
+root of   0 design levels: vending_machine     
+Automatically selected vending_machine as design top module.
+
+2.2. Analyzing design hierarchy..
+Top module:  \vending_machine
+
+2.3. Analyzing design hierarchy..
+Top module:  \vending_machine
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:82$50 in module vending_machine.
+Marked 1 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:52$24 in module vending_machine.
+Marked 1 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:34$1 in module vending_machine.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 2 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \reset in `\vending_machine.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:52$24'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\vending_machine.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:82$50'.
+     1/1: $1\total_discount[1023:0]
+Creating decoders for process `\vending_machine.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:52$24'.
+     1/1: $0\state[3:0]
+Creating decoders for process `\vending_machine.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:34$1'.
+     1/1: $1\next_state[3:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\vending_machine.\total_discount' from process `\vending_machine.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:82$50'.
+No latch inferred for signal `\vending_machine.\next_state' from process `\vending_machine.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:34$1'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\vending_machine.\state' using process `\vending_machine.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:52$24'.
+  created $adff cell `$procdff$69' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\vending_machine.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:82$50'.
+Removing empty process `vending_machine.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:82$50'.
+Removing empty process `vending_machine.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:52$24'.
+Found and cleaned up 1 empty switch in `\vending_machine.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:34$1'.
+Removing empty process `vending_machine.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/RTLRewriter_vending_machine/v2/generated.v:34$1'.
+Cleaned up 2 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vending_machine.
+<suppressed ~25 debug messages>
+
+4. Executing JSON backend.
+
+End of script. Logfile hash: a501498980, time: 0.03s, user: 0.02s, system: 0.01s, MEM: 61.32 MB peak
+Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 26% 2x read_verilog (0 sec), 19% 2x write_json (0 sec), ...

@@ -1,0 +1,17 @@
+{
+  "benchmark": "medium/fibonacci",
+  "equivalence": "TOOL_ERROR",
+  "v1_generation": "REUSED",
+  "v1_synthesis": "INCOMPLETE",
+  "v2_generation": "OK",
+  "v2_synthesis": "INCOMPLETE",
+  "eqy_exit_code": 1,
+  "v1_rtl_valid": "UNKNOWN",
+  "v1_rtl_check": "ELABORATION_ERROR",
+  "v2_rtl_valid": "UNKNOWN",
+  "v2_rtl_check": "ELABORATION_ERROR",
+  "interface_match": "UNKNOWN",
+  "parameter_defaults_match": "UNKNOWN",
+  "ppa_comparable": "NO",
+  "failure_reason": "TOOL_ERROR; interface_match=UNKNOWN; parameter_defaults_match=UNKNOWN; v1_synthesis=INCOMPLETE; v2_synthesis=INCOMPLETE"
+}

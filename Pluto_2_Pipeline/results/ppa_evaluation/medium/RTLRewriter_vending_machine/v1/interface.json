@@ -1,0 +1,76 @@
+{
+  "status": "OK",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "reset": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "condition": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "sel": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "discountA": {
+      "direction": "input",
+      "width": 64,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "discountB": {
+      "direction": "input",
+      "width": 64,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "discountC": {
+      "direction": "input",
+      "width": 64,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "discountD": {
+      "direction": "input",
+      "width": 64,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "total_discount": {
+      "direction": "output",
+      "width": 64,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "sell_signal": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    }
+  },
+  "parameter_defaults": {}
+}

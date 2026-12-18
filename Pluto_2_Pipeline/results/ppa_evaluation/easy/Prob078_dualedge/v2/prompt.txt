@@ -1,0 +1,13 @@
+Implement a module with the following interface. All input and output ports are one bit unless otherwise specified.
+
+- input clk
+- input d
+- output q
+
+Build a circuit that functionally behaves like a dual-edge-triggered flip-flop. Capture d on both rising and falling edges of clk and present the captured value on q.
+
+The output retains the most recently captured value between clock edges.
+
+Do not use an always @(posedge clk or negedge clk) sensitivity list, since the circuit is intended to emulate dual-edge triggering using conventional FPGA-supported logic.
+
+No reset or initial output value is required.

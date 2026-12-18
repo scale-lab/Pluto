@@ -1,0 +1,25 @@
+EQY 14:42:52 [results] read_gold: starting process "yosys -ql results/gold.log results/gold.ys"
+EQY 14:42:52 [results] read_gold: Warning: Replacing memory \sum_stage with list of registers. See /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/accumulator/v1/generated.v:13
+EQY 14:42:52 [results] read_gate: starting process "yosys -ql results/gate.log results/gate.ys"
+EQY 14:42:52 [results] read_gold: finished (returncode=0)
+EQY 14:42:52 [results] read_gate: finished (returncode=0)
+EQY 14:42:52 [results] combine: starting process "yosys -ql results/combine.log results/combine.ys"
+EQY 14:42:52 [results] combine: finished (returncode=0)
+EQY 14:42:52 [results] partition: starting process "cd results; yosys -ql partition.log partition.ys"
+EQY 14:42:52 [results] partition: finished (returncode=0)
+EQY 14:42:52 [results] run: starting process "make -C results -f strategies.mk"
+EQY 14:42:53 [results] run: make: Entering directory '/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/accumulator/equivalence/results'
+EQY 14:42:53 [results] run: Running strategy 'sat' on 'top.count'..
+EQY 14:42:57 [results] run: Could not prove equivalence of partition 'top.count' using strategy 'sat'
+EQY 14:42:57 [results] run: Running strategy 'prove' on 'top.count'..
+EQY 14:42:58 [results] run: Could not prove equivalence of partition 'top.count' using strategy 'prove': partitions not equivalent
+EQY 14:42:58 [results] run: make -f strategies.mk summary
+EQY 14:42:58 [results] run: make[1]: Entering directory '/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/accumulator/equivalence/results'
+EQY 14:42:58 [results] run: make[1]: Leaving directory '/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/accumulator/equivalence/results'
+EQY 14:42:58 [results] run: make: Leaving directory '/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/accumulator/equivalence/results'
+EQY 14:42:58 [results] run: finished (returncode=0)
+EQY 14:42:58 [results] Warning: Failed to prove equivalence for 1/1 partitions:
+EQY 14:42:58 [results] Failed to prove equivalence of partition top.count
+EQY 14:42:58 [results] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:06 (6)
+EQY 14:42:58 [results] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:04 (4)
+EQY 14:42:58 [results] DONE (FAIL, rc=2)

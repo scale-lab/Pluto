@@ -1,0 +1,25 @@
+Implement a combinational integer square-root module.
+
+Input and Output Signals:
+
+in_0 - Signed 16-bit input.
+out - Signed 8-bit output.
+
+Functional Requirements:
+
+- For negative inputs, output zero.
+- For nonnegative inputs, output the integer square root
+  rounded down to the nearest integer.
+- The result ranges from 0 to 181.
+
+Output Interpretation:
+
+The output port is declared signed, but its bit pattern
+represents an unsigned integer square-root result.
+
+For example, an input of 32767 produces an output of 8'hB5,
+which represents 181 when interpreted as unsigned and -75
+when interpreted as signed.
+
+Zero and negative inputs both produce zero. There is no
+separate error or validity signal.

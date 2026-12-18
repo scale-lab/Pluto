@@ -1,0 +1,19 @@
+Find the number of consecutive trailing zero bits in the binary representation of the input din, starting from the least significant bit.
+
+The parameter DATA_WIDTH specifies the input width and defaults to 32 bits. DATA_WIDTH is a positive integer.
+
+Input and Output Signals:
+- din — Unsigned binary input vector of DATA_WIDTH bits.
+- dout — Unsigned binary count of consecutive trailing zero bits.
+
+The output width is the base-2 logarithm of DATA_WIDTH, rounded up to the nearest integer, plus one bit.
+
+Count consecutive zero bits starting from the least significant bit and proceeding toward the most significant bit until a set bit is encountered.
+
+If the least significant bit is 1, dout is zero. If all input bits are zero, dout equals DATA_WIDTH. Otherwise, dout equals the index of the least significant set bit, with indexing starting at zero.
+
+Unused upper output bits are zero.
+
+The circuit operates combinationally, without a clock, reset, or enable signal.
+
+The output is unspecified for inputs containing unknown (X) or high-impedance (Z) bits.

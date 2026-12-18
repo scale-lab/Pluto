@@ -1,0 +1,20 @@
+Design a Circuit for a Vending Machine
+This circuit simulates the operation of a vending machine. The vending machine processes discounts based on the selection signal sel and the condition signal condition. Depending on the state of these signals, the machine applies and sums the appropriate discounts. The machine uses a state machine to manage different states and transitions between them based on input conditions.
+
+Input and Output Signals
+clk - Clock signal.
+reset - Synchronous reset signal.
+condition - Control signal to determine state transitions.
+sel - Selection signal to choose between two sets of discounts.
+discountA, discountB, discountC, discountD - 64-bit discount values.
+total_discount - 64-bit output signal that holds the total calculated discount.
+sell_signal - Signal indicating whether a sale should be made.
+Signal Behavior
+State S0: Initializes with sell_signal set to 1 and transitions based on the condition signal.
+State S1: Continues with sell_signal set to 1 and transitions based on the condition signal.
+State S2: Sets sell_signal to 0 and transitions based on the condition signal.
+State S5: Sets sell_signal to 0 and transitions based on the condition signal.
+The total_discount is calculated based on the selection signal sel, choosing between discountA and discountB or discountC and discountD.
+Output Signals during Various Conditions
+total_discount - The result of adding the selected discounts, computed as (discountA + discountB) or (discountC + discountD) based on sel.
+sell_signal - Indicates whether a sale should occur based on the state.

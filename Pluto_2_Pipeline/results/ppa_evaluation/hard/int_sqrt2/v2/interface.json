@@ -1,0 +1,20 @@
+{
+  "status": "OK",
+  "ports": {
+    "in_0": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 1
+    },
+    "out": {
+      "direction": "output",
+      "width": 8,
+      "offset": 0,
+      "upto": 0,
+      "signed": 1
+    }
+  },
+  "parameter_defaults": {}
+}

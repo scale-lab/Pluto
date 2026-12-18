@@ -1,0 +1,30 @@
+{
+  "status": "OK",
+  "ports": {
+    "a": {
+      "direction": "input",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "b": {
+      "direction": "input",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "c": {
+      "direction": "output",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    }
+  },
+  "parameter_defaults": {
+    "N": "00000000000000000000000000100000",
+    "Q": "00000000000000000000000000001111"
+  }
+}

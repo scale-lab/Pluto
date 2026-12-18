@@ -1,0 +1,82 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/interface.ys' --
+
+1. Executing Verilog-2005 frontend: /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v
+Parsing SystemVerilog input from `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v' to AST representation.
+Generating RTLIL representation for module `\dual_edge_ff'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Finding top of design hierarchy..
+root of   0 design levels: dual_edge_ff        
+Automatically selected dual_edge_ff as design top module.
+
+2.2. Analyzing design hierarchy..
+Top module:  \dual_edge_ff
+
+2.3. Analyzing design hierarchy..
+Top module:  \dual_edge_ff
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\dual_edge_ff.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v:22$4'.
+Creating decoders for process `\dual_edge_ff.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v:18$3'.
+Creating decoders for process `\dual_edge_ff.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v:14$2'.
+Creating decoders for process `\dual_edge_ff.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v:10$1'.
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\dual_edge_ff.\q' using process `\dual_edge_ff.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v:22$4'.
+  created $dff cell `$procdff$5' with negative edge clock.
+Creating register for signal `\dual_edge_ff.\q' using process `\dual_edge_ff.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v:18$3'.
+  created $dff cell `$procdff$6' with positive edge clock.
+Creating register for signal `\dual_edge_ff.\q_negedge' using process `\dual_edge_ff.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v:14$2'.
+  created $dff cell `$procdff$7' with negative edge clock.
+Creating register for signal `\dual_edge_ff.\q_posedge' using process `\dual_edge_ff.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v:10$1'.
+  created $dff cell `$procdff$8' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `dual_edge_ff.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v:22$4'.
+Removing empty process `dual_edge_ff.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v:18$3'.
+Removing empty process `dual_edge_ff.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v:14$2'.
+Removing empty process `dual_edge_ff.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/Prob078_dualedge/v1/generated.v:10$1'.
+Cleaned up 0 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_edge_ff.
+
+4. Executing JSON backend.
+
+End of script. Logfile hash: 76015e0d1d, time: 0.02s, user: 0.01s, system: 0.01s, MEM: 60.00 MB peak
+Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 52% 2x read_verilog (0 sec), 20% 2x write_json (0 sec), ...

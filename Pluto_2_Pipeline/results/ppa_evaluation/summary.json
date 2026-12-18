@@ -1,0 +1,70 @@
+{
+  "benchmarks": 52,
+  "complete_ppa_pairs": 44,
+  "equivalence": {
+    "PROVED_EQUIVALENT": 17,
+    "TOOL_ERROR": 7,
+    "INTERFACE_MISMATCH": 15,
+    "TIMEOUT": 2,
+    "INCONCLUSIVE": 8,
+    "RTL_SYNTAX_ERROR": 2,
+    "NOT_RUN": 1
+  },
+  "comparable_pairs": 13,
+  "v1": {
+    "generation": {
+      "REUSED": 51,
+      "FAILED": 1
+    },
+    "synthesis": {
+      "OK": 44,
+      "INCOMPLETE": 7,
+      "NOT_RUN": 1
+    },
+    "synthesis_success_rate_pct": 84.61538461538461
+  },
+  "v2": {
+    "generation": {
+      "OK": 52
+    },
+    "synthesis": {
+      "OK": 48,
+      "INCOMPLETE": 4
+    },
+    "synthesis_success_rate_pct": 92.3076923076923
+  },
+  "comparable_improvements": {
+    "area": {
+      "n": 13,
+      "mean_pct": -0.9713918499672185,
+      "median_pct": 0.0,
+      "improved": 4,
+      "unchanged": 6,
+      "worsened": 3
+    },
+    "delay": {
+      "n": 13,
+      "mean_pct": 4.967207058695318,
+      "median_pct": 0.0,
+      "improved": 5,
+      "unchanged": 5,
+      "worsened": 3
+    },
+    "total_power": {
+      "n": 13,
+      "mean_pct": -17.019108451698894,
+      "median_pct": 0.0,
+      "improved": 4,
+      "unchanged": 6,
+      "worsened": 3
+    },
+    "gate_count": {
+      "n": 13,
+      "mean_pct": -1.0725714212759163,
+      "median_pct": 0.0,
+      "improved": 5,
+      "unchanged": 7,
+      "worsened": 1
+    }
+  }
+}

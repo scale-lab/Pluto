@@ -1,0 +1,21 @@
+{
+  "benchmark": "hard/matrix_vector_mult",
+  "equivalence": "TOOL_ERROR",
+  "v1_generation": "REUSED",
+  "v1_synthesis": "INCOMPLETE",
+  "v2_generation": "OK",
+  "v2_synthesis": "OK",
+  "v2_area": 48202.48,
+  "v2_delay": 6.19,
+  "v2_total_power": 0.198,
+  "v2_gate_count": 5735.0,
+  "eqy_exit_code": 1,
+  "v1_rtl_valid": "UNKNOWN",
+  "v1_rtl_check": "ELABORATION_ERROR",
+  "v2_rtl_valid": "YES",
+  "v2_rtl_check": "OK",
+  "interface_match": "UNKNOWN",
+  "parameter_defaults_match": "UNKNOWN",
+  "ppa_comparable": "NO",
+  "failure_reason": "TOOL_ERROR; interface_match=UNKNOWN; parameter_defaults_match=UNKNOWN; v1_synthesis=INCOMPLETE"
+}

@@ -1,0 +1,16 @@
+Build a parallel-input, serial-output circuit that outputs the bits of a captured input value (din), one bit at a time, starting with the least significant bit.
+The parameter DATA_WIDTH specifies the width of din and defaults to 32 bits.
+Input and Output Signals
+- clk - Rising-edge clock signal.
+- resetn - Asynchronous active-low reset signal.
+- din [DATA_WIDTH-1:0] - Parallel input value.
+- din_en - Single-bit loading enable, sampled on rising clock edges.
+- dout - Single-bit registered serial output.
+When resetn is asserted low, the stored input value and dout are cleared to zero asynchronously. Reset takes priority over all other operations. After reset release, normal operation resumes on rising clock edges.
+On each rising edge when resetn is high:
+- If din_en is high, capture din, restart the shifting sequence, and output din[0].
+- If din_en is low and additional bits remain, output the next captured bit in increasing bit-index order.
+- If all bits have been output, set dout to zero until a new input is loaded.
+Loading takes priority over ongoing shifting. If din_en remains high, capture and restart on every rising edge. Changes to din while din_en is low do not affect the captured value.
+The first bit is output on the loading edge; the final bit is output DATA_WIDTH-1 cycles later if no new load or reset occurs. The output becomes zero on the following rising edge.
+No output-valid, busy, or completion signal is provided. Idle zeros cannot be distinguished from zero-valued data bits using dout alone.

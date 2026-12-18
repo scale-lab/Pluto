@@ -1,0 +1,22 @@
+{
+  "status": "OK",
+  "ports": {
+    "gray": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "bin": {
+      "direction": "output",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    }
+  },
+  "parameter_defaults": {
+    "DATA_WIDTH": "00000000000000000000000000010000"
+  }
+}

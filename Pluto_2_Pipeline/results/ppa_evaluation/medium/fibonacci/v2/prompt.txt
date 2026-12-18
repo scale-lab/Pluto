@@ -1,0 +1,22 @@
+Implement a combinational Verilog module that computes the Fibonacci number corresponding to a signed 8-bit input index.
+
+Input and Output Signals:
+
+in_0 - Signed 8-bit input representing the Fibonacci term index, ranging from -128 to 127.
+out - Signed 16-bit output representing the corresponding Fibonacci number.
+
+Operation:
+
+The Fibonacci sequence is defined as:
+
+F(0) = 0
+F(1) = 1
+F(n) = F(n-1) + F(n-2), for n >= 2.
+
+When in_0 is zero or negative, out is zero.
+
+When in_0 is positive, out represents F(in_0).
+
+If the mathematical result exceeds the signed 16-bit range, retain its least significant 16 bits and interpret them as a signed two's complement value. No saturation is performed.
+
+The module operates combinationally. No clock, reset, handshake, overflow, or error status signals are provided.

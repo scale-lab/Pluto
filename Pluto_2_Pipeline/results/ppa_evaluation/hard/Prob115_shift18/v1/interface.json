@@ -1,0 +1,48 @@
+{
+  "status": "OK",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "load": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "ena": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "amount": {
+      "direction": "input",
+      "width": 2,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "data": {
+      "direction": "input",
+      "width": 64,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "q": {
+      "direction": "output",
+      "width": 64,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    }
+  },
+  "parameter_defaults": {}
+}

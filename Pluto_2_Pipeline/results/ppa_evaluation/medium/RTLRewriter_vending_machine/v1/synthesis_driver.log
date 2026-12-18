@@ -1,0 +1,20 @@
+Yosys not found on the system. Running within Singularity container.
+Generating LALR tables
+WARNING: 183 shift/reduce conflicts
+Top Module:  vending_machine
+OpenSTA not found on the system. Running within Singularity container.
+{
+  "area": 4825.8784,
+  "gate_count": 819.0,
+  "gate_count_before_techmap": 1021.0,
+  "num_wires": 761.0,
+  "num_wires_before_techmap": 963.0,
+  "comb_cells": 815.0,
+  "seq_cells": 4.0,
+  "delay": 10.28,
+  "static_power": 1.8e-09,
+  "switching_power": 0.001,
+  "internal_power": 0.00144,
+  "total_power": 0.00244,
+  "time": 4.7645423412323
+}

@@ -1,0 +1,9 @@
+Given a value, output its index in the standard binary-reflected Gray code sequence.
+The parameter DATA_WIDTH specifies both vector widths and defaults to 16 bits.
+The sequence is defined by G(k) = k ^ (k >> 1), where k is the unsigned binary index starting at zero, ^ denotes bitwise XOR, and >> denotes logical right shift.
+The conversion is defined by bin[DATA_WIDTH-1] = gray[DATA_WIDTH-1], and for each remaining bit i, bin[i] = bin[i+1] ^ gray[i]. Equivalently, each output bit is the XOR of the corresponding input bit and all more significant input bits.
+Input and Output Signals
+- gray [DATA_WIDTH-1:0] - Unsigned input Gray code value.
+- bin [DATA_WIDTH-1:0] - Unsigned binary index.
+The circuit operates combinationally without a clock, reset, or internal storage.
+In four-state simulation, unknown or high-impedance input bits propagate through the corresponding XOR operations.

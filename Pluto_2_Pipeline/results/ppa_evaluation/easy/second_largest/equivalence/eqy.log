@@ -1,0 +1,8 @@
+EQY 14:32:57 [results] read_gold: starting process "yosys -ql results/gold.log results/gold.ys"
+EQY 14:32:57 [results] read_gate: starting process "yosys -ql results/gate.log results/gate.ys"
+EQY 14:32:57 [results] read_gold: finished (returncode=0)
+EQY 14:32:57 [results] read_gate: finished (returncode=0)
+EQY 14:32:57 [results] combine: starting process "yosys -ql results/combine.log results/combine.ys"
+EQY 14:32:57 [results] combine: ERROR: No matching port in gate module was found for \din!
+EQY 14:32:57 [results] combine: finished (returncode=1)
+ERROR: Failed to combine designs. For details see 'results/combine.log'.

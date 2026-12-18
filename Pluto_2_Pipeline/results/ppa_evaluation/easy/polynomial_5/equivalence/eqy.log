@@ -1,0 +1,24 @@
+EQY 14:26:29 [results] read_gold: starting process "yosys -ql results/gold.log results/gold.ys"
+EQY 14:26:30 [results] read_gate: starting process "yosys -ql results/gate.log results/gate.ys"
+EQY 14:26:30 [results] read_gold: finished (returncode=0)
+EQY 14:26:30 [results] read_gate: finished (returncode=0)
+EQY 14:26:30 [results] combine: starting process "yosys -ql results/combine.log results/combine.ys"
+EQY 14:26:30 [results] combine: finished (returncode=0)
+EQY 14:26:30 [results] partition: starting process "cd results; yosys -ql partition.log partition.ys"
+EQY 14:26:30 [results] partition: finished (returncode=0)
+EQY 14:26:30 [results] run: starting process "make -C results -f strategies.mk"
+EQY 14:26:30 [results] run: make: Entering directory '/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/polynomial_5/equivalence/results'
+EQY 14:26:30 [results] run: make: Warning: File 'strategies.mk' has modification time 0.0035 s in the future
+EQY 14:26:30 [results] run: Running strategy 'sat' on 'top.out'..
+EQY 14:27:20 [results] run: Proved equivalence of partition 'top.out' using strategy 'sat'
+EQY 14:27:20 [results] run: make -f strategies.mk summary
+EQY 14:27:20 [results] run: make[1]: Entering directory '/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/polynomial_5/equivalence/results'
+EQY 14:27:20 [results] run: make[1]: Leaving directory '/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/polynomial_5/equivalence/results'
+EQY 14:27:20 [results] run: make: warning:  Clock skew detected.  Your build may be incomplete.
+EQY 14:27:20 [results] run: make: Leaving directory '/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/polynomial_5/equivalence/results'
+EQY 14:27:20 [results] run: finished (returncode=0)
+EQY 14:27:20 [results] Successfully proved equivalence of partition top.out
+EQY 14:27:20 [results] Successfully proved designs equivalent
+EQY 14:27:20 [results] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:50 (50)
+EQY 14:27:20 [results] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:49 (49)
+EQY 14:27:20 [results] DONE (PASS, rc=0)

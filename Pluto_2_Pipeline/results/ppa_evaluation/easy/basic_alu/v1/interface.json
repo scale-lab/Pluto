@@ -1,0 +1,62 @@
+{
+  "status": "OK",
+  "ports": {
+    "a": {
+      "direction": "input",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "b": {
+      "direction": "input",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "a_plus_b": {
+      "direction": "output",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "a_minus_b": {
+      "direction": "output",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "not_a": {
+      "direction": "output",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "a_and_b": {
+      "direction": "output",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "a_or_b": {
+      "direction": "output",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "a_xor_b": {
+      "direction": "output",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    }
+  },
+  "parameter_defaults": {}
+}

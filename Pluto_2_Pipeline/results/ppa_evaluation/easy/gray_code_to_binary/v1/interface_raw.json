@@ -1,0 +1,260 @@
+{
+  "creator": "Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)",
+  "modules": {
+    "gray_to_bin": {
+      "attributes": {
+        "dynports": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001",
+        "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:1.1-12.10"
+      },
+      "parameter_default_values": {
+        "WIDTH": "00000000000000000000000000001000"
+      },
+      "ports": {
+        "gray": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ]
+        },
+        "bin": {
+          "direction": "output",
+          "bits": [ 10, 11, 12, 13, 14, 15, 16, 9 ]
+        }
+      },
+      "cells": {
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$1": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 9 ],
+            "B": [ 8 ],
+            "Y": [ 16 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$2": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 16 ],
+            "B": [ 7 ],
+            "Y": [ 15 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$3": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 15 ],
+            "B": [ 6 ],
+            "Y": [ 14 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$4": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 14 ],
+            "B": [ 5 ],
+            "Y": [ 13 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$5": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13 ],
+            "B": [ 4 ],
+            "Y": [ 12 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$6": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 12 ],
+            "B": [ 3 ],
+            "Y": [ 11 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$7": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 11 ],
+            "B": [ 2 ],
+            "Y": [ 10 ]
+          }
+        }
+      },
+      "netnames": {
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$1_Y": {
+          "hide_name": 1,
+          "bits": [ 16 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$2_Y": {
+          "hide_name": 1,
+          "bits": [ 15 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$3_Y": {
+          "hide_name": 1,
+          "bits": [ 14 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$4_Y": {
+          "hide_name": 1,
+          "bits": [ 13 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$5_Y": {
+          "hide_name": 1,
+          "bits": [ 12 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$6_Y": {
+          "hide_name": 1,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9$7_Y": {
+          "hide_name": 1,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:9.29-9.47"
+          }
+        },
+        "bin": {
+          "hide_name": 0,
+          "bits": [ 10, 11, 12, 13, 14, 15, 16, 9 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:3.29-3.32"
+          }
+        },
+        "gray": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/easy/gray_code_to_binary/v1/generated.v:2.29-2.33"
+          }
+        }
+      }
+    }
+  }
+}

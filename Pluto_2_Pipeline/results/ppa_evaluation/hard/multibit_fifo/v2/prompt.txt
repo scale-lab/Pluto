@@ -1,0 +1,47 @@
+Design a multi-bit FIFO-style history buffer with two entries
+of DATA_WIDTH bits each. DATA_WIDTH is a positive integer
+parameter with a default value of 8.
+
+The buffer supports write operations and provides the oldest
+retained word at its output without an additional output
+register.
+
+Input and Output Signals:
+
+clk - Clock signal.
+resetn - Active-low reset signal.
+din - DATA_WIDTH-bit input data.
+wr - Active-high write enable.
+dout - DATA_WIDTH-bit output data.
+full - Full buffer indicator.
+empty - Empty buffer indicator.
+
+Functional Requirements:
+
+On each rising edge of clk, when resetn is high:
+
+- If wr is high, insert din as the newest entry and retain
+  the previous newest entry as the older entry.
+- If wr is low, retain the current state.
+
+There are three occupancy states:
+
+1. Empty: No valid entries. dout = 0, empty = 1, full = 0.
+2. Intermediate: One valid entry. dout reflects that entry,
+   empty = 0, full = 0.
+3. Full: Two valid entries. dout reflects the older entry,
+   empty = 0, full = 1.
+
+Writing to a full buffer is valid and discards the oldest
+entry. The buffer remains full.
+
+The output reflects the stored data combinationally after
+each write edge, without an additional clock cycle of latency.
+
+There is no read-enable, dequeue, or consumer handshake.
+Occupancy cannot decrease except through reset.
+
+Reset takes priority over writes and returns the buffer
+to the empty state. Reset may be synchronous or asynchronous.
+Internal storage need not be cleared if the required empty
+state and output behavior are preserved.

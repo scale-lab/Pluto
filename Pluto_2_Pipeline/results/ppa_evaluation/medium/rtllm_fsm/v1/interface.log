@@ -1,0 +1,93 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/interface.ys' --
+
+1. Executing Verilog-2005 frontend: /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v
+Parsing SystemVerilog input from `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v' to AST representation.
+Generating RTLIL representation for module `\sequence_detector_mealy'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Finding top of design hierarchy..
+root of   0 design levels: sequence_detector_mealy
+Automatically selected sequence_detector_mealy as design top module.
+
+2.2. Analyzing design hierarchy..
+Top module:  \sequence_detector_mealy
+
+2.3. Analyzing design hierarchy..
+Top module:  \sequence_detector_mealy
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v:65$4 in module sequence_detector_mealy.
+Marked 6 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v:20$1 in module sequence_detector_mealy.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 2 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \RST in `\sequence_detector_mealy.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v:65$4'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~6 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\sequence_detector_mealy.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v:65$4'.
+     1/2: $0\current_state[2:0]
+     2/2: $4\MATCH[0:0]
+Creating decoders for process `\sequence_detector_mealy.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v:20$1'.
+     1/9: $6\next_state[2:0]
+     2/9: $3\MATCH[0:0]
+     3/9: $2\MATCH[0:0]
+     4/9: $5\next_state[2:0]
+     5/9: $4\next_state[2:0]
+     6/9: $3\next_state[2:0]
+     7/9: $2\next_state[2:0]
+     8/9: $1\next_state[2:0]
+     9/9: $1\MATCH[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\sequence_detector_mealy.\MATCH' from process `\sequence_detector_mealy.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v:20$1'.
+No latch inferred for signal `\sequence_detector_mealy.\next_state' from process `\sequence_detector_mealy.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v:20$1'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\sequence_detector_mealy.\MATCH' using process `\sequence_detector_mealy.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v:65$4'.
+  created $adff cell `$procdff$69' with positive edge clock and positive level reset.
+Creating register for signal `\sequence_detector_mealy.\current_state' using process `\sequence_detector_mealy.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v:65$4'.
+  created $adff cell `$procdff$72' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `sequence_detector_mealy.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v:65$4'.
+Found and cleaned up 6 empty switches in `\sequence_detector_mealy.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v:20$1'.
+Removing empty process `sequence_detector_mealy.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fsm/v1/generated.v:20$1'.
+Cleaned up 6 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sequence_detector_mealy.
+<suppressed ~6 debug messages>
+
+4. Executing JSON backend.
+
+End of script. Logfile hash: ad82963e0d, time: 0.02s, user: 0.01s, system: 0.01s, MEM: 61.36 MB peak
+Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 48% 2x read_verilog (0 sec), 18% 2x write_json (0 sec), ...

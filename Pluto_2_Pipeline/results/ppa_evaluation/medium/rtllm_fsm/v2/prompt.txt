@@ -1,0 +1,41 @@
+Implement a Mealy FSM detecting overlapping occurrences
+of the input sequence 10011.
+
+Input Signals:
+
+IN - Single-bit input.
+CLK - Clock.
+RST - Active-high asynchronous reset.
+
+Output Signals:
+
+MATCH - Single-bit sequence detection output.
+
+Operation:
+
+Active-high asynchronous reset returns the FSM to
+its initial state s0, resulting in MATCH being low.
+
+State transitions occur on rising edges of CLK.
+
+State Transition Table:
+
+State    IN=0    IN=1
+s0       s0      s1
+s1       s2      s1
+s2       s3      s1
+s3       s0      s4
+s4       s2      s5
+s5       s2      s1
+
+During normal operation, MATCH is a combinational
+output that is high when the current state is s4
+and IN=1, and low otherwise.
+
+MATCH is not a registered one-clock-cycle pulse.
+
+Continuous input and overlapping detection are supported.
+Equivalent state encodings are permitted.
+
+IN is assumed to satisfy setup and hold requirements
+relative to CLK. No input synchronizer is provided.

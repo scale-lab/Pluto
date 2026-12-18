@@ -1,0 +1,316 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/interface.ys' --
+
+1. Executing Verilog-2005 frontend: /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v
+Parsing SystemVerilog input from `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v' to AST representation.
+Generating RTLIL representation for module `\bubble_sort_8words'.
+Warning: Replacing memory \sort_arr with list of registers. See /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:45, /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:39
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Finding top of design hierarchy..
+root of   0 design levels: bubble_sort_8words  
+Automatically selected bubble_sort_8words as design top module.
+
+2.2. Analyzing design hierarchy..
+Top module:  \bubble_sort_8words
+
+2.3. Analyzing design hierarchy..
+Top module:  \bubble_sort_8words
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 30 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24 in module bubble_sort_8words.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 38 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~30 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+     1/162: $15\sort_arr[1][2:0]
+     2/162: $9\sort_arr[0][2:0]
+     3/162: $30\tmp[2:0]
+     4/162: $13\sort_arr[2][2:0]
+     5/162: $14\sort_arr[1][2:0]
+     6/162: $29\tmp[2:0]
+     7/162: $13\sort_arr[1][2:0]
+     8/162: $8\sort_arr[0][2:0]
+     9/162: $28\tmp[2:0]
+    10/162: $11\sort_arr[3][2:0]
+    11/162: $12\sort_arr[2][2:0]
+    12/162: $27\tmp[2:0]
+    13/162: $11\sort_arr[2][2:0]
+    14/162: $12\sort_arr[1][2:0]
+    15/162: $26\tmp[2:0]
+    16/162: $11\sort_arr[1][2:0]
+    17/162: $7\sort_arr[0][2:0]
+    18/162: $25\tmp[2:0]
+    19/162: $9\sort_arr[4][2:0]
+    20/162: $10\sort_arr[3][2:0]
+    21/162: $24\tmp[2:0]
+    22/162: $9\sort_arr[3][2:0]
+    23/162: $10\sort_arr[2][2:0]
+    24/162: $23\tmp[2:0]
+    25/162: $9\sort_arr[2][2:0]
+    26/162: $10\sort_arr[1][2:0]
+    27/162: $22\tmp[2:0]
+    28/162: $9\sort_arr[1][2:0]
+    29/162: $6\sort_arr[0][2:0]
+    30/162: $21\tmp[2:0]
+    31/162: $7\sort_arr[5][2:0]
+    32/162: $8\sort_arr[4][2:0]
+    33/162: $20\tmp[2:0]
+    34/162: $7\sort_arr[4][2:0]
+    35/162: $8\sort_arr[3][2:0]
+    36/162: $19\tmp[2:0]
+    37/162: $7\sort_arr[3][2:0]
+    38/162: $8\sort_arr[2][2:0]
+    39/162: $18\tmp[2:0]
+    40/162: $7\sort_arr[2][2:0]
+    41/162: $8\sort_arr[1][2:0]
+    42/162: $17\tmp[2:0]
+    43/162: $7\sort_arr[1][2:0]
+    44/162: $5\sort_arr[0][2:0]
+    45/162: $16\tmp[2:0]
+    46/162: $5\sort_arr[6][2:0]
+    47/162: $6\sort_arr[5][2:0]
+    48/162: $15\tmp[2:0]
+    49/162: $5\sort_arr[5][2:0]
+    50/162: $6\sort_arr[4][2:0]
+    51/162: $14\tmp[2:0]
+    52/162: $5\sort_arr[4][2:0]
+    53/162: $6\sort_arr[3][2:0]
+    54/162: $13\tmp[2:0]
+    55/162: $5\sort_arr[3][2:0]
+    56/162: $6\sort_arr[2][2:0]
+    57/162: $12\tmp[2:0]
+    58/162: $5\sort_arr[2][2:0]
+    59/162: $6\sort_arr[1][2:0]
+    60/162: $11\tmp[2:0]
+    61/162: $5\sort_arr[1][2:0]
+    62/162: $4\sort_arr[0][2:0]
+    63/162: $10\tmp[2:0]
+    64/162: $3\sort_arr[7][2:0]
+    65/162: $4\sort_arr[6][2:0]
+    66/162: $9\tmp[2:0]
+    67/162: $3\sort_arr[6][2:0]
+    68/162: $4\sort_arr[5][2:0]
+    69/162: $8\tmp[2:0]
+    70/162: $3\sort_arr[5][2:0]
+    71/162: $4\sort_arr[4][2:0]
+    72/162: $7\tmp[2:0]
+    73/162: $3\sort_arr[4][2:0]
+    74/162: $4\sort_arr[3][2:0]
+    75/162: $6\tmp[2:0]
+    76/162: $3\sort_arr[3][2:0]
+    77/162: $4\sort_arr[2][2:0]
+    78/162: $5\tmp[2:0]
+    79/162: $3\sort_arr[2][2:0]
+    80/162: $4\sort_arr[1][2:0]
+    81/162: $4\tmp[2:0]
+    82/162: $3\sort_arr[1][2:0]
+    83/162: $3\sort_arr[0][2:0]
+    84/162: $3\tmp[2:0]
+    85/162: $0\dout[24:0] [23:21]
+    86/162: $0\dout[24:0] [20:18]
+    87/162: $0\dout[24:0] [17:15]
+    88/162: $0\dout[24:0] [14:12]
+    89/162: $0\dout[24:0] [11:9]
+    90/162: $0\dout[24:0] [8:6]
+    91/162: $0\dout[24:0] [5:3]
+    92/162: $0\dout[24:0] [2:0]
+    93/162: $0\dout[24:0] [24]
+    94/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:32$15_DATA[2:0]$82
+    95/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:32$15_ADDR[2:0]$81
+    96/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$23_EN[2:0]$99
+    97/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$23_DATA[2:0]$98
+    98/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$22_EN[2:0]$97
+    99/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$22_DATA[2:0]$96
+   100/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$21_EN[2:0]$95
+   101/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$21_DATA[2:0]$94
+   102/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$20_EN[2:0]$93
+   103/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$20_DATA[2:0]$92
+   104/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$19_EN[2:0]$91
+   105/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$19_DATA[2:0]$90
+   106/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$18_EN[2:0]$89
+   107/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$18_DATA[2:0]$88
+   108/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$17_EN[2:0]$87
+   109/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$17_DATA[2:0]$86
+   110/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$16_EN[2:0]$85
+   111/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$16_DATA[2:0]$84
+   112/162: $2\sort_arr[7][2:0]
+   113/162: $2\sort_arr[6][2:0]
+   114/162: $2\sort_arr[5][2:0]
+   115/162: $2\sort_arr[4][2:0]
+   116/162: $2\sort_arr[3][2:0]
+   117/162: $2\sort_arr[2][2:0]
+   118/162: $2\sort_arr[1][2:0]
+   119/162: $2\sort_arr[0][2:0]
+   120/162: $2\tmp[2:0]
+   121/162: $2\j[31:0]
+   122/162: $2\i[31:0]
+   123/162: $1\i[31:0]
+   124/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$14_EN[2:0]$60
+   125/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$13_EN[2:0]$59
+   126/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$12_EN[2:0]$58
+   127/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$11_EN[2:0]$57
+   128/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$10_EN[2:0]$56
+   129/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$9_EN[2:0]$55
+   130/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$8_EN[2:0]$54
+   131/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$7_EN[2:0]$53
+   132/162: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:32$15_EN[2:0]$83
+   133/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$23_EN[2:0]$79
+   134/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$23_DATA[2:0]$78
+   135/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$22_EN[2:0]$77
+   136/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$22_DATA[2:0]$76
+   137/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$21_EN[2:0]$75
+   138/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$21_DATA[2:0]$74
+   139/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$20_EN[2:0]$73
+   140/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$20_DATA[2:0]$72
+   141/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$19_EN[2:0]$71
+   142/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$19_DATA[2:0]$70
+   143/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$18_EN[2:0]$69
+   144/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$18_DATA[2:0]$68
+   145/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$17_EN[2:0]$67
+   146/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$17_DATA[2:0]$66
+   147/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$16_EN[2:0]$65
+   148/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$16_DATA[2:0]$64
+   149/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:32$15_EN[2:0]$63
+   150/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:32$15_DATA[2:0]$62
+   151/162: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:32$15_ADDR[2:0]$61
+   152/162: $1\sort_arr[7][2:0]
+   153/162: $1\sort_arr[6][2:0]
+   154/162: $1\sort_arr[5][2:0]
+   155/162: $1\sort_arr[4][2:0]
+   156/162: $1\sort_arr[3][2:0]
+   157/162: $1\sort_arr[2][2:0]
+   158/162: $1\sort_arr[1][2:0]
+   159/162: $1\sort_arr[0][2:0]
+   160/162: $1\tmp[2:0]
+   161/162: $1\j[31:0]
+   162/162: $0\write_idx[2:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\bubble_sort_8words.\i' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1247' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.\dout' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1248' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.\write_idx' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1249' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.\j' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1250' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.\tmp' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1251' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.\sort_arr[0]' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1252' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.\sort_arr[1]' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1253' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.\sort_arr[2]' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1254' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.\sort_arr[3]' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1255' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.\sort_arr[4]' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1256' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.\sort_arr[5]' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1257' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.\sort_arr[6]' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1258' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.\sort_arr[7]' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1259' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$7_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1260' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$8_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1261' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$9_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1262' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$10_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1263' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$11_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1264' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$12_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1265' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$13_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1266' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:27$14_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1267' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:32$15_ADDR' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1268' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:32$15_DATA' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1269' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:32$15_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1270' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$16_DATA' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1271' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$16_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1272' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$17_DATA' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1273' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$17_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1274' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$18_DATA' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1275' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$18_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1276' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$19_DATA' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1277' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$19_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1278' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$20_DATA' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1279' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$20_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1280' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$21_DATA' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1281' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$21_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1282' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$22_DATA' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1283' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$22_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1284' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$23_DATA' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1285' with positive edge clock.
+Creating register for signal `\bubble_sort_8words.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:55$23_EN' using process `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+  created $dff cell `$procdff$1286' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 30 empty switches in `\bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+Removing empty process `bubble_sort_8words.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:21$24'.
+Cleaned up 30 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bubble_sort_8words.
+<suppressed ~284 debug messages>
+
+4. Executing JSON backend.
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: f68b516607, time: 0.07s, user: 0.05s, system: 0.01s, MEM: 61.30 MB peak
+Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 49% 2x read_verilog (0 sec), 24% 1x proc_mux (0 sec), ...

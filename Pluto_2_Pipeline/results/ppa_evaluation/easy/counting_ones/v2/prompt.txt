@@ -1,0 +1,16 @@
+Given an input binary value, output the number of bits that are equal to 1.
+
+The parameter DATA_WIDTH specifies the input width and defaults to 16. DATA_WIDTH is a positive integer.
+
+Input and Output Signals
+
+din - Unsigned input binary vector of DATA_WIDTH bits.
+dout - Unsigned binary count of the number of bits equal to 1 in din. The output width is the base-2 logarithm of DATA_WIDTH, rounded up to the nearest integer, plus one bit.
+
+The output represents a count from 0 to DATA_WIDTH inclusive. An all-zero input produces 0, and an all-one input produces DATA_WIDTH. Unused upper output bits are zero.
+
+The circuit operates combinationally, without a clock, reset, enable, handshake signals, or internal storage.
+
+In four-state simulation, only input bits equal to logic 1 contribute to the count.
+
+Implement the design in SystemVerilog.

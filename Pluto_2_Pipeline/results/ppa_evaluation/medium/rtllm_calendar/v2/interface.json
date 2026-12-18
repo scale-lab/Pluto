@@ -1,0 +1,41 @@
+{
+  "status": "OK",
+  "ports": {
+    "CLK": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "RST": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "Hours": {
+      "direction": "output",
+      "width": 6,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "Mins": {
+      "direction": "output",
+      "width": 6,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "Secs": {
+      "direction": "output",
+      "width": 6,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    }
+  },
+  "parameter_defaults": {}
+}

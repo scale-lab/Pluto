@@ -1,0 +1,15 @@
+{
+  "area": 5243.7792,
+  "gate_count": 687.0,
+  "gate_count_before_techmap": 930.0,
+  "num_wires": 678.0,
+  "num_wires_before_techmap": 906.0,
+  "comb_cells": 671.0,
+  "seq_cells": 16.0,
+  "delay": 8.42,
+  "static_power": 2.04e-09,
+  "switching_power": 0.00556,
+  "internal_power": 0.00815,
+  "total_power": 0.0137,
+  "time": 4.1735734939575195
+}

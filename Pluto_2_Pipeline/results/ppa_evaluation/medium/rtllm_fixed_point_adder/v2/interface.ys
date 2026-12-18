@@ -1,0 +1,4 @@
+read_verilog -sv "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/generated.v"
+hierarchy -check -auto-top
+proc
+write_json "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_fixed_point_adder/v2/interface_raw.json"

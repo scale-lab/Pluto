@@ -1,0 +1,17 @@
+Design a simple combinational Arithmetic Logic Unit (ALU) which performs a set of operations on two unsigned input operands a and b. The outputs of each operation are sent to the corresponding output signal - a_plus_b, a_minus_b, not_a, a_and_b, a_or_b, and a_xor_b.
+
+The ALU is an important part of many modern computing systems. Conventional ALUs receive two operands from an external control unit, as well as an opcode which determines the type of calculation to perform. For this question, we've simplified the behavior such that the ALU produces all outputs at once.
+
+Implement the ALU in SystemVerilog using a module named opt_model. DATA_WIDTH defaults to 32 and defines the width of both inputs and all six outputs. All ports are unsigned four-state vectors with range [DATA_WIDTH-1:0]; outputs are declared as logic.
+
+Input and Output Signals
+a - First operand input
+b - Second operand input
+a_plus_b - Output a plus b, retaining the lower DATA_WIDTH bits and discarding carry-out
+a_minus_b - Output a minus b, retaining the lower DATA_WIDTH bits with wrap-around on underflow
+not_a - Output not a (ones complement)
+a_and_b - Output a bitwise-and b
+a_or_b - Output a bitwise-or b
+a_xor_b - Output a bitwise exclusive-or b
+
+Addition and subtraction use unsigned arithmetic modulo 2^DATA_WIDTH for known binary inputs, without saturation or carry, borrow, or overflow flags. Bitwise operations act on corresponding bits of the equal-width operands. Use standard SystemVerilog arithmetic and bitwise operator semantics (+, -, ~, &, |, ^), including their four-state simulation semantics. The outputs are combinational functions of the inputs, with no clock, reset, enable, valid signals, or internal storage.

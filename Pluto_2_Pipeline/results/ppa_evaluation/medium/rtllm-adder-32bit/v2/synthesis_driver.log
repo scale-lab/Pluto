@@ -1,0 +1,20 @@
+Yosys not found on the system. Running within Singularity container.
+Generating LALR tables
+WARNING: 183 shift/reduce conflicts
+Top Module:  cla_32
+OpenSTA not found on the system. Running within Singularity container.
+{
+  "area": 865.8304,
+  "gate_count": 97.0,
+  "gate_count_before_techmap": 159.0,
+  "num_wires": 68.0,
+  "num_wires_before_techmap": 140.0,
+  "comb_cells": 97.0,
+  "seq_cells": 0.0,
+  "delay": 11.94,
+  "static_power": 2.03e-10,
+  "switching_power": 0.0136,
+  "internal_power": 0.0163,
+  "total_power": 0.0299,
+  "time": 3.5318188667297363
+}

@@ -174,3 +174,36 @@ Archived results: results/specification_repair/ contains the original automated 
 - Perform subsequent specification and documentation revisions to standardize final repair records.
 
 **Final results:** The authoritative reviewed specifications and repair documentation are located in `problems/`.
+
+## Stage 6: PPA Evaluation
+
+**Scripts:**
+- `evaluation/pluto_ppa_eval_v4.py`
+- `evaluation/run_ppa_eval_v4.sh`
+
+**Purpose:** Evaluate the impact of specification repairs on RTL generation, synthesis success, and hardware efficiency.
+
+**Inputs:**
+- Original and repaired specifications
+- Original Pluto synthesis infrastructure
+- SKY130 Liberty file and synthesis container
+- OSS CAD Suite
+
+**Outputs:**
+- Generated RTL and generation metadata
+- Interface inspection and equivalence results
+- Area, delay, total power, and gate count measurements
+- `comparison.csv`, `summary.json`, and `run_config.json`
+
+**Methodology:**
+- Generate RTL from original and repaired specifications using matching LLM settings.
+- Inspect elaborated interfaces and parameter defaults using Yosys.
+- Measure PPA using Pluto's existing Yosys/OpenSTA synthesis infrastructure.
+- Compare generated RTL using EQY.
+- Restrict percentage improvements to equivalent pairs with matching interfaces, parameter defaults, and successful synthesis.
+
+**Experimental results:** 52 repaired benchmarks were evaluated, yielding 44 complete PPA pairs and 13 strictly comparable pairs. Synthesis success increased from 84.62% to 92.31%.
+
+**Archived results:** `results/ppa_evaluation/` contains experimental configurations, generated RTL, measurements, and comparison results. Temporary tool workspaces are excluded.
+
+**Implementation notes:** The evaluation scripts retain Oscar-specific environment paths. Equivalence is checked between generated V1 and V2 RTL, rather than independently against reference RTL.

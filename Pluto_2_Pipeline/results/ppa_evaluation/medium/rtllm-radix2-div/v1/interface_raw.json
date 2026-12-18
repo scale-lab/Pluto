@@ -1,0 +1,3653 @@
+{
+  "creator": "Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)",
+  "modules": {
+    "radix2_divider_8bit": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:1.1-127.10"
+      },
+      "ports": {
+        "clk": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "rst": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "sign": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "dividend": {
+          "direction": "input",
+          "bits": [ 5, 6, 7, 8, 9, 10, 11, 12 ]
+        },
+        "divisor": {
+          "direction": "input",
+          "bits": [ 13, 14, 15, 16, 17, 18, 19, 20 ]
+        },
+        "opn_valid": {
+          "direction": "input",
+          "bits": [ 21 ]
+        },
+        "res_valid": {
+          "direction": "output",
+          "bits": [ 22 ]
+        },
+        "result": {
+          "direction": "output",
+          "bits": [ 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38 ]
+        }
+      },
+      "cells": {
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:102$55": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:102.37-102.56"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 39, 40, 41, 42, 43, 44, 45, 46 ],
+            "B": [ "1" ],
+            "Y": [ 47, 48, 49, 50, 51, 52, 53, 54 ]
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:110$56": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:110.28-110.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 55, 56, 57, 58 ],
+            "B": [ "1" ],
+            "Y": [ 59, 60, 61, 62 ]
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31$5": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31.44-31.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126 ]
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32$10": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32.44-32.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190 ]
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:46$17": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:46.28-46.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 191, 192, 193, 194, 195, 196, 197, 198 ],
+            "B": [ "1" ],
+            "Y": [ 199, 200, 201, 202, 203, 204, 205, 206 ]
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:52$18": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001010",
+            "Y_WIDTH": "00000000000000000000000000001010"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:52.35-52.72"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 207, 208, 209, 210, 211, 212, 213, 214, "0", "0" ],
+            "B": [ 215, 216, 217, 218, 219, 220, 221, 222, "0", "0" ],
+            "Y": [ 223, 224, 225, 226, 227, 228, 229, 230, 231, 232 ]
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:97$49": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:97.37-97.56"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 233, 234, 235, 236, 237, 238, 239, 240 ],
+            "B": [ "1" ],
+            "Y": [ 241, 242, 243, 244, 245, 246, 247, 248 ]
+          }
+        },
+        "$auto$proc_dff.cc:242:proc_dff$236": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 249, 250, 251, 252, 253, 254, 255, 256 ],
+            "B": [ 257, 258, 259, 260, 261, 262, 263, 264 ],
+            "S": [ 3 ],
+            "Y": [ 265, 266, 267, 268, 269, 270, 271, 272 ]
+          }
+        },
+        "$auto$proc_dff.cc:242:proc_dff$241": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 273, 274, 275, 276, 277, 278, 279, 280 ],
+            "B": [ 281, 282, 283, 284, 285, 286, 287, 288 ],
+            "S": [ 3 ],
+            "Y": [ 289, 290, 291, 292, 293, 294, 295, 296 ]
+          }
+        },
+        "$auto$proc_dff.cc:242:proc_dff$246": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 297 ],
+            "B": [ 298 ],
+            "S": [ 3 ],
+            "Y": [ 299 ]
+          }
+        },
+        "$auto$proc_dff.cc:242:proc_dff$251": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 300 ],
+            "B": [ 301 ],
+            "S": [ 3 ],
+            "Y": [ 302 ]
+          }
+        },
+        "$extend$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31$3": {
+          "hide_name": 1,
+          "type": "$pos",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31.44-31.53"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "Y": [ 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334 ]
+          }
+        },
+        "$extend$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31$6": {
+          "hide_name": 1,
+          "type": "$pos",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31.28-31.69"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "Y": [ 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366 ]
+          }
+        },
+        "$extend$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32$11": {
+          "hide_name": 1,
+          "type": "$pos",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32.28-32.68"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13, 14, 15, 16, 17, 18, 19, 20 ],
+            "Y": [ 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398 ]
+          }
+        },
+        "$extend$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32$8": {
+          "hide_name": 1,
+          "type": "$pos",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32.44-32.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13, 14, 15, 16, 17, 18, 19, 20 ],
+            "Y": [ 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430 ]
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101$50": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101.25-101.40"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 431 ],
+            "Y": [ 432 ]
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101$52": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101.25-101.63"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 432 ],
+            "B": [ 433 ],
+            "Y": [ 434 ]
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:120$58": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:120.26-120.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 22 ],
+            "B": [ 435 ],
+            "Y": [ 436 ]
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:45$15": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:45.22-45.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "B": [ 437 ],
+            "Y": [ 438 ]
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63$29": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "B": [ 439 ],
+            "Y": [ 440 ]
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96$44": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96.25-96.40"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 441 ],
+            "Y": [ 442 ]
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96$46": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96.25-96.63"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 442 ],
+            "B": [ 443 ],
+            "Y": [ 444 ]
+          }
+        },
+        "$logic_not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:120$57": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:120.39-120.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "Y": [ 435 ]
+          }
+        },
+        "$logic_not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:45$14": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:45.35-45.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 22 ],
+            "Y": [ 437 ]
+          }
+        },
+        "$logic_not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63$28": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.30-63.40"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 22 ],
+            "Y": [ 439 ]
+          }
+        },
+        "$ne$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101$51": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101.45-101.62"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 445, 207, 208, 209, 210, 211, 212, 213 ],
+            "Y": [ 433 ]
+          }
+        },
+        "$ne$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96$45": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96.45-96.62"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 207, 208, 209, 210, 211, 212, 213, 214 ],
+            "Y": [ 443 ]
+          }
+        },
+        "$not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:102$54": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:102.38-102.48"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 445, 207, 208, 209, 210, 211, 212, 213 ],
+            "Y": [ 39, 40, 41, 42, 43, 44, 45, 46 ]
+          }
+        },
+        "$not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31$4": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31.44-31.53"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334 ],
+            "Y": [ 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94 ]
+          }
+        },
+        "$not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32$9": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000100000",
+            "Y_WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32.44-32.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430 ],
+            "Y": [ 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158 ]
+          }
+        },
+        "$not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:46$16": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:46.29-46.41"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 446, 447, 448, 449, 450, 451, 452, 453 ],
+            "Y": [ 191, 192, 193, 194, 195, 196, 197, 198 ]
+          }
+        },
+        "$not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:97$48": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:97.38-97.48"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 207, 208, 209, 210, 211, 212, 213, 214 ],
+            "Y": [ 233, 234, 235, 236, 237, 238, 239, 240 ]
+          }
+        },
+        "$procdff$221": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "1",
+            "ARST_VALUE": "0",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 454 ],
+            "Q": [ 22 ]
+          }
+        },
+        "$procdff$224": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "1",
+            "ARST_VALUE": "0000000000000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470 ],
+            "Q": [ 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38 ]
+          }
+        },
+        "$procdff$227": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "1",
+            "ARST_VALUE": "000000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 471, 472, 473, 474, 475, 476, 477, 478, 479 ],
+            "Q": [ 445, 207, 208, 209, 210, 211, 212, 213, 214 ]
+          }
+        },
+        "$procdff$230": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "1",
+            "ARST_VALUE": "0000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 480, 481, 482, 483 ],
+            "Q": [ 55, 56, 57, 58 ]
+          }
+        },
+        "$procdff$233": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "1",
+            "ARST_VALUE": "0",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 484 ],
+            "Q": [ 485 ]
+          }
+        },
+        "$procdff$238": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 265, 266, 267, 268, 269, 270, 271, 272 ],
+            "Q": [ 257, 258, 259, 260, 261, 262, 263, 264 ]
+          }
+        },
+        "$procdff$243": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 289, 290, 291, 292, 293, 294, 295, 296 ],
+            "Q": [ 281, 282, 283, 284, 285, 286, 287, 288 ]
+          }
+        },
+        "$procdff$248": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 299 ],
+            "Q": [ 298 ]
+          }
+        },
+        "$procdff$253": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 302 ],
+            "Q": [ 301 ]
+          }
+        },
+        "$procdff$256": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "1",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:42.5-48.8"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 486, 487, 488, 489, 490, 491, 492, 493 ],
+            "Q": [ 215, 216, 217, 218, 219, 220, 221, 222 ]
+          }
+        },
+        "$procmux$103": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.21-71.27|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.17-119.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 301 ],
+            "B": [ 431 ],
+            "S": [ 58 ],
+            "Y": [ 494 ]
+          }
+        },
+        "$procmux$105": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ 494 ],
+            "S": [ 485 ],
+            "Y": [ 495 ]
+          }
+        },
+        "$procmux$108": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 495 ],
+            "B": [ "x" ],
+            "S": [ 440 ],
+            "Y": [ 496 ]
+          }
+        },
+        "$procmux$112": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.21-71.27|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.17-119.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 298 ],
+            "B": [ 441 ],
+            "S": [ 58 ],
+            "Y": [ 497 ]
+          }
+        },
+        "$procmux$114": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ 497 ],
+            "S": [ 485 ],
+            "Y": [ 498 ]
+          }
+        },
+        "$procmux$117": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 498 ],
+            "B": [ "x" ],
+            "S": [ 440 ],
+            "Y": [ 499 ]
+          }
+        },
+        "$procmux$120": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 301 ],
+            "B": [ 496 ],
+            "S": [ 485 ],
+            "Y": [ 500 ]
+          }
+        },
+        "$procmux$123": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 500 ],
+            "B": [ "x" ],
+            "S": [ 440 ],
+            "Y": [ 501 ]
+          }
+        },
+        "$procmux$126": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 298 ],
+            "B": [ 499 ],
+            "S": [ 485 ],
+            "Y": [ 502 ]
+          }
+        },
+        "$procmux$129": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 502 ],
+            "B": [ "x" ],
+            "S": [ 440 ],
+            "Y": [ 503 ]
+          }
+        },
+        "$procmux$132": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 281, 282, 283, 284, 285, 286, 287, 288 ],
+            "B": [ 504, 505, 506, 507, 508, 509, 510, 511 ],
+            "S": [ 485 ],
+            "Y": [ 512, 513, 514, 515, 516, 517, 518, 519 ]
+          }
+        },
+        "$procmux$135": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 512, 513, 514, 515, 516, 517, 518, 519 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 440 ],
+            "Y": [ 520, 521, 522, 523, 524, 525, 526, 527 ]
+          }
+        },
+        "$procmux$138": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 257, 258, 259, 260, 261, 262, 263, 264 ],
+            "B": [ 528, 529, 530, 531, 532, 533, 534, 535 ],
+            "S": [ 485 ],
+            "Y": [ 536, 537, 538, 539, 540, 541, 542, 543 ]
+          }
+        },
+        "$procmux$141": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 536, 537, 538, 539, 540, 541, 542, 543 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 440 ],
+            "Y": [ 544, 545, 546, 547, 548, 549, 550, 551 ]
+          }
+        },
+        "$procmux$144": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 501 ],
+            "B": [ 301 ],
+            "S": [ 440 ],
+            "Y": [ 300 ]
+          }
+        },
+        "$procmux$147": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 503 ],
+            "B": [ 298 ],
+            "S": [ 440 ],
+            "Y": [ 297 ]
+          }
+        },
+        "$procmux$150": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 520, 521, 522, 523, 524, 525, 526, 527 ],
+            "B": [ 281, 282, 283, 284, 285, 286, 287, 288 ],
+            "S": [ 440 ],
+            "Y": [ 273, 274, 275, 276, 277, 278, 279, 280 ]
+          }
+        },
+        "$procmux$153": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 544, 545, 546, 547, 548, 549, 550, 551 ],
+            "B": [ 257, 258, 259, 260, 261, 262, 263, 264 ],
+            "S": [ 440 ],
+            "Y": [ 249, 250, 251, 252, 253, 254, 255, 256 ]
+          }
+        },
+        "$procmux$157": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.21-71.27|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.17-119.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 485 ],
+            "B": [ "0" ],
+            "S": [ 58 ],
+            "Y": [ 552 ]
+          }
+        },
+        "$procmux$159": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 485 ],
+            "B": [ 552 ],
+            "S": [ 485 ],
+            "Y": [ 553 ]
+          }
+        },
+        "$procmux$162": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 553 ],
+            "B": [ "1" ],
+            "S": [ 440 ],
+            "Y": [ 484 ]
+          }
+        },
+        "$procmux$166": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.21-71.27|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.17-119.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 59, 60, 61, 62 ],
+            "B": [ "0", "0", "0", "0" ],
+            "S": [ 58 ],
+            "Y": [ 554, 555, 556, 557 ]
+          }
+        },
+        "$procmux$168": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 55, 56, 57, 58 ],
+            "B": [ 554, 555, 556, 557 ],
+            "S": [ 485 ],
+            "Y": [ 558, 559, 560, 561 ]
+          }
+        },
+        "$procmux$171": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 558, 559, 560, 561 ],
+            "B": [ "1", "0", "0", "0" ],
+            "S": [ 440 ],
+            "Y": [ 480, 481, 482, 483 ]
+          }
+        },
+        "$procmux$175": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:112.25-112.34|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:112.21-118.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", 445, 445, 207, 208, 209, 210, 211, 212 ],
+            "B": [ "1", 445, 223, 224, 225, 226, 227, 228, 229 ],
+            "S": [ 232 ],
+            "Y": [ 562, 563, 564, 565, 566, 567, 568, 569, 570 ]
+          }
+        },
+        "$procmux$178": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.21-71.27|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.17-119.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 562, 563, 564, 565, 566, 567, 568, 569, 570 ],
+            "B": [ 445, 207, 208, 209, 210, 211, 212, 213, 214 ],
+            "S": [ 58 ],
+            "Y": [ 571, 572, 573, 574, 575, 576, 577, 578, 579 ]
+          }
+        },
+        "$procmux$180": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 445, 207, 208, 209, 210, 211, 212, 213, 214 ],
+            "B": [ 571, 572, 573, 574, 575, 576, 577, 578, 579 ],
+            "S": [ 485 ],
+            "Y": [ 580, 581, 582, 583, 584, 585, 586, 587, 588 ]
+          }
+        },
+        "$procmux$183": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 580, 581, 582, 583, 584, 585, 586, 587, 588 ],
+            "B": [ "0", 589, 590, 591, 592, 593, 594, 595, 596 ],
+            "S": [ 440 ],
+            "Y": [ 471, 472, 473, 474, 475, 476, 477, 478, 479 ]
+          }
+        },
+        "$procmux$187": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.21-71.27|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.17-119.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38 ],
+            "B": [ 597, 598, 599, 600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612 ],
+            "S": [ 58 ],
+            "Y": [ 613, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628 ]
+          }
+        },
+        "$procmux$189": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38 ],
+            "B": [ 613, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628 ],
+            "S": [ 485 ],
+            "Y": [ 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644 ]
+          }
+        },
+        "$procmux$192": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644 ],
+            "B": [ 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38 ],
+            "S": [ 440 ],
+            "Y": [ 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470 ]
+          }
+        },
+        "$procmux$194": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:120.26-120.49|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:120.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 22 ],
+            "B": [ "0" ],
+            "S": [ 436 ],
+            "Y": [ 645 ]
+          }
+        },
+        "$procmux$198": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.21-71.27|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.17-119.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 22 ],
+            "B": [ "1" ],
+            "S": [ 58 ],
+            "Y": [ 646 ]
+          }
+        },
+        "$procmux$200": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 645 ],
+            "B": [ 646 ],
+            "S": [ 485 ],
+            "Y": [ 647 ]
+          }
+        },
+        "$procmux$203": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 647 ],
+            "B": [ "0" ],
+            "S": [ 440 ],
+            "Y": [ 454 ]
+          }
+        },
+        "$procmux$205": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:45.22-45.45|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:45.18-47.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 215, 216, 217, 218, 219, 220, 221, 222 ],
+            "B": [ 199, 200, 201, 202, 203, 204, 205, 206 ],
+            "S": [ 438 ],
+            "Y": [ 486, 487, 488, 489, 490, 491, 492, 493 ]
+          }
+        },
+        "$procmux$208": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:28.13-28.17|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:28.9-38.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13, 14, 15, 16, 17, 18, 19, 20 ],
+            "B": [ 648, 649, 650, 651, 652, 653, 654, 655 ],
+            "S": [ 4 ],
+            "Y": [ 446, 447, 448, 449, 450, 451, 452, 453 ]
+          }
+        },
+        "$procmux$211": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:28.13-28.17|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:28.9-38.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "B": [ 656, 657, 658, 659, 660, 661, 662, 663 ],
+            "S": [ 4 ],
+            "Y": [ 589, 590, 591, 592, 593, 594, 595, 596 ]
+          }
+        },
+        "$procmux$214": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:28.13-28.17|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:28.9-38.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ 20 ],
+            "S": [ 4 ],
+            "Y": [ 664 ]
+          }
+        },
+        "$procmux$217": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:28.13-28.17|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:28.9-38.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ 12 ],
+            "S": [ 4 ],
+            "Y": [ 441 ]
+          }
+        },
+        "$procmux$62": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101.25-101.63|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101.21-103.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 445, 207, 208, 209, 210, 211, 212, 213 ],
+            "B": [ 47, 48, 49, 50, 51, 52, 53, 54 ],
+            "S": [ 434 ],
+            "Y": [ 665, 666, 667, 668, 669, 670, 671, 672 ]
+          }
+        },
+        "$procmux$64": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.21-71.27|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.17-119.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 665, 666, 667, 668, 669, 670, 671, 672 ],
+            "S": [ 58 ],
+            "Y": [ 673, 674, 675, 676, 677, 678, 679, 680 ]
+          }
+        },
+        "$procmux$66": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 673, 674, 675, 676, 677, 678, 679, 680 ],
+            "S": [ 485 ],
+            "Y": [ 681, 682, 683, 684, 685, 686, 687, 688 ]
+          }
+        },
+        "$procmux$69": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 681, 682, 683, 684, 685, 686, 687, 688 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 440 ],
+            "Y": [ 597, 598, 599, 600, 601, 602, 603, 604 ]
+          }
+        },
+        "$procmux$74": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96.25-96.63|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96.21-98.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 207, 208, 209, 210, 211, 212, 213, 214 ],
+            "B": [ 241, 242, 243, 244, 245, 246, 247, 248 ],
+            "S": [ 444 ],
+            "Y": [ 689, 690, 691, 692, 693, 694, 695, 696 ]
+          }
+        },
+        "$procmux$76": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.21-71.27|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.17-119.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 689, 690, 691, 692, 693, 694, 695, 696 ],
+            "S": [ 58 ],
+            "Y": [ 697, 698, 699, 700, 701, 702, 703, 704 ]
+          }
+        },
+        "$procmux$78": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 697, 698, 699, 700, 701, 702, 703, 704 ],
+            "S": [ 485 ],
+            "Y": [ 705, 706, 707, 708, 709, 710, 711, 712 ]
+          }
+        },
+        "$procmux$81": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 705, 706, 707, 708, 709, 710, 711, 712 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 440 ],
+            "Y": [ 605, 606, 607, 608, 609, 610, 611, 612 ]
+          }
+        },
+        "$procmux$85": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.21-71.27|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.17-119.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 281, 282, 283, 284, 285, 286, 287, 288 ],
+            "B": [ 597, 598, 599, 600, 601, 602, 603, 604 ],
+            "S": [ 58 ],
+            "Y": [ 713, 714, 715, 716, 717, 718, 719, 720 ]
+          }
+        },
+        "$procmux$87": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 713, 714, 715, 716, 717, 718, 719, 720 ],
+            "S": [ 485 ],
+            "Y": [ 721, 722, 723, 724, 725, 726, 727, 728 ]
+          }
+        },
+        "$procmux$90": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 721, 722, 723, 724, 725, 726, 727, 728 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 440 ],
+            "Y": [ 504, 505, 506, 507, 508, 509, 510, 511 ]
+          }
+        },
+        "$procmux$94": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.21-71.27|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:71.17-119.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 257, 258, 259, 260, 261, 262, 263, 264 ],
+            "B": [ 605, 606, 607, 608, 609, 610, 611, 612 ],
+            "S": [ 58 ],
+            "Y": [ 729, 730, 731, 732, 733, 734, 735, 736 ]
+          }
+        },
+        "$procmux$96": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.26-70.35|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:70.22-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 729, 730, 731, 732, 733, 734, 735, 736 ],
+            "S": [ 485 ],
+            "Y": [ 737, 738, 739, 740, 741, 742, 743, 744 ]
+          }
+        },
+        "$procmux$99": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40|/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.13-123.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 737, 738, 739, 740, 741, 742, 743, 744 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 440 ],
+            "Y": [ 528, 529, 530, 531, 532, 533, 534, 535 ]
+          }
+        },
+        "$ternary$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31$7": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31.28-31.69"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366 ],
+            "B": [ 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126 ],
+            "S": [ 12 ],
+            "Y": [ 656, 657, 658, 659, 660, 661, 662, 663, 745, 746, 747, 748, 749, 750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 760, 761, 762, 763, 764, 765, 766, 767, 768 ]
+          }
+        },
+        "$ternary$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32$12": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32.28-32.68"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398 ],
+            "B": [ 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190 ],
+            "S": [ 20 ],
+            "Y": [ 648, 649, 650, 651, 652, 653, 654, 655, 769, 770, 771, 772, 773, 774, 775, 776, 777, 778, 779, 780, 781, 782, 783, 784, 785, 786, 787, 788, 789, 790, 791, 792 ]
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:93$43": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:93.31-93.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 441 ],
+            "B": [ 664 ],
+            "Y": [ 431 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0$unnamed_block$1.final_quo[7:0]$21": {
+          "hide_name": 1,
+          "bits": [ 273, 274, 275, 276, 277, 278, 279, 280 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$0$unnamed_block$1.final_rem[7:0]$20": {
+          "hide_name": 1,
+          "bits": [ 249, 250, 251, 252, 253, 254, 255, 256 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$0$unnamed_block$1.quo_neg[0:0]$23": {
+          "hide_name": 1,
+          "bits": [ 300 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$0$unnamed_block$1.rem_neg[0:0]$22": {
+          "hide_name": 1,
+          "bits": [ 297 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$0\\NEG_DIVISOR[7:0]": {
+          "hide_name": 1,
+          "bits": [ 486, 487, 488, 489, 490, 491, 492, 493 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:42.5-48.8"
+          }
+        },
+        "$0\\SR[8:0]": {
+          "hide_name": 1,
+          "bits": [ 471, 472, 473, 474, 475, 476, 477, 478, 479 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$0\\abs_dividend[7:0]": {
+          "hide_name": 1,
+          "bits": [ 589, 590, 591, 592, 593, 594, 595, 596 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27.5-39.8"
+          }
+        },
+        "$0\\abs_divisor[7:0]": {
+          "hide_name": 1,
+          "bits": [ 446, 447, 448, 449, 450, 451, 452, 453 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27.5-39.8"
+          }
+        },
+        "$0\\cnt[3:0]": {
+          "hide_name": 1,
+          "bits": [ 480, 481, 482, 483 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$0\\dividend_neg[0:0]": {
+          "hide_name": 1,
+          "bits": [ 441 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27.5-39.8"
+          }
+        },
+        "$0\\divisor_neg[0:0]": {
+          "hide_name": 1,
+          "bits": [ 664 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27.5-39.8"
+          }
+        },
+        "$0\\res_valid[0:0]": {
+          "hide_name": 1,
+          "bits": [ 454 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$0\\result[15:0]": {
+          "hide_name": 1,
+          "bits": [ 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$0\\start_cnt[0:0]": {
+          "hide_name": 1,
+          "bits": [ 484 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$1$unnamed_block$1.final_quo[7:0]$25": {
+          "hide_name": 1,
+          "bits": [ 273, 274, 275, 276, 277, 278, 279, 280 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$1$unnamed_block$1.final_rem[7:0]$24": {
+          "hide_name": 1,
+          "bits": [ 249, 250, 251, 252, 253, 254, 255, 256 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$1$unnamed_block$1.quo_neg[0:0]$27": {
+          "hide_name": 1,
+          "bits": [ 300 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$1$unnamed_block$1.rem_neg[0:0]$26": {
+          "hide_name": 1,
+          "bits": [ 297 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$1\\abs_dividend[7:0]": {
+          "hide_name": 1,
+          "bits": [ 589, 590, 591, 592, 593, 594, 595, 596 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27.5-39.8"
+          }
+        },
+        "$1\\abs_divisor[7:0]": {
+          "hide_name": 1,
+          "bits": [ 446, 447, 448, 449, 450, 451, 452, 453 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27.5-39.8"
+          }
+        },
+        "$1\\dividend_neg[0:0]": {
+          "hide_name": 1,
+          "bits": [ 441 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27.5-39.8"
+          }
+        },
+        "$1\\divisor_neg[0:0]": {
+          "hide_name": 1,
+          "bits": [ 664 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:27.5-39.8"
+          }
+        },
+        "$2$unnamed_block$1.final_quo[7:0]$31": {
+          "hide_name": 1,
+          "bits": [ 273, 274, 275, 276, 277, 278, 279, 280 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$2$unnamed_block$1.final_rem[7:0]$30": {
+          "hide_name": 1,
+          "bits": [ 249, 250, 251, 252, 253, 254, 255, 256 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$2$unnamed_block$1.quo_neg[0:0]$33": {
+          "hide_name": 1,
+          "bits": [ 300 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$2$unnamed_block$1.rem_neg[0:0]$32": {
+          "hide_name": 1,
+          "bits": [ 297 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$3$unnamed_block$1.final_quo[7:0]$36": {
+          "hide_name": 1,
+          "bits": [ 520, 521, 522, 523, 524, 525, 526, 527 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$3$unnamed_block$1.final_rem[7:0]$35": {
+          "hide_name": 1,
+          "bits": [ 544, 545, 546, 547, 548, 549, 550, 551 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$3$unnamed_block$1.quo_neg[0:0]$38": {
+          "hide_name": 1,
+          "bits": [ 501 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$3$unnamed_block$1.rem_neg[0:0]$37": {
+          "hide_name": 1,
+          "bits": [ 503 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$4$unnamed_block$1.final_quo[7:0]$40": {
+          "hide_name": 1,
+          "bits": [ 504, 505, 506, 507, 508, 509, 510, 511 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$4$unnamed_block$1.final_rem[7:0]$39": {
+          "hide_name": 1,
+          "bits": [ 528, 529, 530, 531, 532, 533, 534, 535 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$4$unnamed_block$1.quo_neg[0:0]$42": {
+          "hide_name": 1,
+          "bits": [ 496 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$4$unnamed_block$1.rem_neg[0:0]$41": {
+          "hide_name": 1,
+          "bits": [ 499 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$5$unnamed_block$1.final_quo[7:0]$53": {
+          "hide_name": 1,
+          "bits": [ 597, 598, 599, 600, 601, 602, 603, 604 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$5$unnamed_block$1.final_rem[7:0]$47": {
+          "hide_name": 1,
+          "bits": [ 605, 606, 607, 608, 609, 610, 611, 612 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:55.5-125.8"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:102$55_Y": {
+          "hide_name": 1,
+          "bits": [ 47, 48, 49, 50, 51, 52, 53, 54 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:102.37-102.56"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:110$56_Y": {
+          "hide_name": 1,
+          "bits": [ 59, 60, 61, 62 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:110.28-110.38"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31$5_Y": {
+          "hide_name": 1,
+          "bits": [ 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31.44-31.57"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32$10_Y": {
+          "hide_name": 1,
+          "bits": [ 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32.44-32.57"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:46$17_Y": {
+          "hide_name": 1,
+          "bits": [ 199, 200, 201, 202, 203, 204, 205, 206 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:46.28-46.49"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:52$18_Y": {
+          "hide_name": 1,
+          "bits": [ 223, 224, 225, 226, 227, 228, 229, 230, 231, 232 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:52.35-52.72"
+          }
+        },
+        "$add$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:97$49_Y": {
+          "hide_name": 1,
+          "bits": [ 241, 242, 243, 244, 245, 246, 247, 248 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:97.37-97.56"
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$220": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$223": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$226": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$229": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$232": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$235": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$240": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$245": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$250": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3259:ReduceOr$255": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3390:Mux$237": {
+          "hide_name": 1,
+          "bits": [ 265, 266, 267, 268, 269, 270, 271, 272 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3390:Mux$242": {
+          "hide_name": 1,
+          "bits": [ 289, 290, 291, 292, 293, 294, 295, 296 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3390:Mux$247": {
+          "hide_name": 1,
+          "bits": [ 299 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3390:Mux$252": {
+          "hide_name": 1,
+          "bits": [ 302 ],
+          "attributes": {
+          }
+        },
+        "$extend$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31$3_Y": {
+          "hide_name": 1,
+          "bits": [ 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31.44-31.53"
+          }
+        },
+        "$extend$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31$6_Y": {
+          "hide_name": 1,
+          "bits": [ 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31.28-31.69"
+          }
+        },
+        "$extend$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32$11_Y": {
+          "hide_name": 1,
+          "bits": [ 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32.28-32.68"
+          }
+        },
+        "$extend$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32$8_Y": {
+          "hide_name": 1,
+          "bits": [ 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32.44-32.52"
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101$50_Y": {
+          "hide_name": 1,
+          "bits": [ 432 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101.25-101.40"
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101$52_Y": {
+          "hide_name": 1,
+          "bits": [ 434 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101.25-101.63"
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:120$58_Y": {
+          "hide_name": 1,
+          "bits": [ 436 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:120.26-120.49"
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:45$15_Y": {
+          "hide_name": 1,
+          "bits": [ 438 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:45.22-45.45"
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63$29_Y": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.17-63.40"
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96$44_Y": {
+          "hide_name": 1,
+          "bits": [ 442 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96.25-96.40"
+          }
+        },
+        "$logic_and$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96$46_Y": {
+          "hide_name": 1,
+          "bits": [ 444 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96.25-96.63"
+          }
+        },
+        "$logic_not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:120$57_Y": {
+          "hide_name": 1,
+          "bits": [ 435 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:120.39-120.49"
+          }
+        },
+        "$logic_not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:45$14_Y": {
+          "hide_name": 1,
+          "bits": [ 437 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:45.35-45.45"
+          }
+        },
+        "$logic_not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63$28_Y": {
+          "hide_name": 1,
+          "bits": [ 439 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:63.30-63.40"
+          }
+        },
+        "$ne$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101$51_Y": {
+          "hide_name": 1,
+          "bits": [ 433 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:101.45-101.62"
+          }
+        },
+        "$ne$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96$45_Y": {
+          "hide_name": 1,
+          "bits": [ 443 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:96.45-96.62"
+          }
+        },
+        "$not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:102$54_Y": {
+          "hide_name": 1,
+          "bits": [ 39, 40, 41, 42, 43, 44, 45, 46 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:102.38-102.48"
+          }
+        },
+        "$not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31$4_Y": {
+          "hide_name": 1,
+          "bits": [ 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31.44-31.53"
+          }
+        },
+        "$not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32$9_Y": {
+          "hide_name": 1,
+          "bits": [ 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32.44-32.52"
+          }
+        },
+        "$not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:46$16_Y": {
+          "hide_name": 1,
+          "bits": [ 191, 192, 193, 194, 195, 196, 197, 198 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:46.29-46.41"
+          }
+        },
+        "$not$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:97$48_Y": {
+          "hide_name": 1,
+          "bits": [ 233, 234, 235, 236, 237, 238, 239, 240 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:97.38-97.48"
+          }
+        },
+        "$procmux$100_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$103_Y": {
+          "hide_name": 1,
+          "bits": [ 494 ],
+          "attributes": {
+          }
+        },
+        "$procmux$104_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$procmux$105_Y": {
+          "hide_name": 1,
+          "bits": [ 495 ],
+          "attributes": {
+          }
+        },
+        "$procmux$106_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$108_Y": {
+          "hide_name": 1,
+          "bits": [ 496 ],
+          "attributes": {
+          }
+        },
+        "$procmux$109_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$112_Y": {
+          "hide_name": 1,
+          "bits": [ 497 ],
+          "attributes": {
+          }
+        },
+        "$procmux$113_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$procmux$114_Y": {
+          "hide_name": 1,
+          "bits": [ 498 ],
+          "attributes": {
+          }
+        },
+        "$procmux$115_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$117_Y": {
+          "hide_name": 1,
+          "bits": [ 499 ],
+          "attributes": {
+          }
+        },
+        "$procmux$118_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$120_Y": {
+          "hide_name": 1,
+          "bits": [ 500 ],
+          "attributes": {
+          }
+        },
+        "$procmux$121_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$123_Y": {
+          "hide_name": 1,
+          "bits": [ 501 ],
+          "attributes": {
+          }
+        },
+        "$procmux$124_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$126_Y": {
+          "hide_name": 1,
+          "bits": [ 502 ],
+          "attributes": {
+          }
+        },
+        "$procmux$127_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$129_Y": {
+          "hide_name": 1,
+          "bits": [ 503 ],
+          "attributes": {
+          }
+        },
+        "$procmux$130_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$132_Y": {
+          "hide_name": 1,
+          "bits": [ 512, 513, 514, 515, 516, 517, 518, 519 ],
+          "attributes": {
+          }
+        },
+        "$procmux$133_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$135_Y": {
+          "hide_name": 1,
+          "bits": [ 520, 521, 522, 523, 524, 525, 526, 527 ],
+          "attributes": {
+          }
+        },
+        "$procmux$136_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$138_Y": {
+          "hide_name": 1,
+          "bits": [ 536, 537, 538, 539, 540, 541, 542, 543 ],
+          "attributes": {
+          }
+        },
+        "$procmux$139_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$141_Y": {
+          "hide_name": 1,
+          "bits": [ 544, 545, 546, 547, 548, 549, 550, 551 ],
+          "attributes": {
+          }
+        },
+        "$procmux$142_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$144_Y": {
+          "hide_name": 1,
+          "bits": [ 300 ],
+          "attributes": {
+          }
+        },
+        "$procmux$145_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$147_Y": {
+          "hide_name": 1,
+          "bits": [ 297 ],
+          "attributes": {
+          }
+        },
+        "$procmux$148_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$150_Y": {
+          "hide_name": 1,
+          "bits": [ 273, 274, 275, 276, 277, 278, 279, 280 ],
+          "attributes": {
+          }
+        },
+        "$procmux$151_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$153_Y": {
+          "hide_name": 1,
+          "bits": [ 249, 250, 251, 252, 253, 254, 255, 256 ],
+          "attributes": {
+          }
+        },
+        "$procmux$154_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$157_Y": {
+          "hide_name": 1,
+          "bits": [ 552 ],
+          "attributes": {
+          }
+        },
+        "$procmux$158_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$procmux$159_Y": {
+          "hide_name": 1,
+          "bits": [ 553 ],
+          "attributes": {
+          }
+        },
+        "$procmux$160_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$162_Y": {
+          "hide_name": 1,
+          "bits": [ 484 ],
+          "attributes": {
+          }
+        },
+        "$procmux$163_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$166_Y": {
+          "hide_name": 1,
+          "bits": [ 554, 555, 556, 557 ],
+          "attributes": {
+          }
+        },
+        "$procmux$167_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$procmux$168_Y": {
+          "hide_name": 1,
+          "bits": [ 558, 559, 560, 561 ],
+          "attributes": {
+          }
+        },
+        "$procmux$169_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$171_Y": {
+          "hide_name": 1,
+          "bits": [ 480, 481, 482, 483 ],
+          "attributes": {
+          }
+        },
+        "$procmux$172_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$175_Y": {
+          "hide_name": 1,
+          "bits": [ 562, 563, 564, 565, 566, 567, 568, 569, 570 ],
+          "attributes": {
+          }
+        },
+        "$procmux$176_CMP": {
+          "hide_name": 1,
+          "bits": [ 232 ],
+          "attributes": {
+          }
+        },
+        "$procmux$178_Y": {
+          "hide_name": 1,
+          "bits": [ 571, 572, 573, 574, 575, 576, 577, 578, 579 ],
+          "attributes": {
+          }
+        },
+        "$procmux$179_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$procmux$180_Y": {
+          "hide_name": 1,
+          "bits": [ 580, 581, 582, 583, 584, 585, 586, 587, 588 ],
+          "attributes": {
+          }
+        },
+        "$procmux$181_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$183_Y": {
+          "hide_name": 1,
+          "bits": [ 471, 472, 473, 474, 475, 476, 477, 478, 479 ],
+          "attributes": {
+          }
+        },
+        "$procmux$184_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$187_Y": {
+          "hide_name": 1,
+          "bits": [ 613, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628 ],
+          "attributes": {
+          }
+        },
+        "$procmux$188_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$procmux$189_Y": {
+          "hide_name": 1,
+          "bits": [ 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644 ],
+          "attributes": {
+          }
+        },
+        "$procmux$190_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$192_Y": {
+          "hide_name": 1,
+          "bits": [ 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470 ],
+          "attributes": {
+          }
+        },
+        "$procmux$193_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$194_Y": {
+          "hide_name": 1,
+          "bits": [ 645 ],
+          "attributes": {
+          }
+        },
+        "$procmux$195_CMP": {
+          "hide_name": 1,
+          "bits": [ 436 ],
+          "attributes": {
+          }
+        },
+        "$procmux$198_Y": {
+          "hide_name": 1,
+          "bits": [ 646 ],
+          "attributes": {
+          }
+        },
+        "$procmux$199_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$procmux$200_Y": {
+          "hide_name": 1,
+          "bits": [ 647 ],
+          "attributes": {
+          }
+        },
+        "$procmux$201_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$203_Y": {
+          "hide_name": 1,
+          "bits": [ 454 ],
+          "attributes": {
+          }
+        },
+        "$procmux$204_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$205_Y": {
+          "hide_name": 1,
+          "bits": [ 486, 487, 488, 489, 490, 491, 492, 493 ],
+          "attributes": {
+          }
+        },
+        "$procmux$206_CMP": {
+          "hide_name": 1,
+          "bits": [ 438 ],
+          "attributes": {
+          }
+        },
+        "$procmux$208_Y": {
+          "hide_name": 1,
+          "bits": [ 446, 447, 448, 449, 450, 451, 452, 453 ],
+          "attributes": {
+          }
+        },
+        "$procmux$209_CMP": {
+          "hide_name": 1,
+          "bits": [ 4 ],
+          "attributes": {
+          }
+        },
+        "$procmux$211_Y": {
+          "hide_name": 1,
+          "bits": [ 589, 590, 591, 592, 593, 594, 595, 596 ],
+          "attributes": {
+          }
+        },
+        "$procmux$212_CMP": {
+          "hide_name": 1,
+          "bits": [ 4 ],
+          "attributes": {
+          }
+        },
+        "$procmux$214_Y": {
+          "hide_name": 1,
+          "bits": [ 664 ],
+          "attributes": {
+          }
+        },
+        "$procmux$215_CMP": {
+          "hide_name": 1,
+          "bits": [ 4 ],
+          "attributes": {
+          }
+        },
+        "$procmux$217_Y": {
+          "hide_name": 1,
+          "bits": [ 441 ],
+          "attributes": {
+          }
+        },
+        "$procmux$218_CMP": {
+          "hide_name": 1,
+          "bits": [ 4 ],
+          "attributes": {
+          }
+        },
+        "$procmux$62_Y": {
+          "hide_name": 1,
+          "bits": [ 665, 666, 667, 668, 669, 670, 671, 672 ],
+          "attributes": {
+          }
+        },
+        "$procmux$63_CMP": {
+          "hide_name": 1,
+          "bits": [ 434 ],
+          "attributes": {
+          }
+        },
+        "$procmux$64_Y": {
+          "hide_name": 1,
+          "bits": [ 673, 674, 675, 676, 677, 678, 679, 680 ],
+          "attributes": {
+          }
+        },
+        "$procmux$65_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$procmux$66_Y": {
+          "hide_name": 1,
+          "bits": [ 681, 682, 683, 684, 685, 686, 687, 688 ],
+          "attributes": {
+          }
+        },
+        "$procmux$67_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$69_Y": {
+          "hide_name": 1,
+          "bits": [ 597, 598, 599, 600, 601, 602, 603, 604 ],
+          "attributes": {
+          }
+        },
+        "$procmux$70_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$74_Y": {
+          "hide_name": 1,
+          "bits": [ 689, 690, 691, 692, 693, 694, 695, 696 ],
+          "attributes": {
+          }
+        },
+        "$procmux$75_CMP": {
+          "hide_name": 1,
+          "bits": [ 444 ],
+          "attributes": {
+          }
+        },
+        "$procmux$76_Y": {
+          "hide_name": 1,
+          "bits": [ 697, 698, 699, 700, 701, 702, 703, 704 ],
+          "attributes": {
+          }
+        },
+        "$procmux$77_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$procmux$78_Y": {
+          "hide_name": 1,
+          "bits": [ 705, 706, 707, 708, 709, 710, 711, 712 ],
+          "attributes": {
+          }
+        },
+        "$procmux$79_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$81_Y": {
+          "hide_name": 1,
+          "bits": [ 605, 606, 607, 608, 609, 610, 611, 612 ],
+          "attributes": {
+          }
+        },
+        "$procmux$82_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$85_Y": {
+          "hide_name": 1,
+          "bits": [ 713, 714, 715, 716, 717, 718, 719, 720 ],
+          "attributes": {
+          }
+        },
+        "$procmux$86_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$procmux$87_Y": {
+          "hide_name": 1,
+          "bits": [ 721, 722, 723, 724, 725, 726, 727, 728 ],
+          "attributes": {
+          }
+        },
+        "$procmux$88_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$90_Y": {
+          "hide_name": 1,
+          "bits": [ 504, 505, 506, 507, 508, 509, 510, 511 ],
+          "attributes": {
+          }
+        },
+        "$procmux$91_CMP": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+          }
+        },
+        "$procmux$94_Y": {
+          "hide_name": 1,
+          "bits": [ 729, 730, 731, 732, 733, 734, 735, 736 ],
+          "attributes": {
+          }
+        },
+        "$procmux$95_CMP": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$procmux$96_Y": {
+          "hide_name": 1,
+          "bits": [ 737, 738, 739, 740, 741, 742, 743, 744 ],
+          "attributes": {
+          }
+        },
+        "$procmux$97_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$99_Y": {
+          "hide_name": 1,
+          "bits": [ 528, 529, 530, 531, 532, 533, 534, 535 ],
+          "attributes": {
+          }
+        },
+        "$shl$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:66$34_Y": {
+          "hide_name": 1,
+          "bits": [ "0", 589, 590, 591, 592, 593, 594, 595, 596 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:66.30-66.55"
+          }
+        },
+        "$ternary$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31$7_Y": {
+          "hide_name": 1,
+          "bits": [ 656, 657, 658, 659, 660, 661, 662, 663, 745, 746, 747, 748, 749, 750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 760, 761, 762, 763, 764, 765, 766, 767, 768 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:31.28-31.69"
+          }
+        },
+        "$ternary$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32$12_Y": {
+          "hide_name": 1,
+          "bits": [ 648, 649, 650, 651, 652, 653, 654, 655, 769, 770, 771, 772, 773, 774, 775, 776, 777, 778, 779, 780, 781, 782, 783, 784, 785, 786, 787, 788, 789, 790, 791, 792 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:32.28-32.68"
+          }
+        },
+        "$unnamed_block$1.final_quo": {
+          "hide_name": 1,
+          "bits": [ 281, 282, 283, 284, 285, 286, 287, 288 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:85.31-85.40"
+          }
+        },
+        "$unnamed_block$1.final_rem": {
+          "hide_name": 1,
+          "bits": [ 257, 258, 259, 260, 261, 262, 263, 264 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:84.31-84.40"
+          }
+        },
+        "$unnamed_block$1.quo_neg": {
+          "hide_name": 1,
+          "bits": [ 301 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:87.31-87.38"
+          }
+        },
+        "$unnamed_block$1.rem_neg": {
+          "hide_name": 1,
+          "bits": [ 298 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:86.31-86.38"
+          }
+        },
+        "$xor$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:93$43_Y": {
+          "hide_name": 1,
+          "bits": [ 431 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:93.31-93.57"
+          }
+        },
+        "NEG_DIVISOR": {
+          "hide_name": 0,
+          "bits": [ 215, 216, 217, 218, 219, 220, 221, 222 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:13.15-13.26"
+          }
+        },
+        "SR": {
+          "hide_name": 0,
+          "bits": [ 445, 207, 208, 209, 210, 211, 212, 213, 214 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:12.15-12.17"
+          }
+        },
+        "abs_dividend": {
+          "hide_name": 0,
+          "bits": [ 589, 590, 591, 592, 593, 594, 595, 596 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:17.15-17.27"
+          }
+        },
+        "abs_divisor": {
+          "hide_name": 0,
+          "bits": [ 446, 447, 448, 449, 450, 451, 452, 453 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:18.15-18.26"
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:2.21-2.24"
+          }
+        },
+        "cnt": {
+          "hide_name": 0,
+          "bits": [ 55, 56, 57, 58 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:14.15-14.18"
+          }
+        },
+        "dividend": {
+          "hide_name": 0,
+          "bits": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:5.21-5.29"
+          }
+        },
+        "dividend_neg": {
+          "hide_name": 0,
+          "bits": [ 441 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:20.9-20.21"
+          }
+        },
+        "divisor": {
+          "hide_name": 0,
+          "bits": [ 13, 14, 15, 16, 17, 18, 19, 20 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:6.21-6.28"
+          }
+        },
+        "divisor_neg": {
+          "hide_name": 0,
+          "bits": [ 664 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:21.9-21.20"
+          }
+        },
+        "opn_valid": {
+          "hide_name": 0,
+          "bits": [ 21 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:7.21-7.30"
+          }
+        },
+        "res_valid": {
+          "hide_name": 0,
+          "bits": [ 22 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:8.21-8.30"
+          }
+        },
+        "result": {
+          "hide_name": 0,
+          "bits": [ 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:9.23-9.29"
+          }
+        },
+        "rst": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:3.21-3.24"
+          }
+        },
+        "sign": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:4.21-4.25"
+          }
+        },
+        "start_cnt": {
+          "hide_name": 0,
+          "bits": [ 485 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:15.15-15.24"
+          }
+        },
+        "sub_carry": {
+          "hide_name": 0,
+          "bits": [ 232 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:24.16-24.25"
+          }
+        },
+        "sub_res": {
+          "hide_name": 0,
+          "bits": [ 223, 224, 225, 226, 227, 228, 229, 230, 231 ],
+          "attributes": {
+            "src": "/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm-radix2-div/v1/generated.v:23.16-23.23"
+          }
+        }
+      }
+    }
+  }
+}

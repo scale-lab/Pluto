@@ -1,0 +1,16 @@
+EQY 14:24:06 [results] read_gold: starting process "yosys -ql results/gold.log results/gold.ys"
+EQY 14:24:06 [results] read_gold: Warning: multiple conflicting drivers for top.\q:
+EQY 14:24:06 [results] read_gold: port Q[0] of cell $procdff$6 ($dff)
+EQY 14:24:06 [results] read_gold: port Q[0] of cell $procdff$5 ($dff)
+EQY 14:24:06 [results] read_gate: starting process "yosys -ql results/gate.log results/gate.ys"
+EQY 14:24:06 [results] read_gold: Warning: multiple conflicting drivers for top.\q:
+EQY 14:24:06 [results] read_gold: port Q[0] of cell $procdff$5 ($dff)
+EQY 14:24:06 [results] read_gold: port Q[0] of cell $procdff$6 ($dff)
+EQY 14:24:06 [results] read_gold: finished (returncode=0)
+EQY 14:24:06 [results] read_gate: finished (returncode=0)
+EQY 14:24:06 [results] combine: starting process "yosys -ql results/combine.log results/combine.ys"
+EQY 14:24:06 [results] combine: finished (returncode=0)
+EQY 14:24:06 [results] partition: starting process "cd results; yosys -ql partition.log partition.ys"
+EQY 14:24:06 [results] partition: ERROR: Multiple drivers for \q.
+EQY 14:24:06 [results] partition: finished (returncode=1)
+ERROR: Failed to partition design. For details see 'results/partition.log'.

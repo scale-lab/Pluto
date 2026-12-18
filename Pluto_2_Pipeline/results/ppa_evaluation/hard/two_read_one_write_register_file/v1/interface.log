@@ -1,0 +1,210 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/interface.ys' --
+
+1. Executing Verilog-2005 frontend: /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v
+Parsing SystemVerilog input from `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v' to AST representation.
+Generating RTLIL representation for module `\rf_2r1w'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Finding top of design hierarchy..
+root of   0 design levels: rf_2r1w             
+Automatically selected rf_2r1w as design top module.
+
+2.2. Analyzing design hierarchy..
+Top module:  \rf_2r1w
+
+2.3. Analyzing design hierarchy..
+Top module:  \rf_2r1w
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:62$133 in module rf_2r1w.
+Marked 3 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:42$125 in module rf_2r1w.
+Marked 2 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37 in module rf_2r1w.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 40 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~7 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:62$133'.
+     1/2: $2\collision[0:0]
+     2/2: $1\collision[0:0]
+Creating decoders for process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:42$125'.
+     1/2: $0\dout2[31:0]
+     2/2: $0\dout1[31:0]
+Creating decoders for process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+     1/43: $2$lookahead\written$36[31:0]$117
+     2/43: $2$bitselwrite$pos$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:36$2[4:0]$113
+     3/43: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:35$35_EN[31:0]$116
+     4/43: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:35$35_DATA[31:0]$115
+     5/43: $2$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:35$35_ADDR[4:0]$114
+     6/43: $1$lookahead\written$36[31:0]$112
+     7/43: $1\i[31:0]
+     8/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$34_EN[31:0]$108
+     9/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$33_EN[31:0]$107
+    10/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$32_EN[31:0]$106
+    11/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$31_EN[31:0]$105
+    12/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$30_EN[31:0]$104
+    13/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$29_EN[31:0]$103
+    14/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$28_EN[31:0]$102
+    15/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$27_EN[31:0]$101
+    16/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$26_EN[31:0]$100
+    17/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$25_EN[31:0]$99
+    18/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$24_EN[31:0]$98
+    19/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$23_EN[31:0]$97
+    20/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$22_EN[31:0]$96
+    21/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$21_EN[31:0]$95
+    22/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$20_EN[31:0]$94
+    23/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$19_EN[31:0]$93
+    24/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$18_EN[31:0]$92
+    25/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$17_EN[31:0]$91
+    26/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$16_EN[31:0]$90
+    27/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$15_EN[31:0]$89
+    28/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$14_EN[31:0]$88
+    29/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$13_EN[31:0]$87
+    30/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$12_EN[31:0]$86
+    31/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$11_EN[31:0]$85
+    32/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$10_EN[31:0]$84
+    33/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$9_EN[31:0]$83
+    34/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$8_EN[31:0]$82
+    35/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$7_EN[31:0]$81
+    36/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$6_EN[31:0]$80
+    37/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$5_EN[31:0]$79
+    38/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$4_EN[31:0]$78
+    39/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$3_EN[31:0]$77
+    40/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:35$35_EN[31:0]$111
+    41/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:35$35_DATA[31:0]$110
+    42/43: $1$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:35$35_ADDR[4:0]$109
+    43/43: $1$bitselwrite$pos$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:36$2[4:0]$76
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\rf_2r1w.\collision' from process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:62$133'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\rf_2r1w.\dout1' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:42$125'.
+  created $dff cell `$procdff$302' with positive edge clock.
+Creating register for signal `\rf_2r1w.\dout2' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:42$125'.
+  created $dff cell `$procdff$303' with positive edge clock.
+Creating register for signal `\rf_2r1w.\i' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$304' with positive edge clock.
+Creating register for signal `\rf_2r1w.\written' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$305' with positive edge clock.
+Creating register for signal `\rf_2r1w.$bitselwrite$pos$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:36$2' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$306' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$3_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$307' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$4_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$308' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$5_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$309' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$6_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$310' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$7_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$311' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$8_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$312' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$9_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$313' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$10_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$314' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$11_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$315' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$12_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$316' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$13_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$317' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$14_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$318' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$15_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$319' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$16_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$320' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$17_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$321' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$18_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$322' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$19_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$323' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$20_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$324' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$21_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$325' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$22_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$326' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$23_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$327' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$24_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$328' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$25_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$329' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$26_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$330' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$27_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$331' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$28_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$332' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$29_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$333' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$30_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$334' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$31_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$335' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$32_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$336' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$33_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$337' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:30$34_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$338' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:35$35_ADDR' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$339' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:35$35_DATA' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$340' with positive edge clock.
+Creating register for signal `\rf_2r1w.$memwr$\mem$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:35$35_EN' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$341' with positive edge clock.
+Creating register for signal `\rf_2r1w.$lookahead\written$36' using process `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+  created $dff cell `$procdff$342' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:62$133'.
+Removing empty process `rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:62$133'.
+Found and cleaned up 3 empty switches in `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:42$125'.
+Removing empty process `rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:42$125'.
+Found and cleaned up 2 empty switches in `\rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+Removing empty process `rf_2r1w.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/v1/generated.v:26$37'.
+Cleaned up 7 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rf_2r1w.
+<suppressed ~46 debug messages>
+
+4. Executing JSON backend.
+
+End of script. Logfile hash: f18dd1741c, time: 0.04s, user: 0.02s, system: 0.01s, MEM: 61.08 MB peak
+Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 38% 2x read_verilog (0 sec), 23% 1x proc_mux (0 sec), ...

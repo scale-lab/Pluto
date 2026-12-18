@@ -1,0 +1,59 @@
+Implement a Verilog module to perform a single step of gradient
+descent for the weight update. The inputs are the gradient,
+learning rate, and current weight. The output is the updated weight.
+
+Parameters:
+
+DATA_WIDTH - Gradient and weight bit width, default 16.
+LR_WIDTH - Learning rate bit width, default 8.
+FRAC_BITS - Number of fractional bits, default 8.
+
+DATA_WIDTH and LR_WIDTH must be positive integers.
+FRAC_BITS must be a nonnegative integer.
+
+Input and Output Signals:
+
+clk - Rising-edge system clock.
+rst - Synchronous, active-high reset.
+enable - Active-high conditional update enable.
+gradient - Signed DATA_WIDTH-bit gradient.
+learning_rate - Unsigned LR_WIDTH-bit learning rate.
+current_weight - Signed DATA_WIDTH-bit current weight.
+updated_weight - Registered signed DATA_WIDTH-bit updated weight.
+
+The gradient, learning rate, and weight values use FRAC_BITS
+fractional bits.
+
+Functional Requirements:
+
+Let M = DATA_WIDTH + LR_WIDTH.
+
+Multiply the unsigned bit patterns of gradient and learning_rate
+after zero-extension to M bits. Interpret the resulting M-bit
+product P as a signed two's-complement value.
+
+Arithmetically right shift P by FRAC_BITS and retain the lowest
+DATA_WIDTH bits as the scaled update S.
+
+Compute updated_weight as current_weight minus S, retaining
+the lowest DATA_WIDTH bits.
+
+Rescaling discards fractional bits using arithmetic right-shift
+semantics. Arithmetic overflow wraps around. No saturation,
+rounding-to-nearest, or overflow indicator is required.
+
+Each rising clock edge with enable asserted and rst deasserted
+accepts a new update using the external input values.
+
+The result may be registered at the sampling edge or two rising
+clock edges later, depending on the implementation. Accepted
+updates must remain in order.
+
+The output retains its previous value when no accepted update
+is completing.
+
+Synchronous reset takes priority, clears updated_weight to zero,
+and cancels any pending updates.
+
+There is no internal weight feedback or additional handshake.
+Inputs must satisfy clock timing requirements.

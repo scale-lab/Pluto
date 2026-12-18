@@ -1,0 +1,14 @@
+EQY 14:50:35 [results] read_gold: starting process "yosys -ql results/gold.log results/gold.ys"
+EQY 14:50:35 [results] read_gate: starting process "yosys -ql results/gate.log results/gate.ys"
+EQY 14:50:35 [results] read_gold: finished (returncode=0)
+EQY 14:50:35 [results] read_gate: finished (returncode=0)
+EQY 14:50:35 [results] combine: starting process "yosys -ql results/combine.log results/combine.ys"
+EQY 14:50:35 [results] combine: finished (returncode=0)
+EQY 14:50:35 [results] partition: starting process "cd results; yosys -ql partition.log partition.ys"
+EQY 14:50:35 [results] partition: finished (returncode=0)
+EQY 14:50:35 [results] run: starting process "make -C results -f strategies.mk"
+EQY 14:50:35 [results] run: make: Entering directory '/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/pipelined_fir/equivalence/results'
+EQY 14:50:35 [results] run: make: Warning: File 'strategies.mk' has modification time 0.0013 s in the future
+EQY 14:50:35 [results] run: Running strategy 'sat' on 'top.y'..
+EQY ---- Keyboard interrupt or external termination signal ----
+EQY 14:55:35 [results] run: terminating process

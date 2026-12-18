@@ -1,0 +1,45 @@
+Design a hardware module that computes the dot product of two four-element vectors.
+
+The module multiplies each pair of corresponding vector elements and produces the sum of the four products. The design operates with a clock and a start/done control interface.
+
+Parameter:
+
+W - Positive integer specifying the bit width of each vector element. Default value: 16.
+
+Input and Output Signals:
+
+clk - Rising-edge clock signal.
+rst - Active-high reset signal.
+start - Single-bit active-high computation request.
+A1, A2, A3, A4 - Unsigned W-bit elements of the first vector.
+B1, B2, B3, B4 - Unsigned W-bit elements of the second vector.
+Z - Registered unsigned result with a width of 2*W+2 bits.
+done - Single-bit registered completion signal.
+
+Operation:
+
+The module computes:
+
+Z = A1*B1 + A2*B2 + A3*B3 + A4*B4
+
+The result must preserve full unsigned arithmetic precision without overflow or truncation.
+
+Computation requests are sampled on rising edges of clk. An isolated request asserted for one clock cycle while no computation is outstanding must initiate a computation.
+
+Keep all vector elements stable from request initiation through computation completion.
+
+The computation latency and operand sampling schedule are implementation-dependent. Sequential, parallel, and pipelined implementations are permitted.
+
+When a computation completes, assert done with Z containing the corresponding dot product result. Both outputs are registered.
+
+Z is required to contain a valid result when done is asserted. Output retention outside completion cycles is not required.
+
+Support for overlapping requests, requests coincident with completion, and sustained start assertion is implementation-dependent.
+
+Reset Behavior:
+
+Reset is active high and may be implemented synchronously or asynchronously.
+
+Reset takes priority over computation requests and completion. It discards pending computations and clears Z and done to zero.
+
+No busy, ready, or additional handshake signals are provided.

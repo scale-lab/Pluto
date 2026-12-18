@@ -1,0 +1,7 @@
+EQY 14:39:23 [results] read_gold: starting process "yosys -ql results/gold.log results/gold.ys"
+EQY 14:39:23 [results] read_gold: /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/int_sqrt2/v1/generated.v:9: ERROR: syntax error, unexpected TOK_LOGIC, expecting TOK_ID or '#' or '['
+EQY 14:39:23 [results] read_gate: starting process "yosys -ql results/gate.log results/gate.ys"
+EQY 14:39:23 [results] read_gold: finished (returncode=1)
+EQY 14:39:23 [results] read_gold: job failed. ERROR.
+EQY 14:39:23 [results] read_gate: terminating process
+ERROR: Reading sources failed.

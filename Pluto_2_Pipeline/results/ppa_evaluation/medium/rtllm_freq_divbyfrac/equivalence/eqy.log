@@ -1,0 +1,18 @@
+EQY 15:00:44 [results] read_gold: starting process "yosys -ql results/gold.log results/gold.ys"
+EQY 15:00:44 [results] read_gate: starting process "yosys -ql results/gate.log results/gate.ys"
+EQY 15:00:44 [results] read_gold: finished (returncode=0)
+EQY 15:00:44 [results] read_gate: finished (returncode=0)
+EQY 15:00:44 [results] combine: starting process "yosys -ql results/combine.log results/combine.ys"
+EQY 15:00:44 [results] combine: finished (returncode=0)
+EQY 15:00:44 [results] partition: starting process "cd results; yosys -ql partition.log partition.ys"
+EQY 15:00:45 [results] partition: finished (returncode=0)
+EQY 15:00:45 [results] run: starting process "make -C results -f strategies.mk"
+EQY 15:00:45 [results] run: make: Entering directory '/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_freq_divbyfrac/equivalence/results'
+EQY 15:00:45 [results] run: Running strategy 'sat' on 'top.clk_div'..
+EQY 15:00:45 [results] run: ERROR: CLK clk on $procdff$28 ($sdff) from module gate.top.clk_div also used with opposite polarity, run clk2fflogic instead.
+EQY 15:00:45 [results] run: Execution of strategy 'sat' on partition 'top.clk_div' encountered an error.
+EQY 15:00:45 [results] run: Details can be found in 'results/strategies/top.clk_div/sat/run.log'.
+EQY 15:00:45 [results] run: make: *** [strategies.mk:5: strategies/top.clk_div/sat/status] Error 1
+EQY 15:00:45 [results] run: make: Leaving directory '/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/rtllm_freq_divbyfrac/equivalence/results'
+EQY 15:00:45 [results] run: finished (returncode=2)
+ERROR: A problem occurred during equivalence check.

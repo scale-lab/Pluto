@@ -1,0 +1,91 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/interface.ys' --
+
+1. Executing Verilog-2005 frontend: /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v
+Parsing SystemVerilog input from `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v' to AST representation.
+Generating RTLIL representation for module `\elevator_controller'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Finding top of design hierarchy..
+root of   0 design levels: elevator_controller 
+Automatically selected elevator_controller as design top module.
+
+2.2. Analyzing design hierarchy..
+Top module:  \elevator_controller
+
+2.3. Analyzing design hierarchy..
+Top module:  \elevator_controller
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:60$3 in module elevator_controller.
+Marked 5 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:33$2 in module elevator_controller.
+Marked 1 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:25$1 in module elevator_controller.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 2 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \reset in `\elevator_controller.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:25$1'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~6 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\elevator_controller.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:60$3'.
+     1/1: $1\state[1:0]
+Creating decoders for process `\elevator_controller.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:33$2'.
+     1/5: $5\next_state[2:0]
+     2/5: $4\next_state[2:0]
+     3/5: $3\next_state[2:0]
+     4/5: $2\next_state[2:0]
+     5/5: $1\next_state[2:0]
+Creating decoders for process `\elevator_controller.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:25$1'.
+     1/1: $0\current_state[2:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\elevator_controller.\state' from process `\elevator_controller.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:60$3'.
+No latch inferred for signal `\elevator_controller.\next_state' from process `\elevator_controller.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:33$2'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\elevator_controller.\current_state' using process `\elevator_controller.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:25$1'.
+  created $adff cell `$procdff$47' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\elevator_controller.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:60$3'.
+Removing empty process `elevator_controller.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:60$3'.
+Found and cleaned up 5 empty switches in `\elevator_controller.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:33$2'.
+Removing empty process `elevator_controller.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:33$2'.
+Removing empty process `elevator_controller.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/elevator_controller/v2/generated.v:25$1'.
+Cleaned up 6 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module elevator_controller.
+<suppressed ~1 debug messages>
+
+4. Executing JSON backend.
+
+End of script. Logfile hash: ddc53cbf7d, time: 0.02s, user: 0.01s, system: 0.01s, MEM: 61.36 MB peak
+Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 49% 2x read_verilog (0 sec), 17% 2x write_json (0 sec), ...

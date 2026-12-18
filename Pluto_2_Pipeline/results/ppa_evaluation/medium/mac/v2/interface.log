@@ -1,0 +1,143 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/interface.ys' --
+
+1. Executing Verilog-2005 frontend: /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v
+Parsing SystemVerilog input from `/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v' to AST representation.
+Generating RTLIL representation for module `\dot_product_4x4'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Finding top of design hierarchy..
+root of   0 design levels: dot_product_4x4     
+Automatically selected dot_product_4x4 as design top module.
+
+2.2. Analyzing design hierarchy..
+Top module:  \dot_product_4x4
+
+2.3. Analyzing design hierarchy..
+Top module:  \dot_product_4x4
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:99$10 in module dot_product_4x4.
+Marked 3 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:99$10 in module dot_product_4x4.
+Removed 1 dead cases from process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1 in module dot_product_4x4.
+Marked 3 switch rules as full_case in process $proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1 in module dot_product_4x4.
+Removed a total of 2 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 1 assignment to connection.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~6 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:99$10'.
+     1/3: $3\next_state[0:0]
+     2/3: $2\next_state[0:0]
+     3/3: $1\next_state[0:0]
+Creating decoders for process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+     1/20: $0\state[0:0]
+     2/20: $0\cycle_count[1:0]
+     3/20: $0\sum4[33:0]
+     4/20: $0\sum3[33:0]
+     5/20: $0\sum2[33:0]
+     6/20: $0\sum1[33:0]
+     7/20: $0\p4[31:0]
+     8/20: $0\p3[31:0]
+     9/20: $0\p2[31:0]
+    10/20: $0\p1[31:0]
+    11/20: $0\B4_r[15:0]
+    12/20: $0\B3_r[15:0]
+    13/20: $0\B2_r[15:0]
+    14/20: $0\B1_r[15:0]
+    15/20: $0\A4_r[15:0]
+    16/20: $0\A3_r[15:0]
+    17/20: $0\A2_r[15:0]
+    18/20: $0\A1_r[15:0]
+    19/20: $0\done[0:0]
+    20/20: $0\Z[33:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\dot_product_4x4.\next_state' from process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:99$10'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\dot_product_4x4.\Z' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$127' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\done' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$130' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\state' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$133' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\A1_r' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$136' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\A2_r' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$139' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\A3_r' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$142' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\A4_r' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$145' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\B1_r' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$148' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\B2_r' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$151' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\B3_r' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$154' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\B4_r' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$157' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\p1' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$160' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\p2' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$163' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\p3' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$166' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\p4' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$169' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\sum1' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$172' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\sum2' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$175' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\sum3' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$178' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\sum4' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$181' with positive edge clock and positive level reset.
+Creating register for signal `\dot_product_4x4.\cycle_count' using process `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+  created $adff cell `$procdff$184' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:99$10'.
+Removing empty process `dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:99$10'.
+Found and cleaned up 3 empty switches in `\dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+Removing empty process `dot_product_4x4.$proc$/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/medium/mac/v2/generated.v:37$1'.
+Cleaned up 6 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot_product_4x4.
+<suppressed ~45 debug messages>
+
+4. Executing JSON backend.
+
+End of script. Logfile hash: 342c0583a6, time: 0.03s, user: 0.02s, system: 0.01s, MEM: 61.36 MB peak
+Yosys 0.66+70 (git sha1 8eb313307, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 32% 2x read_verilog (0 sec), 14% 2x write_json (0 sec), ...

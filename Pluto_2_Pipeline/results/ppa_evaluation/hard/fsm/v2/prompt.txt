@@ -1,0 +1,48 @@
+Design a state machine-based calculator that performs a sequence
+of three consecutive multiplication operations on input data,
+accumulating results as it progresses through the computation
+stages. The design should be synchronous, with a fixed input
+width of 16 bits and output width of 32 bits.
+
+Input and Output Signals:
+
+clk - Clock signal for synchronous operation.
+rst - Active-high synchronous reset signal.
+start - Trigger signal to begin the calculation sequence.
+data_in - Unsigned 16-bit input data value.
+result - Unsigned 32-bit registered output accumulator.
+done - Registered status flag indicating completion.
+
+Functional Requirements:
+
+The module should implement the IDLE, CALC1, CALC2, CALC3,
+and DONE states.
+
+When start is asserted at a rising clock edge in IDLE,
+begin the calculation sequence. On the next three rising
+clock edges:
+
+CALC1: Multiply data_in by 5 and store in result.
+CALC2: Multiply data_in by 10 and add to result.
+CALC3: Multiply data_in by 15 and add to result.
+
+Each calculation uses the input value present at its
+respective clock edge.
+
+On the fourth rising clock edge after start acceptance,
+assert done and return to IDLE. Done is otherwise zero.
+
+Start is ignored outside IDLE. Result retains its value
+outside the calculation stages.
+
+When reset is asserted at a rising clock edge, clear
+result and done and return to IDLE.
+
+Example Computation Flow:
+
+For a constant input value of 100 (0x64):
+
+CALC1: result = 100 * 5 = 500
+CALC2: result = 500 + (100 * 10) = 1500
+CALC3: result = 1500 + (100 * 15) = 3000
+DONE: done = 1, final result = 3000

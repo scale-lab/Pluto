@@ -36,3 +36,6 @@ core/data/*.json
 
 # Pluto 2.0 experimental results
 !Pluto_2_Pipeline/results/**/*.csv
+
+# Pluto 2.0 evaluation logs
+!Pluto_2_Pipeline/results/ppa_evaluation/**/*.log

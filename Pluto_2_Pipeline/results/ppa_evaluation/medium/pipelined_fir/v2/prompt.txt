@@ -1,0 +1,15 @@
+Implement a four-tap FIR filter with clk, rst, x[7:0] and registered y[15:0].
+
+The default signed eight-bit coefficients are h0=2, h1=3, h2=1, h3=4.
+
+Interpret x and previous samples as signed two's-complement values. Active-high rst clears sample history and y.
+
+At each non-reset rising edge, sample x[n]. The filter computes the low 16 bits of:
+
+h0*x[n]+h1*x[n-1]+h2*x[n-2]+h3*x[n-3]
+
+Pre-reset sample history is replaced by zeros.
+
+Output bits represent signed two's-complement arithmetic; no saturation or overflow flag.
+
+The pipeline architecture and input-to-output latency are implementation-dependent.

@@ -1,0 +1,20 @@
+Yosys not found on the system. Running within Singularity container.
+Generating LALR tables
+WARNING: 183 shift/reduce conflicts
+Top Module:  arithmetic_shift_register_64
+OpenSTA not found on the system. Running within Singularity container.
+{
+  "area": 3627.2288,
+  "gate_count": 336.0,
+  "gate_count_before_techmap": 495.0,
+  "num_wires": 215.0,
+  "num_wires_before_techmap": 374.0,
+  "comb_cells": 272.0,
+  "seq_cells": 64.0,
+  "delay": 2.7,
+  "static_power": 1.11e-09,
+  "switching_power": 0.00048,
+  "internal_power": 0.00377,
+  "total_power": 0.00425,
+  "time": 3.8647818565368652
+}

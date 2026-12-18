@@ -1,0 +1,9 @@
+
+Design a pipelined accumulator that sums a stream of 8-bit inputs over 4 clock cycles.
+
+Input and Output Signals:
+
+clk - Primary system clock signal (positive edge triggered for synchronous operation, frequency-independent design)
+rst - Synchronous reset signal (active high logic, forces complete state initialization and error recovery)
+x - Streaming 8-bit input data representing values to be accumulated (operational range: 0 to 255, continuous stream)
+out - Registered 16-bit output representing 4-sample accumulation results (updated every 4 clock cycles with extended precision)

@@ -1,0 +1,208 @@
+EQY 14:38:03 [results] read_gold: starting process "yosys -ql results/gold.log results/gold.ys"
+EQY 14:38:03 [results] read_gold: Warning: Replacing memory \sorted with list of registers. See /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v1/generated.v:82, /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v1/generated.v:76
+EQY 14:38:03 [results] read_gate: starting process "yosys -ql results/gate.log results/gate.ys"
+EQY 14:38:03 [results] read_gate: Warning: Replacing memory \sort_arr with list of registers. See /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:45, /oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/bubble_sort/v2/generated.v:39
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [64]:
+EQY 14:38:03 [results] read_gold: port Q[64] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[64] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [63]:
+EQY 14:38:03 [results] read_gold: port Q[63] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[63] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [62]:
+EQY 14:38:03 [results] read_gold: port Q[62] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[62] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [61]:
+EQY 14:38:03 [results] read_gold: port Q[61] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[61] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [60]:
+EQY 14:38:03 [results] read_gold: port Q[60] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[60] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [59]:
+EQY 14:38:03 [results] read_gold: port Q[59] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[59] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [58]:
+EQY 14:38:03 [results] read_gold: port Q[58] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[58] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [57]:
+EQY 14:38:03 [results] read_gold: port Q[57] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[57] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [56]:
+EQY 14:38:03 [results] read_gold: port Q[56] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[56] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [55]:
+EQY 14:38:03 [results] read_gold: port Q[55] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[55] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [54]:
+EQY 14:38:03 [results] read_gold: port Q[54] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[54] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [53]:
+EQY 14:38:03 [results] read_gold: port Q[53] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[53] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [52]:
+EQY 14:38:03 [results] read_gold: port Q[52] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[52] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [51]:
+EQY 14:38:03 [results] read_gold: port Q[51] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[51] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [50]:
+EQY 14:38:03 [results] read_gold: port Q[50] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[50] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [49]:
+EQY 14:38:03 [results] read_gold: port Q[49] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[49] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [48]:
+EQY 14:38:03 [results] read_gold: port Q[48] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[48] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [47]:
+EQY 14:38:03 [results] read_gold: port Q[47] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[47] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [46]:
+EQY 14:38:03 [results] read_gold: port Q[46] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[46] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [45]:
+EQY 14:38:03 [results] read_gold: port Q[45] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[45] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [44]:
+EQY 14:38:03 [results] read_gold: port Q[44] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[44] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [43]:
+EQY 14:38:03 [results] read_gold: port Q[43] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[43] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [42]:
+EQY 14:38:03 [results] read_gold: port Q[42] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[42] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [41]:
+EQY 14:38:03 [results] read_gold: port Q[41] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[41] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [40]:
+EQY 14:38:03 [results] read_gold: port Q[40] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[40] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [39]:
+EQY 14:38:03 [results] read_gold: port Q[39] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[39] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [38]:
+EQY 14:38:03 [results] read_gold: port Q[38] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[38] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [37]:
+EQY 14:38:03 [results] read_gold: port Q[37] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[37] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [36]:
+EQY 14:38:03 [results] read_gold: port Q[36] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[36] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [35]:
+EQY 14:38:03 [results] read_gold: port Q[35] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[35] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [34]:
+EQY 14:38:03 [results] read_gold: port Q[34] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[34] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [33]:
+EQY 14:38:03 [results] read_gold: port Q[33] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[33] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [32]:
+EQY 14:38:03 [results] read_gold: port Q[32] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[32] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [31]:
+EQY 14:38:03 [results] read_gold: port Q[31] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[31] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [30]:
+EQY 14:38:03 [results] read_gold: port Q[30] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[30] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [29]:
+EQY 14:38:03 [results] read_gold: port Q[29] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[29] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [28]:
+EQY 14:38:03 [results] read_gold: port Q[28] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[28] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [27]:
+EQY 14:38:03 [results] read_gold: port Q[27] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[27] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [26]:
+EQY 14:38:03 [results] read_gold: port Q[26] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[26] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [25]:
+EQY 14:38:03 [results] read_gold: port Q[25] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[25] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [24]:
+EQY 14:38:03 [results] read_gold: port Q[24] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[24] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [23]:
+EQY 14:38:03 [results] read_gold: port Q[23] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[23] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [22]:
+EQY 14:38:03 [results] read_gold: port Q[22] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[22] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [21]:
+EQY 14:38:03 [results] read_gold: port Q[21] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[21] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [20]:
+EQY 14:38:03 [results] read_gold: port Q[20] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[20] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [19]:
+EQY 14:38:03 [results] read_gold: port Q[19] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[19] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [18]:
+EQY 14:38:03 [results] read_gold: port Q[18] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[18] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [17]:
+EQY 14:38:03 [results] read_gold: port Q[17] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[17] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [16]:
+EQY 14:38:03 [results] read_gold: port Q[16] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[16] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [15]:
+EQY 14:38:03 [results] read_gold: port Q[15] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[15] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [14]:
+EQY 14:38:03 [results] read_gold: port Q[14] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[14] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [13]:
+EQY 14:38:03 [results] read_gold: port Q[13] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[13] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [12]:
+EQY 14:38:03 [results] read_gold: port Q[12] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[12] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [11]:
+EQY 14:38:03 [results] read_gold: port Q[11] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[11] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [10]:
+EQY 14:38:03 [results] read_gold: port Q[10] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[10] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [9]:
+EQY 14:38:03 [results] read_gold: port Q[9] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[9] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [8]:
+EQY 14:38:03 [results] read_gold: port Q[8] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[8] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [7]:
+EQY 14:38:03 [results] read_gold: port Q[7] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[7] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [6]:
+EQY 14:38:03 [results] read_gold: port Q[6] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[6] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [5]:
+EQY 14:38:03 [results] read_gold: port Q[5] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[5] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [4]:
+EQY 14:38:03 [results] read_gold: port Q[4] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[4] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [3]:
+EQY 14:38:03 [results] read_gold: port Q[3] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[3] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [2]:
+EQY 14:38:03 [results] read_gold: port Q[2] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[2] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [1]:
+EQY 14:38:03 [results] read_gold: port Q[1] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[1] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: multiple conflicting drivers for top.\dout [0]:
+EQY 14:38:03 [results] read_gold: port Q[0] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gold: port Y[0] of cell $procmux$915 ($mux)
+EQY 14:38:03 [results] read_gold: Warning: Driver-driver conflict for \dout [64] between cell $procdff$1720.Q and constant 1'0 in top: Resolved using constant.
+EQY 14:38:03 [results] read_gold: Warning: Drivers conflicting with a constant 1'0 driver:
+EQY 14:38:03 [results] read_gold: port Q[64] of cell $procdff$1720 ($dff)
+EQY 14:38:03 [results] read_gate: finished (returncode=0)
+EQY 14:38:03 [results] read_gold: finished (returncode=0)
+EQY 14:38:03 [results] combine: starting process "yosys -ql results/combine.log results/combine.ys"
+EQY 14:38:03 [results] combine: ERROR: No matching port in gate module was found for \din!
+EQY 14:38:04 [results] combine: finished (returncode=1)
+ERROR: Failed to combine designs. For details see 'results/combine.log'.

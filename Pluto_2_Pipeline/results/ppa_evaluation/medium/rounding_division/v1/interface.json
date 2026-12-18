@@ -1,0 +1,24 @@
+{
+  "status": "OK",
+  "ports": {
+    "din": {
+      "direction": "input",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 1
+    },
+    "dout": {
+      "direction": "output",
+      "width": 16,
+      "offset": 0,
+      "upto": 0,
+      "signed": 1
+    }
+  },
+  "parameter_defaults": {
+    "DIN_WIDTH": "00000000000000000000000000010000",
+    "DIV_LOG2": "00000000000000000000000000000001",
+    "DOUT_WIDTH": "00000000000000000000000000010000"
+  }
+}

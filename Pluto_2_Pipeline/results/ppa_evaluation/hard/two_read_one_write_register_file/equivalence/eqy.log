@@ -1,0 +1,19 @@
+EQY 14:40:37 [results] read_gold: starting process "yosys -ql results/gold.log results/gold.ys"
+EQY 14:40:37 [results] read_gate: starting process "yosys -ql results/gate.log results/gate.ys"
+EQY 14:40:37 [results] read_gold: finished (returncode=0)
+EQY 14:40:37 [results] read_gate: finished (returncode=0)
+EQY 14:40:37 [results] combine: starting process "yosys -ql results/combine.log results/combine.ys"
+EQY 14:40:38 [results] combine: finished (returncode=0)
+EQY 14:40:38 [results] partition: starting process "cd results; yosys -ql partition.log partition.ys"
+EQY 14:40:38 [results] partition: finished (returncode=0)
+EQY 14:40:38 [results] run: starting process "make -C results -f strategies.mk"
+EQY 14:40:38 [results] run: make: Entering directory '/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/equivalence/results'
+EQY 14:40:38 [results] run: make: Warning: File 'strategies.mk' has modification time 0.003 s in the future
+EQY 14:40:38 [results] run: Running strategy 'sat' on 'top.collision'..
+EQY 14:41:50 [results] run: run.sh: line 1: 432061 Killed                  yosys -ql run.log run.ys
+EQY 14:41:50 [results] run: Execution of strategy 'sat' on partition 'top.collision' encountered an error.
+EQY 14:41:50 [results] run: Details can be found in 'results/strategies/top.collision/sat/run.log'.
+EQY 14:41:50 [results] run: make: *** [strategies.mk:5: strategies/top.collision/sat/status] Error 1
+EQY 14:41:50 [results] run: make: Leaving directory '/oscar/home/ajiang42/pluto2/ppa_eval_v4_10767469/hard/two_read_one_write_register_file/equivalence/results'
+EQY 14:41:50 [results] run: finished (returncode=2)
+ERROR: A problem occurred during equivalence check.

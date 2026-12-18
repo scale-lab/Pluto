@@ -1,0 +1,92 @@
+{
+  "status": "OK",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "resetn": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "din": {
+      "direction": "input",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "wad1": {
+      "direction": "input",
+      "width": 5,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "rad1": {
+      "direction": "input",
+      "width": 5,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "rad2": {
+      "direction": "input",
+      "width": 5,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "wen1": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "ren1": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "ren2": {
+      "direction": "input",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "dout1": {
+      "direction": "output",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "dout2": {
+      "direction": "output",
+      "width": 32,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    },
+    "collision": {
+      "direction": "output",
+      "width": 1,
+      "offset": 0,
+      "upto": 0,
+      "signed": 0
+    }
+  },
+  "parameter_defaults": {
+    "DATA_WIDTH": "00000000000000000000000000100000"
+  }
+}

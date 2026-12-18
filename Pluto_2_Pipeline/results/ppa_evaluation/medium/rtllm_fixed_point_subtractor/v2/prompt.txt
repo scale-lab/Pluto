@@ -1,0 +1,43 @@
+Implement a combinational fixed-point subtractor.
+
+Parameters:
+
+Q - Number of fractional bits, default 15.
+N - Total bit width, default 32.
+
+N must be at least 2, and Q must be between 0 and N-1.
+
+Input and Output Signals:
+
+a, b - N-bit input operands.
+c - N-bit subtraction result.
+
+Numeric Representation:
+
+Use sign-magnitude encoding. The most significant bit
+is the sign bit, and the remaining N-1 bits represent
+an unsigned magnitude scaled by 2**(-Q).
+
+Operation:
+
+Let A and B be the input magnitudes, sa and sb
+be their respective sign bits, and M = 2**(N-1).
+
+If the signs match:
+- Output magnitude is (A-B) modulo M.
+- Output sign is sa, even when the magnitude is zero.
+
+If the signs differ:
+- Output magnitude is (A+B) modulo M.
+- If the resulting magnitude is zero, output sign is 0.
+- Otherwise, if A>B, output sign is sa.
+- Otherwise, output sign is the opposite of sa.
+
+No saturation, overflow indication, or rescaling
+is provided.
+
+Q describes the binary point and does not change
+the arithmetic logic.
+
+These arithmetic rules do not necessarily produce
+conventional mathematical subtraction.

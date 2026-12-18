@@ -1,0 +1,15 @@
+Please act as a professional verilog designer.
+
+Implement a 16-bit divider module, the dividend is 16-bit and the divider is 8-bit in combinational logic. Extract the higher bits of the dividend, matching the bit width of the divisor. Compare these bits with the divisor: if the dividend bits are greater than or equal to the divisor, set the quotient to 1, otherwise set it to 0, and use the difference as the remainder. Concatenate the remainder with the highest remaining 1-bit of the dividend, and repeat the process until all dividend bits are processed.
+
+Input ports:
+    A: 16-bit dividend.
+    B: 8-bit divisor.
+
+Output ports:
+    result: 16-bit quotient.
+    odd: 16-bit unsigned remainder. For nonzero B, odd[15:8] is zero and odd[7:0] contains the remainder. Preserve the port name and width.
+
+Both A and B are interpreted as unsigned operands.
+
+Division-by-zero behavior is unspecified.

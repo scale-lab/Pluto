@@ -1,0 +1,13 @@
+Design a Verilog module that computes y = ((a × b) + c) × d.
+
+The parameter W specifies the unsigned input operand width and defaults to 16 bits. The registered output width is 2*W bits.
+
+Input and Output Signals:
+- clk — Rising-edge clock signal.
+- resetn — Active-low synchronous reset signal.
+- a, b, c, d — Unsigned W-bit input operands.
+- y — Registered unsigned 2*W-bit output.
+
+The output represents the lower 2*W bits of the mathematical result. Arithmetic overflow is handled by truncation modulo 2^(2*W), without saturation or overflow indication.
+
+On each rising edge of clk, y is set to zero if resetn is low. Otherwise, y is updated using the input operands sampled on that edge.
