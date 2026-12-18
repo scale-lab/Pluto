@@ -72,3 +72,35 @@ python Pluto_2_Pipeline/repair/pluto_rtl_inspection_v7.py \
     --rtl-root problems \
     --output rtl_inspection_results_v7.csv
 ```
+
+## Stage 3: Grouping and Consolidation
+
+**Script:** `repair/pluto_spec_repair_v1.py`
+
+**Purpose:** Merge repair classification and RTL inspection results into benchmark-level repair inventories.
+
+**Inputs:**
+- `data/repair_decisions_llm_v9_full.csv`
+- `data/rtl_inspection_results_v7_full.csv`
+
+**Outputs:**
+- `data/grouped_repairs.json`
+- `data/repair_summary.csv`
+
+**Methodology:**
+- Match findings by benchmark, error category, and error explanation.
+- Incorporate successful RTL-based repair proposals.
+- Preserve original findings, dependencies, evidence, and repair decisions.
+- Identify blockers and assign benchmark-specific error IDs.
+- Generate grouped repair inventories and summary statistics.
+
+This stage is deterministic and requires no LLM calls.
+
+**Execution (from repository root):**
+
+```bash
+python Pluto_2_Pipeline/repair/pluto_spec_repair_v1.py \
+    --decisions Pluto_2_Pipeline/data/repair_decisions_llm_v9_full.csv \
+    --rtl-results Pluto_2_Pipeline/data/rtl_inspection_results_v7_full.csv \
+    --output-dir spec_repair_v1_results
+```
