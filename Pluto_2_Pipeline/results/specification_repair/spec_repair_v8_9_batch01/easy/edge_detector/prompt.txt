@@ -1,0 +1,17 @@
+Build a circuit that generates a single-cycle pulse on dout in response to a rising edge on din. A pulse is defined as dout=1 for exactly one clock cycle, then returning to 0.
+
+A rising edge is when din transitions from 0 to 1 between two consecutive clock samples.
+
+When resetn is asserted, the value of din should be treated as 0.
+
+For each rising edge of din, dout must pulse exactly once, occurring either:
+- on the same cycle that the rising edge is detected (0-cycle latency), or
+- on the following cycle (1-cycle latency).
+
+Input and Output Signals
+clk - Clock signal
+resetn - Synchronous reset-low signal
+din - Input signal
+dout - Output signal
+Output signals during reset
+dout - 0 when resetn is active

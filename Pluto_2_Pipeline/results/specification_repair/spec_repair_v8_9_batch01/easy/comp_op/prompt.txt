@@ -1,0 +1,17 @@
+Design a module that compares two unsigned 8-bit input values and outputs whether the first input is greater than the second. The comparison must be combinational, producing the result within the same cycle without requiring any clock or reset. The output is a single-bit signal that indicates the result of the comparison.
+
+Input and Output Signals
+
+a – 8-bit unsigned input value
+
+b – 8-bit unsigned input value
+
+greater – 1-bit output signal, asserted (1) when a > b, and deasserted (0) otherwise
+
+Functional Requirements
+
+The module must perform an unsigned magnitude comparison of a and b.
+
+The comparison is purely combinational, with no need for internal registers, clock, or reset.
+
+For all possible input pairs, the output greater must equal 1 if and only if a is strictly greater than b

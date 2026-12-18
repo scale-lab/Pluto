@@ -1,0 +1,7 @@
+Design a Verilog module for a simple elevator controller FSM with states IDLE, MOVING_UP, and MOVING_DOWN. The elevator should transition between states based on the input signals up_request and down_request
+
+clk - Primary system clock signal (positive edge triggered for synchronous state transitions, frequency-independent design)
+reset - Asynchronous reset signal (active high logic, forces immediate transition to IDLE state for safety and initialization)
+up_request - Upward movement request signal (active high logic, initiates upward elevator movement from IDLE state)
+down_request - Downward movement request signal (active high logic, initiates downward elevator movement from IDLE state when up_request is not asserted)
+state - 2-bit current state output representing elevator operational mode (binary encoded: 00=IDLE, 01=MOVING_UP, 10=MOVING_DOWN)

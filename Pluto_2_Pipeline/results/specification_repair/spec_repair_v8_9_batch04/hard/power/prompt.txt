@@ -1,0 +1,17 @@
+Write a Verilog module that computes y = a^b, where a is a signed 8-bit integer, b is a signed 4-bit integer, and y is a signed 16-bit integer
+
+Input and Output Signals:
+
+clk - Clock signal for synchronous operation
+reset - Active-high reset signal to initialize the module
+in_0 - Signed 8-bit base value representing the fundamental value for exponentiation (operational range: -128 to +127)
+in_1 - Signed 4-bit exponent value controlling the power operation (operational range: -8 to +7)
+out - Signed 16-bit output containing the computed exponentiation result (with extended precision for mathematical accuracy)
+valid_out - Output signal indicating when the computation result is valid and ready
+
+Module Requirements:
+
+The module should handle negative exponents by returning 0 (as integer division would result in fractional values)
+The module should correctly handle the special case where any base raised to power 0 equals 1
+The module should operate synchronously with the clock signal
+The valid_out signal should indicate when valid data is available on the output

@@ -1,0 +1,59 @@
+# Human review: medium_rtllm_freq_divider_prompt.txt
+
+These flags are retained even if another repair overlaps. Confirm manually before finalizing.
+
+## E008
+The generated outputs are fabric-generated clocks rather than clocks produced by dedicated clock-management resources. If CLK_50/CLK_10/CLK_1 are used to clock other sequential logic, they can introduce clock-tree skew, routing uncertainty, and clock-domain timing constraints. A robust architecture normally keeps logic on `CLK_in` and uses clock-enable pulses, or uses PLL/MMCM/clock-divider resources when actual clock outputs are required.
+
+Questions: Should the frequency division outputs be implemented as fabric-generated clocks, clock-enable pulses on the original clock domain, or via dedicated clock-management resources (e.g., PLL/MMCM)?
+
+## E009
+The reset methodology is incomplete. With an asynchronous reset, asynchronous reset deassertion can violate recovery/removal timing and cause different divider registers to resume on inconsistent cycles. Reset deassertion should be synchronized to `CLK_in`, or the specification should explicitly require and constrain externally synchronized reset release.
+
+Questions: Should reset deassertion be synchronized to CLK_in internally, or is it guaranteed externally to be synchronized before release?
+
+## E010
+The design is hard-coded to divide by 2, 10, and 100, but provides no parameterization or requirement that `CLK_in` remain exactly 100 MHz. Any variation in the input frequency directly changes all output frequencies. This may be acceptable, but the interface does not enforce or communicate that dependency.
+
+Questions: Should the design enforce or specify that CLK_in frequency is exactly 100 MHz?; Should the frequency division ratios be parameterized to support variable input clock frequencies?
+
+## E013
+This contradicts the subsequent CLK_50 implementation, which toggles CLK_50 directly and uses no counter. Either the architectural description is incorrect or an unnecessary third counter is intended but unspecified.
+
+Questions: Should CLK_50 be generated using a counter like CLK_10 and CLK_1, or is direct toggling intended?
+
+## E025
+If reset is intended to be asynchronous, asynchronous assertion and deassertion requirements are missing. Asynchronous deassertion can violate recovery/removal timing and cause metastability. A robust implementation normally asynchronously asserts reset and synchronously deasserts it, or uses a fully synchronous reset.
+
+Questions: Should reset be asynchronous or synchronous?; If asynchronous, should reset deassertion be synchronized to the clock?; What are the timing requirements for reset assertion and deassertion?
+
+## E032
+The reset release is asynchronous in the described architecture. Asynchronous reset deassertion near a CLK_in edge can violate recovery/removal requirements and cause metastability or inconsistent state release. Reset should either be synchronous or asserted asynchronously and deasserted synchronously to CLK_in.
+
+Questions: Should reset be synchronous to CLK_in, or asynchronously asserted and synchronously deasserted?
+
+## E036
+These outputs are fabric-generated clocks. Using ordinary logic-generated clocks as clocks for downstream sequential logic is generally unsafe in FPGA/ASIC clocking architectures because they do not use dedicated clock distribution, can have skew/duty-cycle issues, and complicate timing constraints. Prefer CLK_in plus 50 MHz/10 MHz/1 MHz clock-enable strobes unless dedicated clock-generation resources are required and specified.
+
+Questions: Should the design use dedicated clock-generation resources (e.g., PLLs) for CLK_50, CLK_10, and CLK_1 outputs, or should it provide clock-enable strobes derived from CLK_in instead?
+
+## E045
+The specification creates fabric-generated clocks by toggling ordinary flip-flops. In FPGA designs, such signals generally must not be used as general-purpose clock trees because they do not receive guaranteed global-clock routing, can have excessive skew, and require generated-clock timing constraints. A standard architecture would retain CLK_in as the clock and generate clock-enable pulses, or explicitly require dedicated clock-management/global-buffer resources for CLK_50, CLK_10, and CLK_1.
+
+Questions: Should CLK_50, CLK_10, and CLK_1 be treated as fabric-generated clocks with dedicated clock routing and constraints, or as clock-enable signals derived from CLK_in?; Is the use of dedicated clock-management/global-buffer resources for these outputs required or optional?
+
+
+## Draft comments
+- E006: calculation not verified: No supported concrete calculation plan
+- E006: calculation not verified: No supported concrete calculation plan
+- Reset signal RST is specified as active-high asynchronous reset with synchronous deassertion synchronized to CLK_in.
+- Counters cnt_10 and cnt_100 are sized to 3 bits and 6 bits respectively to cover required count ranges.
+- CLK_50 is generated by toggling a flip-flop without a counter, consistent with RTL evidence.
+- Output clocks have 50% duty cycle and defined startup phases relative to reset and CLK_in edges.
+- Outputs are fabric-generated clocks; usage as internal clock domains requires caution and possibly dedicated clock management resources.
+- The specification assumes CLK_in frequency is exactly 100 MHz; no parameterization for input frequency is provided.
+- The specification does not address jitter, skew, or glitch-free requirements explicitly.
+- No explicit module naming or port direction/type declarations were originally provided; these are added for completeness.
+- The reset priority is explicitly defined to prevent counter logic execution during reset.
+- The counters increment only on CLK_in positive edges to avoid asynchronous increments on reset deassertion.
+- The specification does not clarify whether outputs are intended as internal clock domains or only observable outputs; this may affect implementation choices.

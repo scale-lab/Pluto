@@ -1,0 +1,5 @@
+Find the number of trailing 0s in the binary representation of the input (din). If the input value is all 0s, the number of trailing 0s is the data width (DATA_WIDTH)
+
+Input and Output Signals:
+din - Parameterized input data vector representing the binary value for trailing zero analysis (width: DATA_WIDTH bits, operational range: 0 to 2^DATA_WIDTH - 1)
+dout - Logarithmically sized output counter representing the number of consecutive trailing zero bits (width: $clog2(DATA_WIDTH)+1 bits, operational range: 0 to DATA_WIDTH)

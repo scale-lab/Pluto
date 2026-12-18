@@ -1,0 +1,8 @@
+Design an 8-bit multiplier that takes two inputs a and b and outputs their product to out. 
+
+Input and Output Signals:
+clk - Primary system clock signal (positive edge triggered for synchronous multiplication operations, frequency-independent design)
+rst - Synchronous reset signal (active high logic, forces deterministic output register initialization to zero state)
+a - First 8-bit unsigned multiplication operand (operational range: 0 to 255, sampled on positive clock edge)
+b - Second 8-bit unsigned multiplication operand (operational range: 0 to 255, sampled on positive clock edge)
+out - Registered 16-bit unsigned multiplication product (operational range: 0 to 65,025, synchronized to clock edge with one cycle latency)

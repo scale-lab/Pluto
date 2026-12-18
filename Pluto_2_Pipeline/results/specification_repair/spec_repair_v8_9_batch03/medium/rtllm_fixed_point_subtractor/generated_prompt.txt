@@ -1,0 +1,69 @@
+Module Name:
+    fixed_point_subtractor
+
+Parameters:
+    - Q: Integer parameter representing the number of fractional bits in the fixed-point representation.
+    - N: Integer parameter representing the total number of bits (including sign, integer, and fractional bits) used for inputs and outputs.
+
+Parameter Constraints:
+    - N must be a positive integer greater than or equal to 2 (N >= 2) to provide at least one sign bit and one magnitude bit.
+    - Q must be an integer satisfying 0 <= Q < N to ensure a valid number of fractional bits less than the total width.
+    - Both N and Q must be constant integers.
+
+Numeric Encoding:
+    - The fixed-point numbers 'a' and 'b' use sign-magnitude encoding.
+    - The most significant bit (bit N-1) is the sign bit: 0 indicates positive, 1 indicates negative.
+    - The remaining bits (N-2 down to 0) represent the magnitude, including integer and fractional parts.
+
+Ports:
+    - Inputs:
+        - input [N-1:0] a: First N-bit fixed-point input operand, sign-magnitude encoded.
+        - input [N-1:0] b: Second N-bit fixed-point input operand, sign-magnitude encoded.
+    - Output:
+        - output [N-1:0] c: N-bit fixed-point output representing the subtraction result, sign-magnitude encoded.
+
+Internal Registers:
+    - reg [N-1:0] res: Internal N-bit register used to store the result of the subtraction operation.
+
+Implementation Details:
+    - The module implements fixed-point subtraction using sign-magnitude arithmetic.
+    - When the sign bits of 'a' and 'b' are the same:
+        - Subtract the smaller magnitude from the larger magnitude.
+        - The sign bit of the result matches the operand with the larger magnitude.
+        - If magnitudes are equal, the result is zero with the sign bit explicitly set to 0.
+    - When the sign bits differ:
+        - Add the magnitudes of 'a' and 'b'.
+        - If 'a' is positive and 'b' is negative, the result sign bit is set to 0 (positive).
+        - If 'a' is negative and 'b' is positive, the result sign bit is set to 1 (negative).
+        - When the result magnitude is zero, the sign bit is explicitly set to 0.
+    - The subtraction and addition operations are performed on the magnitude bits (N-2:0).
+    - The sign bit is assigned explicitly based on the above logic.
+    - The output 'c' is continuously assigned the value of the internal register 'res'.
+    - The internal register 'res' is updated combinationally in an always block sensitive to inputs 'a' and 'b'.
+    - There is no clock, reset, or enable signal; the module is purely combinational.
+
+Precision and Arithmetic:
+    - The parameter Q defines the number of fractional bits and thus the fixed-point format.
+    - The subtraction is performed on the magnitude bits without additional rounding, saturation, or guard bits.
+    - Overflow or underflow behavior is not explicitly handled; results wrap according to the fixed-width arithmetic of the magnitude bits.
+    - The module does not guarantee accuracy if the mathematical result exceeds the representable range.
+
+Zero Handling:
+    - When the result magnitude is zero, the sign bit is explicitly set to 0 to represent positive zero.
+    - This normalization avoids negative-zero encodings.
+
+Comparison Domain:
+    - Comparisons for determining the sign of the result are performed on the unsigned magnitude bits (a[N-2:0] and b[N-2:0]) only.
+    - The sign bits are handled separately.
+
+Example RTL Implementation Summary:
+    - Module named 'unopt_model' with parameters Q=15 and N=32 by default.
+    - Inputs and output declared as [N-1:0] vectors (unsigned), with sign-magnitude interpretation.
+    - Internal reg [N-1:0] res holds the result.
+    - assign c = res; continuously drives output.
+    - always @(a,b) block implements the subtraction logic:
+        * If a[N-1] == b[N-1], res[N-2:0] = a[N-2:0] - b[N-2:0]; res[N-1] = a[N-1];
+        * Else if a positive and b negative, res[N-2:0] = a[N-2:0] + b[N-2:0]; res[N-1] = 0 or 1 based on magnitude comparison and zero check.
+        * Else (a negative and b positive), res[N-2:0] = a[N-2:0] + b[N-2:0]; res[N-1] = 1 or 0 based on magnitude comparison and zero check.
+
+This specification explicitly defines the numeric encoding, parameter constraints, arithmetic behavior, zero handling, and structural interface consistent with the provided RTL evidence.

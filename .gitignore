@@ -33,3 +33,6 @@ core/data/*.json
 *.jsonl
 # Pluto 2.0 pipeline data
 !Pluto_2_Pipeline/data/*.csv
+
+# Pluto 2.0 experimental results
+!Pluto_2_Pipeline/results/**/*.csv

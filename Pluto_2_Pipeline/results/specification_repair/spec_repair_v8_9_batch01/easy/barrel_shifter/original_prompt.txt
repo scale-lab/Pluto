@@ -1,0 +1,14 @@
+Design an 8-bit Barrel Shifter that can perform right shifts by variable amounts.
+
+The barrel shifter takes an 8-bit input word and a 3-bit control signal that specifies how many positions the input should be shifted to the right. The shifting is logical, meaning zeros are shifted in from the left as bits move to the right. This type of circuit is commonly used in processors, multipliers, and data manipulation units, because it allows shifting by an arbitrary amount in a single clock cycle.
+
+Input and Output Signals
+
+in [7:0] – 8-bit input word to be shifted
+ctrl [2:0] – 3-bit control input that selects the amount of right shift
+ctrl = 3'b000 → no shift
+ctrl = 3'b001 → shift right by 1
+ctrl = 3'b010 → shift right by 2
+ctrl = 3'b111 → shift right by 7
+
+out [7:0] – 8-bit shifted output word

@@ -1,0 +1,62 @@
+Design a Verilog module that computes the signed sum of 16 packed input values:
+
+y = x0 + x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 + x10 + x11 + x12 + x13 + x14 + x15
+
+where each xi is a signed 16-bit integer and y is a signed 32-bit integer.
+
+Input and Output Signals:
+
+clk
+Primary system clock (positive-edge triggered for synchronous operation, frequency-independent design)
+
+rst_n
+Asynchronous active-low reset (forces deterministic initialization of internal state and outputs)
+
+in_valid
+Input-valid strobe; when asserted high for one cycle, the packed input vector x_flat must be sampled as one input transaction
+
+x_flat
+Packed signed input vector containing 16 lanes of 16-bit signed values:
+
+x_flat[160 +: 16] = x0
+x_flat[161 +: 16] = x1
+x_flat[162 +: 16] = x2
+x_flat[163 +: 16] = x3
+x_flat[164 +: 16] = x4
+x_flat[165 +: 16] = x5
+x_flat[166 +: 16] = x6
+x_flat[167 +: 16] = x7
+x_flat[168 +: 16] = x8
+x_flat[169 +: 16] = x9
+x_flat[1610 +: 16] = x10
+x_flat[1611 +: 16] = x11
+x_flat[1612 +: 16] = x12
+x_flat[1613 +: 16] = x13
+x_flat[1614 +: 16] = x14
+x_flat[1615 +: 16] = x15
+
+out_valid
+Output-valid strobe; asserted high for one cycle when y corresponds to a previously accepted input vector
+
+y
+Registered signed 32-bit output result for the reduction sum (full precision; must not overflow for 16-bit inputs)
+
+Functional Requirements:
+
+Input Acceptance
+When in_valid = 1 on a rising clock edge, the module must accept one input vector (x0..x15) and eventually produce exactly one corresponding output y.
+
+Output Validity and Ordering
+out_valid must pulse high exactly when y is valid for a previously accepted vector. The internal latency between in_valid and out_valid may be one cycle or more (variable allowed), but outputs must be produced in the same order as inputs (FIFO ordering).
+
+No Input When Invalid
+When in_valid = 0, the module must not accept a new input vector. The module must still correctly complete and emit any previously accepted computations.
+
+Reset Requirements
+On reset assertion (rst_n = 0):
+
+out_valid must reset deterministically to 0
+
+y must reset to a known value (e.g., 0)
+
+Any internal pipeline or state must be cleared such that no stale outputs are produced after reset is released

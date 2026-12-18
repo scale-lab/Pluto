@@ -1,0 +1,43 @@
+[
+  {
+    "problem": "medium_rtllm-div-16bit_prompt.txt",
+    "error_id": "E001",
+    "decision_row": 800,
+    "category": "STRUCTURAL_INTERFACE",
+    "original_error": "The remainder width is inconsistent with an 8-bit divisor. For nonzero unsigned B, a valid mathematical remainder is always less than B and therefore fits in 8 bits. A 16-bit output can be used only if its extension is specified; normally odd[15:8] must be zero and odd[7:0] contains the remainder. The name \"odd\" is also semantically misleading for a remainder output and can cause interface ambiguity.",
+    "flagged_quote": "\"Output ports: odd: 16-bit remainder.\"",
+    "original_action": "DIRECT_FIX",
+    "final_action": "DIRECT_FIX",
+    "repair_source": "V9",
+    "status": "PROPOSAL_AVAILABLE",
+    "proposed_spec_edit": "Rename output port 'odd' to 'remainder' and declare it as 8-bit wide to hold the remainder value consistent with the 8-bit divisor.",
+    "python_calculation": "",
+    "dependencies": [],
+    "clarification_questions": [],
+    "dependencies_need_verification": false,
+    "requires_approval": false,
+    "rtl_row": null,
+    "rtl_inspection": null,
+    "original_decision": {
+      "problem": "medium_rtllm-div-16bit_prompt.txt",
+      "category": "STRUCTURAL_INTERFACE",
+      "quote": "\"Output ports: odd: 16-bit remainder.\"",
+      "max_explanation": "The remainder width is inconsistent with an 8-bit divisor. For nonzero unsigned B, a valid mathematical remainder is always less than B and therefore fits in 8 bits. A 16-bit output can be used only if its extension is specified; normally odd[15:8] must be zero and odd[7:0] contains the remainder. The name \"odd\" is also semantically misleading for a remainder output and can cause interface ambiguity.",
+      "run_status": "OK",
+      "action": "DIRECT_FIX",
+      "confidence": "high",
+      "rationale": "The mathematical remainder of division by an 8-bit divisor fits in 8 bits. The specification's 16-bit remainder output is inconsistent and ambiguous. Renaming the output to 'remainder' and declaring it as 8 bits resolves the inconsistency and clarifies semantics without conflicting with other requirements.",
+      "supporting_spec_quotes": "[\"Input ports: B: 8-bit divisor.\", \"Output ports: odd: 16-bit remainder.\", \"For nonzero unsigned B, a valid mathematical remainder is always less than B and therefore fits in 8 bits.\"]",
+      "proposed_spec_edit": "Rename output port 'odd' to 'remainder' and declare it as 8-bit wide to hold the remainder value consistent with the 8-bit divisor.",
+      "python_calculation": "",
+      "dependencies": "[]",
+      "clarification_questions": "[]",
+      "assumptions": "[\"Divisor B is nonzero and unsigned.\"]",
+      "conflicts_with_explicit_requirement": "False",
+      "rtl_fixable": "True",
+      "rtl_reason": "Inspect the output port declaration and usage in unopt.v to verify the implemented width and naming of the remainder output; RTL evidence can confirm the intended interface.",
+      "consistency_warnings": "[]"
+    },
+    "applied": false
+  }
+]

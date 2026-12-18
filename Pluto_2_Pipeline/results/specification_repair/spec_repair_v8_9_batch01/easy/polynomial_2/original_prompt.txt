@@ -1,0 +1,8 @@
+Implement a Verilog module that computes y = x^3 + 3x^2 + 3x + 1, where x is a signed 8-bit integer and y is a signed 24-bit integer
+
+Input and Output Signals:
+
+clk - System clock signal (positive edge triggered for synchronous operation)
+rst - Synchronous reset signal (active high, initializes output to zero)
+in_0 - Signed 8-bit input operand representing variable 'x' (range: -128 to +127)
+out - Registered signed 24-bit output result representing computed polynomial value 'y'

@@ -1,0 +1,2 @@
+problem,findings,resolved,not_applicable,unresolved,unassessed,generated,changed,audit_complete,outcome,quality_verified,accounting_complete,stop_reason,logical_api_calls,human_review,processing_flags
+medium_mac_prompt.txt,49,,,,48,True,True,False,DRAFT_NEEDS_REVIEW,False,False,DRAFT_GENERATED,2,1,0

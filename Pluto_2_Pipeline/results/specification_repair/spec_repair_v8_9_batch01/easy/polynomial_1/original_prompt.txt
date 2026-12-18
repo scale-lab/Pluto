@@ -1,0 +1,6 @@
+Write a Verilog module that computes y = x^2 + 2x + 1, where x is a signed 8-bit integer and y is a signed 16-bit integer.
+
+Input and Output Signals:
+
+in_0 - Signed 8-bit input operand representing variable 'x' (range: -128 to +127)
+out - Signed 16-bit output result representing computed polynomial value 'y'

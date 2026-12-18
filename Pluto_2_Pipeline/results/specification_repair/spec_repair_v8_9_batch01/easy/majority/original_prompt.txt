@@ -1,0 +1,7 @@
+Write a Verilog module that computes the majority function of three 1-bit inputs. The output should be 1 if at least two inputs are 1, and 0 otherwise.
+
+Input and Output Signals:
+a - Primary input signal A (1-bit digital input)
+b - Primary input signal B (1-bit digital input)
+c - Primary input signal C (1-bit digital input)
+out - Majority function output (1-bit digital output)

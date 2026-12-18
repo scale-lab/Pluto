@@ -1,0 +1,16 @@
+problem,findings,resolved,not_applicable,unresolved,unassessed,generated,changed,audit_complete,outcome,quality_verified,accounting_complete,stop_reason,logical_api_calls,human_review,processing_flags
+easy_Prob037_review2015_count1k_prompt.txt,0,0,0,0,0,False,False,False,NO_FINDINGS,False,True,NO_FINDINGS,0,0,0
+easy_Prob046_dff8p_prompt.txt,4,,,,2,True,True,False,DRAFT_NEEDS_REVIEW,False,False,DRAFT_GENERATED,2,2,0
+easy_Prob047_dff8ar_prompt.txt,2,0,0,2,0,True,True,False,DRAFT_NEEDS_REVIEW,False,True,DRAFT_GENERATED,1,2,0
+easy_Prob063_review2015_shiftcount_prompt.txt,3,0,0,3,0,True,True,False,DRAFT_NEEDS_REVIEW,False,True,DRAFT_GENERATED,1,3,0
+easy_Prob066_edgecapture_prompt.txt,0,0,0,0,0,False,False,False,NO_FINDINGS,False,True,NO_FINDINGS,0,0,0
+easy_Prob074_ece241_2014_q4_prompt.txt,5,,,,2,True,True,False,DRAFT_NEEDS_REVIEW,False,False,DRAFT_GENERATED,2,3,0
+easy_Prob078_dualedge_prompt.txt,2,,,,1,True,True,False,DRAFT_NEEDS_REVIEW,False,False,DRAFT_GENERATED,2,1,0
+easy_RTLRewriter_adder_prompt.txt,0,0,0,0,0,False,False,False,NO_FINDINGS,False,True,NO_FINDINGS,0,0,0
+easy_polynomial_5_prompt.txt,8,,,,3,True,True,False,DRAFT_NEEDS_REVIEW,False,False,DRAFT_GENERATED,2,5,0
+easy_registers_prompt.txt,2,,,,1,True,True,False,DRAFT_NEEDS_REVIEW,False,False,DRAFT_GENERATED,2,1,0
+easy_second_largest_prompt.txt,48,,,,46,True,True,False,DRAFT_NEEDS_REVIEW,False,False,DRAFT_GENERATED,2,2,0
+easy_sequence_detector_prompt.txt,0,0,0,0,0,False,False,False,NO_FINDINGS,False,True,NO_FINDINGS,0,0,0
+easy_stopwatch_timer_prompt.txt,52,,,,29,True,True,False,DRAFT_NEEDS_REVIEW,False,False,DRAFT_GENERATED,2,22,1
+easy_thermometer_code_detector_prompt.txt,2,,,,1,True,True,False,DRAFT_NEEDS_REVIEW,False,False,DRAFT_GENERATED,2,1,0
+easy_trailing_zeroes_prompt.txt,31,,,,29,True,True,False,DRAFT_NEEDS_REVIEW,False,False,DRAFT_GENERATED,2,2,0

@@ -1,0 +1,54 @@
+Implement a Verilog module to perform 2D convolution on a 3x3 matrix with a 2x2 kernel, so no padding is needed here. The output should be a 2x2 matrix. The input image, kernel and output should be flattened.
+
+
+Module parameters
+
+W (default 8): bit width of each signed image/kernel element.
+
+
+Input and Output Signals:
+
+clk — clock.
+rstn — active-low reset. When rstn=0, the module clears its internal state (if any), deasserts out_valid, and drives result to 0.
+in_valid — input strobe. When in_valid=1, inputs on image and kernel are sampled for a new convolution operation.
+image — flattened 3×3 input image, row-major, signed W-bit per element, packed into [W*9-1:0]. Element at row r, col c (0-based) is at slice image[W*(r*3+c) +: W].
+kernel — flattened 2×2 convolution kernel, row-major, signed W-bit per element, packed into [W*4-1:0]. Element at row r, col c is at slice kernel[W*(r*2+c) +: W].
+out_valid — output strobe indicating result carries a valid 2×2 convolution output for a previously accepted in_valid.
+result — flattened 2×2 output, row-major, each element signed 16-bit, packed into [16*4-1:0] in order: (0,0), (0,1), (1,0), (1,1).
+
+Operation
+
+Computes valid 2D convolution (no padding) of the 3×3 image with the 2×2 kernel, producing a 2×2 result.
+
+Each output element is the sum of four signed products:
+
+(0,0) = img[0,0]*k[0,0] + img[0,1]*k[0,1] + img[1,0]*k[1,0] + img[1,1]*k[1,1]
+
+(0,1) = img[0,1]*k[0,0] + img[0,2]*k[0,1] + img[1,1]*k[1,0] + img[1,2]*k[1,1]
+
+(1,0) = img[1,0]*k[0,0] + img[1,1]*k[0,1] + img[2,0]*k[1,0] + img[2,1]*k[1,1]
+
+(1,1) = img[1,1]*k[0,0] + img[1,2]*k[0,1] + img[2,1]*k[1,0] + img[2,2]*k[1,1]
+
+Arithmetic & widths
+
+Image and kernel elements are treated as signed two’s-complement W-bit values.
+
+Internal products are 2*W bits; partial sums may grow up to 2*W+2 bits.
+
+The final per-pixel outputs are truncated to 16 bits (LSBs kept) and packed into result. (If saturation/rounding is desired instead of truncation, specify it explicitly.)
+
+Timing / latency (covers pipelined and non-pipelined):
+
+The module accepts one input per cycle whenever in_valid=1.
+
+out_valid is asserted exactly L cycles after an in_valid=1 cycle, where L is the pipeline latency of the implementation:
+
+Unpipelined registered implementation: L = 1.
+
+Deeper pipeline implementations: L is a fixed positive integer (e.g., 3 or 4) determined by the design.
+
+When out_valid=1, result corresponds to the input image/kernel sampled on the in_valid cycle L cycles earlier.
+
+Reset behavior
+On rstn=0: internal state (if any) is cleared, out_valid deasserts, and result is driven to zero. Normal operation resumes when rstn returns to 1.

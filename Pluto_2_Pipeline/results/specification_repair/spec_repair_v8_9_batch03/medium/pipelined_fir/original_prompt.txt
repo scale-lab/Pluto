@@ -1,0 +1,8 @@
+Implement a 4-tap pipelined FIR filter with 8-bit coefficients and 8-bit input data. 
+
+Input and Output Signals:
+
+clk - Primary system clock signal (positive edge triggered for synchronous filter operation, frequency-independent design)
+rst - Synchronous reset signal (active high logic, forces complete filter state initialization to zero)
+x - 8-bit input signal sample stream (continuous sample sequence for real-time filtering applications)
+y - Registered 16-bit filtered output signal (extended precision with one clock cycle latency for pipelined operation)

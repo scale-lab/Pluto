@@ -1,0 +1,21 @@
+Design a Verilog module that computes
+
+y=((a×b)+c)×d
+
+where a, b, c, and d are unsigned 16-bit integer inputs, and y is a registered 32-bit output result
+
+Input and Output Signals:
+
+clk – Primary system clock signal (positive edge triggered, synchronous operation, frequency-independent design)
+
+resetn – Active-low synchronous reset signal (forces deterministic output state initialization)
+
+a – Unsigned 16-bit input operand representing the first multiplier input
+
+b – Unsigned 16-bit input operand representing the second multiplier input
+
+c – Unsigned 16-bit input operand representing the additive constant
+
+d – Unsigned 16-bit input operand representing the second multiplier for the final stage
+
+y – Registered unsigned 32-bit output result representing the final computed value

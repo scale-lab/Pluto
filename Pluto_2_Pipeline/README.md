@@ -104,3 +104,41 @@ python Pluto_2_Pipeline/repair/pluto_spec_repair_v1.py \
     --rtl-results Pluto_2_Pipeline/data/rtl_inspection_results_v7_full.csv \
     --output-dir spec_repair_v1_results
 ```
+
+## Stage 4: Specification Repair
+
+**Script:** `repair/pluto_spec_repair_v8_9.py`
+
+**Purpose:** Generate revised specifications using consolidated repair proposals.
+
+**Inputs:**
+- `data/grouped_repairs.json`
+- Original benchmark `prompt.txt` files
+- Reference `unopt.v` files, when available
+
+**Outputs:**
+- Per benchmark: `prompt.txt`, `generated_prompt.txt` (on successful generation), `original_prompt.txt`, `repair_log.json`, `unresolved_findings.json`, `human_review.md`, `changes.md`
+- Per batch: `repair_summary.csv`, `needs_review.json`, `human_review_summary.csv`
+
+**Methodology:**
+- Classify findings as independent, RTL-supported, human-review, or processing issues.
+- Generate overlapping candidate repairs through a batched LLM request.
+- Execute supported arithmetic calculations locally.
+- Greedily select repairs based on newly covered findings, weighting independent repairs by 1.0 and RTL-dependent repairs by 0.75.
+- Generate a complete revised specification, retaining unresolved findings for human review.
+
+This stage uses at most two logical API calls per benchmark. Generated specifications require subsequent manual review.
+
+**Execution (from repository root):**
+
+```bash
+python Pluto_2_Pipeline/repair/pluto_spec_repair_v8_9.py \
+    --input Pluto_2_Pipeline/data/grouped_repairs.json \
+    --rtl-root /path/to/original/Pluto/problems \
+    --output-dir spec_repair_v8_9_run \
+    --all \
+    --workers 4
+```
+
+The RTL root must contain the original, unrepaired benchmark specifications. Use `--problem` instead of `--all` to select individual benchmarks.
+Archived results: results/specification_repair/ contains the original automated repair outputs from batches 01–04 and the retry run, prior to manual review and finalization.

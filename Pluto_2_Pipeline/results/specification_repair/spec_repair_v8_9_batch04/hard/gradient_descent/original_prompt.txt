@@ -1,0 +1,11 @@
+Implement a Verilog module to perform a single step of gradient descent for the weight update. The inputs are the gradient, learning rate, and current weight. The output should be the updated weight.
+
+Input and Output Signals:
+
+clk - Primary system clock signal (positive edge triggered for synchronous operation, frequency-independent design)
+rst - Synchronous reset signal (active high logic, forces deterministic weight initialization to zero state)
+enable - Conditional update enable signal (active high logic, controls when weight updates are applied to the output register)
+gradient - Signed gradient input representing the computed loss function derivative (width: DATA_WIDTH bits, fixed-point format with FRAC_BITS fractional precision)
+learning_rate - Unsigned learning rate hyperparameter controlling update step size (width: LR_WIDTH bits, typically smaller precision for area optimization)
+current_weight - Signed current weight value representing the parameter being updated (width: DATA_WIDTH bits, fixed-point format matching gradient precision)
+updated_weight - Registered signed output weight representing the gradient descent updated parameter (width: DATA_WIDTH bits, synchronized to clock edge with enable control)

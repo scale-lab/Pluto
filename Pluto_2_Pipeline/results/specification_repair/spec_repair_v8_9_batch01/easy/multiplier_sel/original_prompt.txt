@@ -1,0 +1,9 @@
+Design a multiplier module that can perform multiplication operations on two different pairs of 8-bit operands (a1×b1 or a2×b2) based on a selection signal, where only one multiplication can be performed per clock cycle. The module should output a 16-bit result that represents the product of the selected operand pair.
+
+Input Signals:
+clk - Primary system clock signal (positive edge triggered for synchronous multiplication operations, frequency-independent design)
+sel - Selection control signal (1-bit binary input, determines which operand pair to multiply: 0 selects a2×b2, 1 selects a1×b1)
+a1 - First operand of the first multiplication pair (8-bit unsigned integer, operational range: 0 to 255)
+b1 - Second operand of the first multiplication pair (8-bit unsigned integer, operational range: 0 to 255)
+a2 - First operand of the second multiplication pair (8-bit unsigned integer, operational range: 0 to 255)
+b2 - Second operand of the second multiplication pair (8-bit unsigned integer, operational range: 0 to 255)
