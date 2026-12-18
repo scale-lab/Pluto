@@ -8,9 +8,8 @@ Pluto 2.0 extends the original Pluto benchmark suite with a systematic framework
 2. Reference RTL inspection
 3. Grouping and consolidation
 4. Specification repair
-5. Human review
-6. Dataset finalization
-7. PPA evaluation
+5. Human review and Dataset Finalization
+6. PPA evaluation
 
 ## Stage 1: Repair Classification
 
@@ -143,30 +142,37 @@ python Pluto_2_Pipeline/repair/pluto_spec_repair_v8_9.py \
 The RTL root must contain the original, unrepaired benchmark specifications. Use `--problem` instead of `--all` to select individual benchmarks.
 Archived results: results/specification_repair/ contains the original automated repair outputs from batches 01–04 and the retry run, prior to manual review and finalization.
 
-## Stage 5: Human Review
 
-**Purpose:** Review automated repair drafts, resolve remaining findings, and approve corrected specifications.
+## Stage 5: Human Review and Dataset Finalization
+
+**Scripts:**
+- `repair/finalize_benchmark.py`
+- `repair/finalize_batch_v3.py`
+
+**Purpose:** Review automated repair drafts, resolve remaining findings, and safely incorporate approved specifications into the benchmark dataset.
 
 **Inputs:**
 - Stage 4 generated specifications and repair documentation
 - Original specifications
 - Reference `unopt.v` and `header.v` files
+- Manually approved repair artifacts
 
-**Outputs:** `results/approved_repairs/<difficulty>/<benchmark>/`
+**Outputs:** `problems/<difficulty>/<benchmark>/`
 - `prompt.txt`
+- `original_prompt.txt`
+- `generated_prompt.txt`
 - `changes.md`
 - `repair_report.json`
 
 **Methodology:**
-- Compare original and generated specifications.
-- Review individual findings and proposed corrections.
+- Conduct LLM-assisted human review of proposed repairs.
 - Resolve remaining ambiguities using reference RTL and module headers.
-- Remove unsupported requirements and preserve intended hardware functionality.
-- Document resolutions, supporting evidence, and verification limitations.
-- Manually approve the corrected specification.
+- Remove unsupported requirements and approve corrected specifications.
+- Validate original specifications, finding counts, approval status, and repository state.
+- Install approved files while preserving original and generated specifications.
+- Commit repaired benchmarks individually, leaving zero-finding benchmarks untouched.
+- Perform subsequent specification and documentation revisions to standardize final repair records.
 
-This stage relies on static technical review and human approval rather than simulation or formal equivalence verification. Reference RTL and module headers remain unchanged.
-results/initial_approved_repairs/<difficulty>/<benchmark>/
-**Archived results:** `results/initial_approved_repairs/` contains the initial LLM-assisted, human-approved repair artifacts prior to subsequent specification and documentation revisions. These files are retained for historical reproducibility.
+**Archived results:** `results/initial_approved_repairs/` contains the initial approved artifacts prior to subsequent revisions. The authoritative final specifications and repair documentation are located in `problems/`.
 
-The authoritative final specifications and standardized repair documentation are located in `problems/`. Final `changes.md` files distinguish automated repairs, manual repairs, and final status and evidence.
+**Implementation notes:** The finalization scripts retain the original experimental workspace paths and require an unmodified benchmark specification. Subsequent documentation revisions are not implemented by these scripts. Review was based on static technical analysis and human approval rather than formal functional verification.
