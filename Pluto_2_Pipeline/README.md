@@ -166,3 +166,7 @@ Archived results: results/specification_repair/ contains the original automated 
 - Manually approve the corrected specification.
 
 This stage relies on static technical review and human approval rather than simulation or formal equivalence verification. Reference RTL and module headers remain unchanged.
+results/initial_approved_repairs/<difficulty>/<benchmark>/
+**Archived results:** `results/initial_approved_repairs/` contains the initial LLM-assisted, human-approved repair artifacts prior to subsequent specification and documentation revisions. These files are retained for historical reproducibility.
+
+The authoritative final specifications and standardized repair documentation are located in `problems/`. Final `changes.md` files distinguish automated repairs, manual repairs, and final status and evidence.
