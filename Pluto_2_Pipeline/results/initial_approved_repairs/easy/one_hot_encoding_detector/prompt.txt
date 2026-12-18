@@ -1,8 +1,0 @@
-One-hot values have a single bit that is a 1, with all other bits being 0. Output a 1 if din is a one-hot value, and 0 otherwise.
-The parameter DATA_WIDTH specifies the input width and defaults to 32 bits.
-Input and Output Signals
-- din [DATA_WIDTH-1:0] - Unsigned input binary vector.
-- onehot - Single-bit output that is 1 if exactly one input bit is set to 1, and 0 otherwise.
-For binary-valued inputs, an all-zero input or an input containing two or more set bits produces 0.
-The circuit operates combinationally without a clock, reset, or internal storage.
-In four-state simulation of the unoptimized reference implementation, an input containing unknown (X) or high-impedance (Z) bits produces an unknown output.

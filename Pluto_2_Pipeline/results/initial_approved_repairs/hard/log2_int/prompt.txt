@@ -1,1 +1,0 @@
-Implement a combinational integer base-2 logarithm with signed input in_0[15:0] and signed output out[7:0]. If in_0<=0, output zero. Otherwise output floor(log2(in_0)), equivalently the index of its highest asserted bit. Positive inputs produce values 0 through 14. Retain the signed eight-bit output for interface compatibility even though all results are nonnegative.

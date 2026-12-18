@@ -1,1 +1,0 @@
-Implement a combinational Verilog module using the supplied interface: signed in_0[7:0] and signed out[15:0]. For in_0<=0 output zero; for positive n=in_0 output Fibonacci F(n), with F(0)=0, F(1)=1 and F(n)=F(n-1)+F(n-2). Retain the low 16 bits, interpreted as signed two's complement. No clock, reset or handshake is provided.

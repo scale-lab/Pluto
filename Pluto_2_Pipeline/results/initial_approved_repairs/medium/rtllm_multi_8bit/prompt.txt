@@ -1,1 +1,0 @@
-Implement an unsigned eight-bit multiplier based on shifting and adding operations. Inputs A[7:0],B[7:0]; output product[15:0]. Compute the sum of A shifted left by i for each set bit B[i], i=0..7, with shifts and accumulation wide enough for the 16-bit result. All iterations are combinational, not clock cycles. No clock, reset, start, busy or valid port is provided.

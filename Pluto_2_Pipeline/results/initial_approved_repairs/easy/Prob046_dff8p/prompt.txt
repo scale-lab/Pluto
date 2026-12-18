@@ -1,9 +1,0 @@
-Implement a Verilog module using the provided opt_model module interface.
-
-Input and Output Signals
-- clk — Single-bit clock input.
-- reset — Single-bit active-high synchronous reset input.
-- d — 8-bit data input.
-- q — 8-bit data output.
-
-Implement eight negative-edge-triggered D flip-flops. On each falling edge of clk, set q to 8'h34 if reset is high; otherwise, capture d into q. The reset signal does not affect q asynchronously.

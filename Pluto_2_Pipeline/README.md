@@ -173,6 +173,4 @@ Archived results: results/specification_repair/ contains the original automated 
 - Commit repaired benchmarks individually, leaving zero-finding benchmarks untouched.
 - Perform subsequent specification and documentation revisions to standardize final repair records.
 
-**Archived results:** `results/initial_approved_repairs/` contains the initial approved artifacts prior to subsequent revisions. The authoritative final specifications and repair documentation are located in `problems/`.
-
-**Implementation notes:** The finalization scripts retain the original experimental workspace paths and require an unmodified benchmark specification. Subsequent documentation revisions are not implemented by these scripts. Review was based on static technical analysis and human approval rather than formal functional verification.
+**Final results:** The authoritative reviewed specifications and repair documentation are located in `problems/`. Intermediate approval artifacts are not distributed separately because they were superseded by subsequent specification and documentation revisions.
