@@ -142,3 +142,27 @@ python Pluto_2_Pipeline/repair/pluto_spec_repair_v8_9.py \
 
 The RTL root must contain the original, unrepaired benchmark specifications. Use `--problem` instead of `--all` to select individual benchmarks.
 Archived results: results/specification_repair/ contains the original automated repair outputs from batches 01–04 and the retry run, prior to manual review and finalization.
+
+## Stage 5: Human Review
+
+**Purpose:** Review automated repair drafts, resolve remaining findings, and approve corrected specifications.
+
+**Inputs:**
+- Stage 4 generated specifications and repair documentation
+- Original specifications
+- Reference `unopt.v` and `header.v` files
+
+**Outputs:** `results/approved_repairs/<difficulty>/<benchmark>/`
+- `prompt.txt`
+- `changes.md`
+- `repair_report.json`
+
+**Methodology:**
+- Compare original and generated specifications.
+- Review individual findings and proposed corrections.
+- Resolve remaining ambiguities using reference RTL and module headers.
+- Remove unsupported requirements and preserve intended hardware functionality.
+- Document resolutions, supporting evidence, and verification limitations.
+- Manually approve the corrected specification.
+
+This stage relies on static technical review and human approval rather than simulation or formal equivalence verification. Reference RTL and module headers remain unchanged.

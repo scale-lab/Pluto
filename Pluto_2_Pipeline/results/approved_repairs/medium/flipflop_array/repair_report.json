@@ -1,0 +1,60 @@
+{
+  "benchmark": "medium/flipflop_array",
+  "review_status": "APPROVED",
+  "original_findings": 10,
+  "verification": "Static reference RTL review; individual finding closure not certified.",
+  "findings": [
+    {
+      "error_id": "E001",
+      "original_error": "This conflicts with or leaves ambiguous the prior read description because no clocked read protocol is defined. If reads are combinational, a read may occur at any time within a cycle and cannot be unambiguously treated as a single clock-cycle operation without defining sampling points.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E002",
+      "original_error": "This defines only outputs during reset, not the state after reset release. In particular, it does not explicitly require all entries to be marked invalid after reset, which is necessary for the required unwritten-read behavior. It also does not define whether outputs are forced to zero combinationally whenever resetn=0 or updated to zero only on the active synchronous-reset clock edge.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E003",
+      "original_error": "The error semantics are inconsistent with the later definition \"error - Error signal - Invalid operation.\" Reading an unwritten address is a failed/invalid access in many RF interfaces, but this text requires error=0. Either define unwritten reads as a non-error zero-return operation or require error=1; the current description leaves the intended meaning of error ambiguous.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E004",
+      "original_error": "\"multidimentional\" is misspelled, and the required Verilog language form is not defined. Standard Verilog supports unpacked memory arrays such as reg [7:0] mem [0:7]; support for arbitrary multidimensional arrays depends on Verilog/SystemVerilog version and tool settings. The target language/version should be specified.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E005",
+      "original_error": "This requirement cannot be implemented from data storage alone because a valid write of din=8'b0 is indistinguishable from an unwritten entry. The design requires one validity bit per entry, but the validity-array behavior is not specified, including its reset state and when it is set.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E006",
+      "original_error": "The meaning of \"in a cycle\" is ambiguous without defining the sampling edge and signal stability requirements. It is also not specified whether the write is suppressed on this invalid request. A correct single-operation RF should explicitly state that no array data and no validity bit are modified when rd && wr is asserted.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E007",
+      "original_error": "The stated error behavior is semantically ambiguous: error=0 usually means no error, but an unwritten-address read is described as a special/failed condition. If error is intentionally 0 for this case, the receiver cannot distinguish an unwritten read from a valid read of zero data. The intended status definition must be clarified.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E008",
+      "original_error": "The requirement does not specify the Verilog language version. Unpacked multidimensional arrays are supported in SystemVerilog and in later Verilog standards, but tool support and legal declaration/synthesis syntax vary. The typo \"multidimentional\" is lexical, and the requested language/standard should be stated precisely.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E009",
+      "original_error": "This wording is temporally ambiguous for a synchronous reset. A synchronous reset only takes effect at the active clock edge while resetn is low; it does not require dout/error to change immediately when resetn changes. The specification must state whether zero outputs are required only after a sampling clock edge, and whether they remain zero throughout reset.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E010",
+      "original_error": "The phrase \"error should both output zero\" makes an unwritten read indistinguishable at the outputs from a valid read of stored value 8'h00, reset output behavior, and potentially an idle cycle. If software or downstream logic must distinguish an unwritten access, error should be asserted or a separate valid/status output is needed. As written, the name/definition \"error - Invalid operation\" conflicts with using error=0 for an unsuccessful unwritten read unless such reads are explicitly defined as non-errors.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    }
+  ],
+  "limitations": "No simulation or equivalence verification performed.",
+  "rtl_modified": false
+}

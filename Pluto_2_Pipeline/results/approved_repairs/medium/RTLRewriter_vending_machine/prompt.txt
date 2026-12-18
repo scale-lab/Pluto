@@ -1,0 +1,13 @@
+Design a vending machine discount circuit using the supplied interface. Parameters DATA_WIDTH=64 and K=16 define the unsigned discountA, discountB, discountC, discountD and total_discount widths as K*DATA_WIDTH bits. clk, reset, condition, sel and sell_signal are single-bit signals. Reset is asynchronous active-high and sets the state to S0; otherwise state updates on rising clk edges. total_discount is combinational: sel=1 selects discountA+discountB, sel=0 selects discountC+discountD, retaining the low K*DATA_WIDTH bits. sell_signal is combinational from current state. State table (state: next when condition=0, next when condition=1, sell_signal):
+S0: S1,S2,1
+S1: S3,S5,1
+S2: S5,S4,0
+S3: S1,S6,1
+S4: S5,S2,0
+S5: S4,S3,0
+S6: S5,S6,0
+S7: S9,S4,0
+S8: S10,S6,1
+S9: S2,S0,0
+S10: S0,S5,1
+Other states: S0,S0,0. Reset does not gate the discount calculation.

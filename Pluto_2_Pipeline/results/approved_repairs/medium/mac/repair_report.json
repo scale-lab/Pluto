@@ -1,0 +1,255 @@
+{
+  "benchmark": "medium/mac",
+  "review_status": "APPROVED",
+  "original_findings": 49,
+  "verification": "Static reference RTL review; individual finding closure not certified.",
+  "findings": [
+    {
+      "error_id": "E001",
+      "original_error": "The start protocol is incomplete. It does not define whether start is level-sensitive or edge-detected, whether it must be a one-cycle pulse, what occurs if it remains high for multiple cycles, or whether a new operation may be started while a prior operation is executing.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E002",
+      "original_error": "This is not a complete handshake specification. There is a start request and a done indication, but no ready/busy/accept signal defining when start is accepted. A source cannot determine whether a request presented during computation was accepted, ignored, queued, or caused the current operation to be replaced.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E003",
+      "original_error": "The implementation schedule is unspecified. The design may use four parallel multipliers and complete in one cycle, one reused multiplier and complete over multiple cycles, or another pipeline structure. Consequently, the latency from an accepted start to done is undefined.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E004",
+      "original_error": "Input sampling semantics are missing. The specification does not state whether all vector inputs are captured on the clock edge accepting start or must remain stable until done. Without this requirement, a multicycle implementation can compute using a mixture of values from different transactions.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E005",
+      "original_error": "The relation between done and subsequent transactions is underspecified. It does not state whether Z remains valid/stable after the done pulse, whether Z may change during an active computation, or whether start may be accepted on the same edge/cycle as done.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E006",
+      "original_error": "Although 2W+2 bits is sufficient for the mathematical maximum, the required intermediate arithmetic sizing is not specified. In HDL, W-bit operands and improperly sized additions can truncate products or carries before assignment to Z. The specification should require each product to be represented as at least 2W bits and accumulation to preserve carries through 2W+2 bits.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E007",
+      "original_error": "W is not constrained. A synthesizable parameterized module needs a requirement such as W >= 1; W=0 creates illegal or tool-dependent zero-width ports and arithmetic.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E008",
+      "original_error": "The synchronous timing contract is incomplete. It does not define the required latency from acceptance of start to done, whether computation is single-cycle or multi-cycle, or whether Z may change before done.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E009",
+      "original_error": "Reset timing semantics are unspecified. The specification does not state whether rst is synchronous (sampled only on clk edges) or asynchronous (takes effect immediately), nor does it explicitly specify the reset value of done. A reset assertion coincident with start or done is therefore ambiguous.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E010",
+      "original_error": "The request/acceptance protocol is underspecified. It does not define whether start is level-sensitive or edge-sensitive, whether it is sampled only on a rising clk edge, whether a one-cycle pulse is required, or whether start must remain asserted until accepted.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E011",
+      "original_error": "Behavior for start while a prior computation is active is not specified. The implementation could ignore it, restart and discard the prior operation, queue it, or support back-to-back requests; these alternatives produce incompatible hardware behavior.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E012",
+      "original_error": "Input sampling requirements are missing. The specification does not state whether all vector inputs are captured on the clock edge accepting start or must remain stable through the entire computation. This is critical for any multi-cycle implementation.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E013",
+      "original_error": "No architectural requirement is given for parallel versus sequential multiplication/accumulation. Consequently, the number of multipliers, accumulator behavior, operation latency, and ability to accept consecutive requests are all unconstrained.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E014",
+      "original_error": "The stated result width is mathematically sufficient for four unsigned W-by-W products, but the specification does not require intermediate products and accumulation to be explicitly zero-extended to 2W+2 bits. An implementation using only 2W-bit intermediate arithmetic can overflow during summation despite the correctly sized Z output.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E015",
+      "original_error": "The output-valid lifetime is ambiguous. The specification does not state whether Z must retain the last valid result after done deasserts, may be cleared or changed on subsequent cycles, or is meaningful only during the done pulse.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E016",
+      "original_error": "The exact cycle relationship between result registration and done is not defined. In particular, it is unclear whether Z and done are updated together on a rising edge, whether done is combinational, and whether done may be asserted on the same edge that accepts start for a single-cycle implementation.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E017",
+      "original_error": "The behavior of done under reset and when a new start arrives in the cycle of done is unspecified. Without this, back-to-back transaction behavior cannot be verified unambiguously.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E018",
+      "original_error": "W is referenced but not formally declared as a module parameter or constrained to a legal positive integer value. Width expressions such as 2W+2 are undefined for W=0 or an absent/non-integer parameter declaration.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E019",
+      "original_error": "The start protocol is underspecified. It does not state whether start is level-sensitive or edge-detected, whether it must be a one-cycle pulse, whether it is accepted only when idle, or whether a start that remains high initiates repeated computations.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E020",
+      "original_error": "No behavior is defined for start while a computation is already in progress. The design could ignore it, restart/abort the current operation, queue it, or accept back-to-back requests; these choices produce materially different hardware behavior.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E021",
+      "original_error": "The microarchitecture and resulting latency are not specified. A fully parallel implementation can produce a result after one registered cycle, whereas a resource-shared implementation can require multiple cycles. Consequently, the cycle relationship among start, Z, and done is undefined.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E022",
+      "original_error": "The input sampling/holding rule is missing. It is not stated whether all vector inputs are sampled on the accepted start edge or whether they must remain stable until done. Without input registers or a stability requirement, a multicycle implementation can combine elements from different input vectors.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E023",
+      "original_error": "The exact done timing is ambiguous: the specification does not define whether done is asserted in the cycle immediately following acceptance of start, after a fixed number of cycles, or at some implementation-dependent time. It also does not explicitly define whether Z changes on the same active edge that asserts done.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E024",
+      "original_error": "There is no ready/busy indication or explicit request-acceptance signal. A producer cannot determine when it may issue start safely, especially if the implementation takes more than one cycle or ignores start while busy.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E025",
+      "original_error": "Reset timing is incomplete. The specification does not state whether reset is synchronous to clk or asynchronous, despite requiring different standard RTL and verification behavior. It also does not explicitly state the reset value of done, although done must be forced low to avoid falsely indicating that reset-cleared Z is a valid completed result.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E026",
+      "original_error": "This does not resolve reset semantics. A design may still implement rst asynchronously or synchronously; the reset assertion/deassertion requirements relative to clk are required for an unambiguous interface contract.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E027",
+      "original_error": "The stated width is mathematically sufficient, but the specification does not require intermediate multiplication and accumulation expressions to be explicitly zero-extended to 2W+2 bits. In HDL implementations, inadequate intermediate sizing or signed expression rules can truncate carries or alter unsigned arithmetic before assignment to Z.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E028",
+      "original_error": "W is not constrained to a positive integer parameter. Values such as W=0 are structurally invalid, and the specification provides no parameter declaration or elaboration-time validity requirement.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E029",
+      "original_error": "The required cycle-level behavior is unspecified. The specification does not define the latency from start acceptance to done/Z validity, whether the computation is one-cycle or multi-cycle, or whether operands are sampled on start or used live during processing. Multiple incompatible synchronous implementations satisfy this text.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E030",
+      "original_error": "Reset timing semantics are ambiguous: it is not stated whether reset is synchronous (sampled at clk) or asynchronous. Reset priority relative to start is also unspecified. The required value of done during and immediately after reset is not explicitly stated, despite done being an output that must be controlled.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E031",
+      "original_error": "This defines start as a level but does not define an acceptance protocol. If start remains high for multiple cycles, it is unclear whether it launches one transaction, launches one transaction per clock, or is ignored until deasserted. There is no ready/busy signal or explicit rule for start while a prior computation is active.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E032",
+      "original_error": "This is not a complete handshake. Only start and done are named; there is no ready/accept indication and no timing contract stating when start is accepted. Consequently, a source cannot determine whether a request was accepted, especially for back-to-back requests or requests coincident with done.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E033",
+      "original_error": "The operand capture requirement is absent. The specification does not state whether all eight inputs must remain stable until done, are captured when start is accepted, or may change after start. A one-cycle datapath and a multi-cycle implementation would impose different external timing requirements.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E034",
+      "original_error": "No required datapath architecture is specified. It is unclear whether four multipliers/adders must operate in parallel, whether resources may be reused serially, or what throughput and latency are required. This directly affects the externally observable done timing and input-stability requirements.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E035",
+      "original_error": "The stated width is mathematically sufficient for four unsigned W-by-W products, but the arithmetic sizing rule is not specified. In HDL, multiplying two W-bit operands generally yields a 2W-bit value, while additions can truncate unless each product is explicitly zero-extended to 2W+2 bits before accumulation. Without this requirement, otherwise plausible RTL can overflow during intermediate additions.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E036",
+      "original_error": "The update and retention behavior of Z is unspecified. It is not stated whether Z changes only when done is asserted, is cleared when a new start is accepted, retains the previous valid result during computation, or is allowed to change before done. These alternatives produce materially different interfaces.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E037",
+      "original_error": "The exact clock relationship is incomplete. It does not state whether done and the newly registered Z are visible immediately after the same active edge, whether done is combinational or registered, or whether a start accepted on a given edge may produce done on that edge. It also does not specify behavior if reset or another start coincides with the intended done cycle.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E038",
+      "original_error": "Reset timing semantics are unspecified. It is not stated whether rst is synchronous (sampled on clk) or asynchronous (takes effect immediately), nor whether reset has priority over start/done on a clock edge. These choices materially change RTL and verification behavior.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E039",
+      "original_error": "The handshake is incomplete. The specification does not define whether start is edge-detected or level-sensitive, whether it must be a one-cycle pulse, whether it is accepted only while idle, or what occurs if it remains high. A level-sensitive interpretation can repeatedly launch computations.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E040",
+      "original_error": "This is not a complete handshake definition: there is no ready/busy/accept signal, no definition of when start is accepted, and no backpressure rule. A source cannot determine when it may safely issue a request, especially if the implementation is multi-cycle.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E041",
+      "original_error": "Behavior for start while a prior computation is in progress, including on the done cycle, is unspecified. The implementation could ignore it, restart/abort the current operation, queue it, or support back-to-back requests; each behavior is observably different.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E042",
+      "original_error": "Input capture timing is unspecified. The design does not state whether all vector inputs are sampled on the accepting start edge and may change afterward, or whether they must remain stable throughout computation. Without input registers or a stated stability requirement, a sequential accumulator can combine values from different vectors.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E043",
+      "original_error": "No microarchitecture or latency is specified. The module may use four parallel multipliers and finish after one registered cycle, one reused multiplier over four or more cycles, or a pipelined implementation. These alternatives have different start-to-done timing, throughput, and input-stability requirements.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E044",
+      "original_error": "The cycle relationship between accepted start, Z update, and done assertion is unspecified. It is not stated whether Z and done update on the same rising edge, whether done is combinational or registered, or how many rising edges after start done occurs.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E045",
+      "original_error": "The post-done validity contract for Z is missing. It is unclear whether Z retains the completed result until the next completion, is cleared when a new start is accepted, is valid only during done, or may change during a subsequent computation.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E046",
+      "original_error": "Although 2W+2 bits is sufficient for four unsigned W-by-W products, the arithmetic sizing rules are not specified. RTL expressions can truncate each product or intermediate sum if operands/intermediates are not explicitly extended to the required width. The spec should require full 2W-bit products and accumulation at 2W+2 bits.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E047",
+      "original_error": "W is not constrained to a positive integer parameter/value. W=0 produces invalid zero-width ports and nonsensical width expressions; parameter declaration and legal range are absent.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E048",
+      "original_error": "The width notation is lexical/implementation-ambiguous unless explicitly defined as 2*W+2. In HDL parameter expressions, the required port declaration form and signedness declaration are not provided.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E049",
+      "original_error": "Reset behavior for done is not explicitly specified. A correct status interface normally requires done=0 during reset and immediately after reset release unless a result completes; that requirement should be stated rather than inferred.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    }
+  ],
+  "limitations": "Delay-optimized RTL captures operands together and has different timing.",
+  "rtl_modified": false
+}

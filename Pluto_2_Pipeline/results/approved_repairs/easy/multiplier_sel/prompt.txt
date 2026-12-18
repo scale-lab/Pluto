@@ -1,0 +1,10 @@
+Design a multiplier module that performs multiplication on one of two pairs of 8-bit unsigned operands (a1 × b1 or a2 × b2), based on a selection signal. The module produces one selected 16-bit product per clock cycle.
+Input Signals
+- clk - Rising-edge clock signal.
+- sel - Single-bit selection control; 0 selects a2 × b2, 1 selects a1 × b1.
+- a1, b1 - Unsigned 8-bit operands of the first pair.
+- a2, b2 - Unsigned 8-bit operands of the second pair.
+Output Signals
+- result [15:0] - Registered unsigned 16-bit product of the selected pair.
+On each rising edge of clk, result is updated with the selected product using the input values at that edge. The output retains its value between rising edges.
+The module has no reset, initialization, or output-valid signal. The initial output before the first rising edge is unspecified.

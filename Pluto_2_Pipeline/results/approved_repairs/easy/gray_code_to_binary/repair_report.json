@@ -1,0 +1,218 @@
+{
+  "benchmark": "easy/gray_code_to_binary",
+  "review_status": "APPROVED",
+  "original_findings": 35,
+  "finding_resolutions": [
+    {
+      "error_id": "E001",
+      "original_error": "These are not the bit patterns of the standard binary-reflected Gray-code sequence when indexed from zero. For example, Gray code G(i)=i^(i>>1) has LSB pattern 0,1,1,0,... and next-bit pattern 0,0,1,1,1,1,0,0,... . The stated patterns are phase-shifted/inconsistent with that sequence.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E002",
+      "original_error": "Taken together as simultaneous output-bit patterns, these patterns do not define a Gray sequence: consecutive positions can repeat the same multi-bit codeword, and other transitions can change multiple bits. For example, the first two positions have identical low two bits, while the transition from the fourth to fifth position changes both listed bits. A Gray sequence must have unique successive codewords differing by exactly one bit.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E003",
+      "original_error": "The expression \"2n\" is lexically ambiguous: it may mean 2*n or 2^n. It also does not state whether n is zero-based or one-based. The explicit examples imply a one-based power-of-two interpretation, but this must be written unambiguously, e.g. 2^n for n=1 denoting the LSB.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E004",
+      "original_error": "The sequence orientation and exact encoding equation are not specified. \"Standard Gray code\" is not sufficient for an implementation interface because Gray-code conventions can differ in bit ordering, sequence direction, starting codeword, and whether the relation is G=B^(B>>1). The specification should explicitly define the required relation and index origin.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E005",
+      "original_error": "Neither signal has a declared vector width, signedness, bit ordering, or valid value range. Conversion requires a finite N-bit gray input and normally produces an N-bit unsigned bin result. Without N, the circuit size and the maximum representable index are undefined.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E006",
+      "original_error": "This wording is technically imprecise. Every digital vector has a binary representation; it does not state the required mapping from the input vector to the index. The intended functional requirement should explicitly state, for N-bit vectors, bin[N-1:0] such that gray = bin ^ (bin >> 1), or equivalently the prefix-XOR decoding rule.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E007",
+      "original_error": "The statement does not define the Gray-code width. A Gray-code sequence is width-dependent, and the required bin width, supported range, overflow/wrap behavior, and behavior for a zero-width or parameterized implementation are unspecified.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E008",
+      "original_error": "This is lexically and technically ambiguous. gray is said to be a Gray-coded value, but this sentence refers to the input value's \"binary representation\" being an element of the sequence. Every hardware vector has a binary representation; the intended requirement should explicitly state that gray[N-1:0] is the N-bit binary-reflected Gray-code word G(k) and bin[N-1:0] must equal k.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E009",
+      "original_error": "This pattern is not the least-significant bit pattern of the standard binary-reflected Gray-code sequence indexed in increasing binary order. For G(k)=k xor (k>>1), the Gray LSB sequence for k=0,1,... is 0,1,1,0,0,1,1,0,... (repeating 0110), not 1100. The stated 2-on/2-off pattern instead resembles a binary counter bit and makes the encoding definition inconsistent with the requested Gray-to-binary conversion.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E010",
+      "original_error": "This is also not the corresponding bit pattern of standard binary-reflected Gray code. The next Gray bit for G(k)=k xor (k>>1) begins 0,0,1,1,1,1,0,0,... (00111100), not 11110000. Therefore the bit-pattern definition conflicts with the phrase \"standard Gray code sequence.\"",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E011",
+      "original_error": "The mathematical notation is malformed/ambiguous: \"2n\" can mean 2*n, whereas the preceding examples imply a power of two, likely 2^n. In addition, no indexing convention is defined: whether the least-significant bit is n=0 or n=1 changes the formula. Even if corrected to 2^n, a simple equal on/off run-length rule does not describe standard Gray-code bits.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E012",
+      "original_error": "The term is insufficiently defined for an executable hardware requirement. It should specify binary-reflected Gray code and its ordering, for example G(k)=k xor (k>>1), because multiple Gray-code orderings/cyclic rotations, bit inversions, and reflected conventions are valid Gray sequences. The supplied patterns define a different/inconsistent convention.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E013",
+      "original_error": "The output width and representation are unspecified. For an N-bit cyclic Gray sequence, a Gray word can be interpreted as an index only after selecting a sequence origin and direction; these are not unambiguously specified. The specification also does not state whether bin is combinationally produced or registered, nor any latency, clock, reset, enable, valid/ready, or timing requirements.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E014",
+      "original_error": "The term \"standard Gray code sequence\" is not sufficient to fully define an implementation contract. It does not explicitly state the sequence origin, whether the sequence is the binary-reflected Gray code (BRGC), the bit ordering convention, or how a finite-width input relates to an unbounded sequence. A canonical equation such as gray = bin ^ (bin >> 1) is required.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E015",
+      "original_error": "This is imprecise and structurally misleading. The input is a bit vector interpreted as a Gray-code word; it is not the input's \"binary representation\" that is an element of the sequence. For a fixed N-bit interface, every N-bit pattern is a valid BRGC code word, so no validity behavior is specified. The statement also does not define whether gray is unsigned.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E016",
+      "original_error": "This pattern is incorrect for the least-significant bit of the standard binary-reflected Gray code when enumerated by increasing binary index. BRGC LSB values for indices 0 through 7 are 0,1,1,0,0,1,1,0 (01100110), not 11001100 under the normal left-to-right increasing-index convention. The shown pattern is also phase-shifted relative to an index-zero sequence and therefore cannot define the required index without an explicit phase/origin.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E017",
+      "original_error": "This is not the behavior of the next Gray-code bit in BRGC. For BRGC, gray[i] = bin[i+1] XOR bin[i]. Consequently gray[1] has a 2-low, 4-high, 4-low, 2-high pattern over a 16-index period (0011110000001111 for indices 0 through 15), not a simple repeating 4-on/4-off pattern. The quoted pattern instead resembles a conventional binary count bit, not a Gray-code bit.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E018",
+      "original_error": "The mathematical notation is invalid or ambiguous: \"2n\" normally means 2 times n, while a run length in this context would likely intend 2^n. More importantly, the claimed run behavior is not true for BRGC bits because each Gray bit is the XOR of two adjacent binary-index bits. The indexing of n is also unspecified: \"nth least significant\" could be zero-based or one-based.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E019",
+      "original_error": "Neither signal width is defined. The required bin width depends on gray width: for an N-bit BRGC input, the index is normally an N-bit unsigned value. Without a parameter or explicit widths, truncation, extension, and maximum-index behavior cannot be verified.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E020",
+      "original_error": "The interface omits essential hardware semantics: there is no declaration of combinational versus registered behavior, no clock/reset interface if sequential behavior is intended, no output-valid/latency requirement, and no timing or cycle-accuracy requirement. These omissions prevent construction of a deterministic verification environment.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E021",
+      "original_error": "The phrase does not state the expected behavior for X/Z/unknown input bits in a hardware simulation, nor does it specify whether the circuit must propagate unknowns, produce an unknown result, or use any error indication. This is necessary for a complete RTL-level interface specification.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E022",
+      "original_error": "This pattern has the wrong phase for the standard reflected binary Gray-code sequence indexed from zero. For G(i) = i ^ (i >> 1), the Gray LSB for indices 0,1,2,3,... is 0,1,1,0,..., i.e. ...01100110..., not ...11001100.... A phase shift changes the decoded index and therefore makes the stated sequence inconsistent with standard Gray-to-binary conversion.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E023",
+      "original_error": "This also has the wrong phase for the standard reflected binary Gray-code sequence. The second-least-significant Gray bit for indices 0,1,2,... is 0,0,1,1,1,1,0,0,..., i.e. ...00111100..., rather than ...11110000.... Thus the examples do not define the standard sequence claimed by the text.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E024",
+      "original_error": "The mathematical notation is ambiguous/incorrect: \"2n\" can mean 2*n, while the intended run length appears to be 2^n. The indexing of n is also unspecified. If n is one-based (n=1 is the LSB), each run length is 2^n; if n is zero-based, each run length is 2^(n+1). The phase of each bit is additionally omitted, and phase is required to define an index.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E025",
+      "original_error": "The signal width is not specified. Gray-code decoding is width-dependent in hardware: the number of input bits determines the valid index range, the number of output bits, and whether decoding is modulo 2^W. No parameter or fixed width W is provided.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E026",
+      "original_error": "The output width and numeric interpretation are unspecified. The specification must state that bin has the same width as gray (for a W-bit reflected Gray code), whether it is unsigned, and whether the index range is 0 through 2^W-1. Without this, overflow/truncation behavior is undefined.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E027",
+      "original_error": "The sequence origin and ordering are not explicitly defined. Although conventional reflected Gray code is commonly G(i)=i XOR (i>>1) with G(0)=0, the supplied bit-pattern examples contradict that convention. A decoder cannot unambiguously select between the conventional mapping and the phase-shifted mapping implied by the examples.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E028",
+      "original_error": "This wording conflates a bit vector's binary representation with a Gray-code word. Any W-bit pattern is a valid reflected-Gray-code word, but it represents a Gray-encoded value rather than its ordinary binary numeric value. The statement should explicitly define the mapping, e.g. gray = bin XOR (bin >> 1), to avoid an implementation that treats gray as a conventional binary integer.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E029",
+      "original_error": "The input and output widths are unspecified. A Gray-code sequence is defined for a fixed number of bits (or an explicitly defined infinite sequence), and the required width of the returned index must be stated for a synthesizable circuit.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E030",
+      "original_error": "This is imprecise and potentially misleading: the input bit vector is being interpreted as a Gray-code word, not as an ordinary binary representation of a value. It also does not define how leading zeros, signed values, or a fixed Gray-word width are handled.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E031",
+      "original_error": "The shown phase does not match the conventional reflected Gray-code sequence indexed upward from zero. For G(i)=i xor (i>>1), the Gray LSB for indices 0,1,2,... is 0,1,1,0,0,1,1,0,... (01100110...), not 11001100.... The stated pattern is phase-shifted, so it conflicts with the claimed standard encoding unless an unstated sequence origin or indexing convention is intended.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E032",
+      "original_error": "This pattern is likewise phase-inconsistent with the standard reflected Gray sequence starting at index zero. The second Gray bit is 0,0,1,1,1,1,0,0,... (00111100...), whereas the supplied example is shifted. The specification never defines an origin that would justify the phase shift.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E033",
+      "original_error": "The expression \"2n\" is lexically ambiguous: it can mean 2*n rather than 2^n. The intended exponent notation must be explicit. In addition, the bit-numbering origin is unspecified: for the least-significant bit, n must be defined as 0 if the intended run length is 2^n.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E034",
+      "original_error": "No vector width, bit ordering, signedness, validity behavior, or sampling/timing semantics are specified. A hardware interface requires at least gray[W-1:0] and a definition of W; otherwise the circuit cannot be unambiguously implemented or verified.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    },
+    {
+      "error_id": "E035",
+      "original_error": "The width and numeric convention of bin are unspecified. The required conversion should be explicitly defined, for example bin[W-1]=gray[W-1] and bin[i]=bin[i+1] xor gray[i] for i=W-2 down to 0, equivalently bin=gray xor (gray>>1) xor ... . Without this, the contradictory pattern examples leave the expected mapping ambiguous.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Replace erroneous run-length definition with canonical BRGC equation and prefix XOR. Width and combinational behavior follow header.v and unopt.v. Four-state behavior is reference-specific."
+    }
+  ],
+  "verification": "Static reference inspection; individual closure not certified; no simulation or formal verification."
+}

@@ -1,0 +1,20 @@
+{
+  "benchmark": "easy/fibonacci_generator",
+  "review_status": "APPROVED",
+  "original_findings": 2,
+  "finding_resolutions": [
+    {
+      "error_id": "E001",
+      "original_error": "The output width and arithmetic semantics are not specified. Fibonacci values grow without bound, so a finite hardware implementation requires an out bit width and a defined overflow behavior, such as wraparound modulo 2^W, saturation, truncation, or an overflow indication.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Width, modulo arithmetic and synchronous reset/valid timing follow unopt.v. No internal register architecture prescribed."
+    },
+    {
+      "error_id": "E002",
+      "original_error": "As with out, this lacks clock-edge qualification for a synchronous reset. It also does not specify valid behavior on the first cycle after resetn deasserts, which is essential to determine whether F0=1 is emitted then.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Width, modulo arithmetic and synchronous reset/valid timing follow unopt.v. No internal register architecture prescribed."
+    }
+  ],
+  "verification": "Static reference inspection; individual closure not certified; no simulation or formal verification."
+}

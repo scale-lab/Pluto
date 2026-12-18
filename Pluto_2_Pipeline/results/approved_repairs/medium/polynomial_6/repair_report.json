@@ -1,0 +1,55 @@
+{
+  "benchmark": "medium/polynomial_6",
+  "review_status": "APPROVED",
+  "original_findings": 9,
+  "verification": "Static reference RTL review; individual finding closure not certified.",
+  "findings": [
+    {
+      "error_id": "E001",
+      "original_error": "This width is insufficient for the specified polynomial. The quadratic term is a2*x*x, which can require approximately 3W bits, not 2W+1 bits. For W=16, x=-32768 and a2=-32768 produce a2*x*x=-35184372088832, which cannot be represented in a signed 33-bit y. Therefore the requirement of exact results for all inputs conflicts with the declared output width.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E002",
+      "original_error": "Sign extension does not make an out-of-range mathematical value fit. It only preserves the value of an already representable signed value when widening it. Since the exact quadratic result can exceed 2W+1 bits, no sign-extension scheme can satisfy both this requirement and the requirement for correct results for every input.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E003",
+      "original_error": "The claimed width is not sufficient for all W. This declaration has 2W+1 bits, while the quadratic term a2*x^2 is mathematically a 3W-bit-scale operation. For W=3, x=-4, a2=3, a1=-4, and a0=3 produces y=3*16+(-4)*(-4)+3=67, which cannot be represented by signed 7-bit y (range -64 to 63).",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E004",
+      "original_error": "The required output range is underestimated. Considering all legal signed W-bit operands, the positive maximum includes x=-2^(W-1), a2=2^(W-1)-1, a1=-2^(W-1), and a0=2^(W-1)-1, yielding 2^(3W-3)+2^(W-1)-1. The negative minimum includes x=-2^(W-1), a2=-2^(W-1), a1=2^(W-1)-1, and a0=-2^(W-1), yielding -2^(3W-3)-2^(2W-2). For W>=2, a signed result generally requires 3W-1 bits, not 2W+1 bits; W=2 is only an accidental equality.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E005",
+      "original_error": "Sign extension cannot make a value fit into an insufficient destination width. It only preserves the numerical value when widening. Any implementation following this requirement must truncate or overflow valid polynomial results for W>=3.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E006",
+      "original_error": "This describes the required sizing incorrectly and ambiguously. x*x can be retained as a signed 2W-bit value, but multiplying that value by W-bit a2 requires a full 3W-bit product. Extending a truncated coefficient product afterward cannot recover discarded upper bits. The specification must require sign extension of operands before multiplication or an explicitly sized 3W-bit product temporary.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E007",
+      "original_error": "This is insufficient to define portable Verilog/SystemVerilog arithmetic sizing. Expression width is affected by operand widths, context-determined sizing, casts, literals, and intermediate declarations. For example, an expression such as a2 * (x * x) can lose upper product bits if x*x or the outer multiplication is evaluated in an insufficient context. The spec must prescribe explicit intermediate signed widths/casts and the width used for each addition.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E008",
+      "original_error": "Sign extension preserves an already computed value; it cannot recover bits lost by an undersized multiplication or make an out-of-range mathematical result fit. A correctly width-preserved a2*(x*x) term itself exceeds 2W+1 bits for valid inputs. This requirement is therefore internally inconsistent with the specified output width.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E009",
+      "original_error": "The width progression is incomplete and incorrect. x*x may be retained in 2W bits, but multiplying that 2W-bit value by W-bit a2 requires a product representation wider than 2W bits. Merely extending products after multiplication is too late if the multiplication was evaluated at a narrower expression width. The required pre-multiplication operand extensions and the required quadratic-product width are unspecified.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    }
+  ],
+  "limitations": "No simulation or equivalence verification performed.",
+  "rtl_modified": false
+}

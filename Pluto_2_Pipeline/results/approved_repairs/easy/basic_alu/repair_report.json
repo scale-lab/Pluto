@@ -1,0 +1,236 @@
+{
+  "benchmark": "easy/basic_alu",
+  "repair_version": "v8.9",
+  "original_findings": 28,
+  "initial_human_review_flags": 3,
+  "review_status": "APPROVED",
+  "approval_note": "Apply only after user confirms proposed files; static review only.",
+  "verification": "Static inspection of header.v and unopt.v; no simulation or formal equivalence.",
+  "findings": [
+    {
+      "id": "E001",
+      "issue": "The operand width, data type, and signedness are unspecified. Arithmetic and bitwise behavior cannot be uniquely implemented or verified without defining whether a and b are, for example, unsigned N-bit vectors, signed two's-complement values, or scalar bits.",
+      "resolution": "Define unsigned DATA_WIDTH-bit operands and outputs, default 32.",
+      "evidence": "header.v; unopt.v port declarations",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E002",
+      "issue": "No widths are specified for any output. In particular, addition may require N+1 bits to preserve carry-out, while subtraction may require an extra borrow/status indication. It is unspecified whether a_plus_b and a_minus_b wrap/truncate to operand width, extend in width, or saturate.",
+      "resolution": "Define fixed-width unsigned modular addition/subtraction; no flags or saturation.",
+      "evidence": "unopt.v temp_sum/temp_diff and arithmetic assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E003",
+      "issue": "The required arithmetic interpretation is ambiguous. The specification does not define signed versus unsigned addition, overflow behavior, carry-out handling, or result width.",
+      "resolution": "Define fixed-width unsigned modular addition/subtraction; no flags or saturation.",
+      "evidence": "unopt.v temp_sum/temp_diff and arithmetic assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E004",
+      "issue": "The required subtraction interpretation is ambiguous. The specification does not define signed versus unsigned subtraction, underflow/borrow handling, overflow behavior, or whether negative results are represented using fixed-width two's complement, an extended signed result, or another representation.",
+      "resolution": "Define fixed-width unsigned modular addition/subtraction; no flags or saturation.",
+      "evidence": "unopt.v temp_sum/temp_diff and arithmetic assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E005",
+      "issue": "The width of not_a is unspecified. A bitwise one's complement is only well-defined after defining the width of a; otherwise it is unclear which bits are inverted and whether the result has the same width as a.",
+      "resolution": "Define equal widths and corresponding-bit operations.",
+      "evidence": "unopt.v port declarations and bitwise assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E006",
+      "issue": "Bitwise AND requires a and b to have compatible widths and bit ordering. Neither operand width nor any required extension/truncation rule for unequal widths is specified.",
+      "resolution": "Define equal widths and corresponding-bit operations.",
+      "evidence": "unopt.v port declarations and bitwise assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E007",
+      "issue": "Bitwise OR requires a and b to have compatible widths and bit ordering. Neither operand width nor any required extension/truncation rule for unequal widths is specified.",
+      "resolution": "Define equal widths and corresponding-bit operations.",
+      "evidence": "unopt.v port declarations and bitwise assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E008",
+      "issue": "The timing architecture is incomplete. It does not state whether outputs are purely combinational, registered on a clock edge, pipelined, or subject to a specified latency. No clock, reset, enable, valid, or output-stability requirements are defined.",
+      "resolution": "Specify purely combinational behavior without control ports.",
+      "evidence": "unopt.v always_comb and interface",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E009",
+      "issue": "Operand widths are unspecified. Consequently, the required port widths and the widths of every result cannot be determined.",
+      "resolution": "Define unsigned DATA_WIDTH-bit operands and outputs, default 32.",
+      "evidence": "header.v; unopt.v port declarations",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E010",
+      "issue": "The addition result width is undefined. For N-bit operands, a full-precision unsigned sum requires N+1 bits, while an N-bit output would truncate the carry. The specification does not state whether carry-out is retained, discarded, or reported separately.",
+      "resolution": "Define fixed-width unsigned modular addition/subtraction; no flags or saturation.",
+      "evidence": "unopt.v temp_sum/temp_diff and arithmetic assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": true
+    },
+    {
+      "id": "E011",
+      "issue": "The subtraction result width and underflow/borrow behavior are unspecified. For unsigned arithmetic, a < b requires definition of whether the output wraps, saturates, or produces a borrow indication. For signed arithmetic, signed overflow behavior is also unspecified.",
+      "resolution": "Define fixed-width unsigned modular addition/subtraction; no flags or saturation.",
+      "evidence": "unopt.v temp_sum/temp_diff and arithmetic assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E012",
+      "issue": "These bitwise operations require a and b to have compatible widths, but no widths or width-mismatch rule is specified. It is therefore undefined whether operands must be equal width, whether one is extended, and if so whether extension is zero- or sign-extension.",
+      "resolution": "Define equal widths and corresponding-bit operations.",
+      "evidence": "unopt.v port declarations and bitwise assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E013",
+      "issue": "No output type, drive convention, or handling of unknown/high-impedance input values is specified. In an HDL implementation this leaves four-state simulation behavior and X-propagation expectations undefined.",
+      "resolution": "Specify four-state declarations and standard operator semantics; no special X/Z guarantee across optimized variants.",
+      "evidence": "header.v and unopt.v declarations/operators",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E014",
+      "issue": "No implementation language, module/entity name, port declaration syntax, parameterization requirement, or default operand width is provided. The specification is insufficient to produce a uniquely checkable hardware interface.",
+      "resolution": "Use SystemVerilog opt_model interface from header.v, including directions, parameter and types.",
+      "evidence": "header.v",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": true
+    },
+    {
+      "id": "E015",
+      "issue": "The operand widths are unspecified. Consequently, the number of bits operated on, the required input port declarations, and the width of every result are undefined.",
+      "resolution": "Define unsigned DATA_WIDTH-bit operands and outputs, default 32.",
+      "evidence": "header.v; unopt.v port declarations",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E016",
+      "issue": "The required width and overflow behavior of addition are unspecified. For N-bit operands, a_plus_b could be N bits with carry discarded, N+1 bits retaining carry-out, or an N-bit result accompanied by an overflow/carry indication. No such rule or status output is defined.",
+      "resolution": "Define fixed-width unsigned modular addition/subtraction; no flags or saturation.",
+      "evidence": "unopt.v temp_sum/temp_diff and arithmetic assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E017",
+      "issue": "The required width and underflow/overflow behavior of subtraction are unspecified. In particular, the specification does not state whether subtraction wraps modulo 2^N, produces an extended signed result, saturates, or reports borrow/overflow.",
+      "resolution": "Define fixed-width unsigned modular addition/subtraction; no flags or saturation.",
+      "evidence": "unopt.v temp_sum/temp_diff and arithmetic assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E018",
+      "issue": "Although \"ones complement\" suggests bitwise inversion, its width is undefined because the width of a is undefined. The specification also does not explicitly state that not_a must have exactly the same bit width as a.",
+      "resolution": "Define equal widths and corresponding-bit operations.",
+      "evidence": "unopt.v port declarations and bitwise assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E019",
+      "issue": "The bitwise operation semantics require compatible operand widths, but no widths or width-mismatch rule is specified. It is therefore undefined whether unequal-width operands are illegal, zero/sign extended, truncated, or otherwise coerced.",
+      "resolution": "Define equal widths and corresponding-bit operations.",
+      "evidence": "unopt.v port declarations and bitwise assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E020",
+      "issue": "No HDL-level interface definition is provided: port widths, signedness, clock/reset ports if sequential behavior is intended, output types, and any valid/ready or enable signaling are absent. The prose names alone are insufficient to define an unambiguous synthesizable module interface.",
+      "resolution": "Use SystemVerilog opt_model interface from header.v, including directions, parameter and types.",
+      "evidence": "header.v",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E021",
+      "issue": "Operand bit widths are not specified. Therefore the implementation cannot determine the required input port declarations, arithmetic operand size, or the width of bitwise-operation results.",
+      "resolution": "Define unsigned DATA_WIDTH-bit operands and outputs, default 32.",
+      "evidence": "header.v; unopt.v port declarations",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E022",
+      "issue": "The width of a_plus_b is unspecified. For N-bit operands, the mathematical sum requires N+1 bits, while an N-bit output would truncate the carry. The specification does not state whether carry-out must be retained, discarded, or reported separately.",
+      "resolution": "Define fixed-width unsigned modular addition/subtraction; no flags or saturation.",
+      "evidence": "unopt.v temp_sum/temp_diff and arithmetic assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": true
+    },
+    {
+      "id": "E023",
+      "issue": "Overflow behavior is unspecified. The design does not define whether addition wraps modulo 2^N, saturates, preserves an extended result, or provides signed/unsigned overflow indication.",
+      "resolution": "Define fixed-width unsigned modular addition/subtraction; no flags or saturation.",
+      "evidence": "unopt.v temp_sum/temp_diff and arithmetic assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E024",
+      "issue": "The output widths are unspecified. Bitwise operations require a defined common operand/result width; without one, behavior for unequal operand widths and the required output port sizes are undefined.",
+      "resolution": "Define equal widths and corresponding-bit operations.",
+      "evidence": "unopt.v port declarations and bitwise assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E025",
+      "issue": "There is no explicit requirement that the block be purely combinational, nor any clock, reset, enable, valid/ready, or output-latency definition. The text suggests all outputs are produced at once, but does not formally define when outputs must become valid relative to input changes, leaving sequential versus combinational implementation and verification timing ambiguous.",
+      "resolution": "Specify purely combinational behavior without control ports.",
+      "evidence": "unopt.v always_comb and interface",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E026",
+      "issue": "Operand widths, signedness, and numeric representation are unspecified. Addition and subtraction behavior cannot be fully defined without stating whether operands are unsigned or two's-complement signed and how many bits they contain.",
+      "resolution": "Define unsigned DATA_WIDTH-bit operands and outputs, default 32.",
+      "evidence": "header.v; unopt.v port declarations",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E027",
+      "issue": "The input widths must be equal or extension/truncation rules must be specified. Bitwise AND is ambiguous if a and b have differing widths.",
+      "resolution": "Define equal widths and corresponding-bit operations.",
+      "evidence": "unopt.v port declarations and bitwise assignments",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    },
+    {
+      "id": "E028",
+      "issue": "No signal directions, bit ranges, data types, clock, reset, enable, valid, or timing constraints are provided. The listed names alone are insufficient as a complete HDL module interface.",
+      "resolution": "Use SystemVerilog opt_model interface from header.v, including directions, parameter and types.",
+      "evidence": "header.v",
+      "status": "ADDRESSED_BY_STATIC_REVIEW",
+      "initial_human_review_flag": false
+    }
+  ],
+  "rtl_modified": false
+}

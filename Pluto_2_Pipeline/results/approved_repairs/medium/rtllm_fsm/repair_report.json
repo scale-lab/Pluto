@@ -1,0 +1,255 @@
+{
+  "benchmark": "medium/rtllm_fsm",
+  "review_status": "APPROVED",
+  "original_findings": 49,
+  "verification": "Static reference RTL review; individual finding closure not certified.",
+  "findings": [
+    {
+      "error_id": "E001",
+      "original_error": "This specifies an invalid/ambiguous event model for a synchronous FSM. A state machine should normally update state only on a clock edge (and possibly an asynchronous reset edge). Including IN in a sequential sensitivity list causes state/output behavior to be triggered asynchronously by input transitions, which is not a clocked FSM and can create simulation/synthesis mismatches.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E002",
+      "original_error": "The reset polarity and reset type are underspecified. \"positive edge ... RST\" implies an asynchronous active-high reset sensitivity event, but the text only says \"if RST is active\" and does not explicitly define active-high versus active-low. If RST is intended synchronous, it must not appear in the event control.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E003",
+      "original_error": "Only MATCH reset behavior is specified. The FSM state/registers must also be reset to a defined initial state; otherwise, after reset deassertion the detector state may be unknown and the first detection behavior is undefined.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E004",
+      "original_error": "This describes reset handling only for an input transition. It does not state what MATCH must do when IN changes while reset is inactive, nor does it define how the FSM state transitions on that event. The required procedural behavior is incomplete.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E005",
+      "original_error": "The required timing is ambiguous relative to CLK. For a registered synchronous implementation, MATCH is asserted after the active clock edge that samples the final 1. For a purely combinational Mealy output, MATCH may change asynchronously as IN changes during a cycle. The specification does not choose one model, despite separately requiring a clocked FSM.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E006",
+      "original_error": "A Mealy machine conventionally derives MATCH combinationally from the current state and IN. However, the reset/output wording can be interpreted as MATCH being assigned in a clocked process. The spec does not state whether MATCH must be combinational (same-cycle) or registered (one-cycle observable pulse after sampling), producing incompatible implementations.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E007",
+      "original_error": "This phrase is not a complete overlap requirement. It does not explicitly state the fallback transition after each partial-match mismatch or after a completed match. For pattern 10011, correct overlap handling requires retaining the trailing 1 after a match because it is also the first symbol of a potential next match.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E008",
+      "original_error": "The phrase \"fifth and ninth of IN\" is lexically ambiguous; it should explicitly mean the fifth and ninth sampled input bits/clock cycles. It also fails to define whether MATCH is a one-cycle pulse at each detection or may remain asserted until a later input/clock event.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E009",
+      "original_error": "No signal widths, reset polarity, clocking assumptions, or input synchronization requirements are specified. In particular, if IN is allowed to change asynchronously to CLK, direct use by a synchronous FSM can cause metastability in hardware; if IN is assumed synchronous, that requirement should be stated.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E010",
+      "original_error": "This specifies an invalid/ambiguous event model for a synchronous FSM. A state machine should normally sample IN only on CLK edges. Triggering FSM behavior on every IN transition makes state/output behavior asynchronous and can cause multiple or unintended evaluations between clocks. The wording also ambiguously applies the positive-edge qualifier: it clearly qualifies CLK but not RST.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E011",
+      "original_error": "Reset edge behavior is underspecified. It is unclear whether RST is intended to be asynchronous active-high (`posedge RST`), asynchronous active-low (`negedge RST`), synchronous, or sensitive to any RST transition. These implementations have different hardware behavior.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E012",
+      "original_error": "The active polarity of RST is not defined. 'Active' could mean RST=1 or RST=0, so a Verilog implementation cannot determine whether reset logic must test `if (RST)` or `if (!RST)`.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E013",
+      "original_error": "This conflicts with the requirement to act on every IN change and on RST events. A synchronous FSM updates state only at defined clock edges; if IN changes are intended to update MATCH immediately, the design must explicitly define a registered-state/combinational-Mealy-output architecture.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E014",
+      "original_error": "The phrase 'same time' does not define whether MATCH is combinationally asserted during the clock cycle containing the final sampled 1, asserted immediately after the active CLK edge, or registered and visible one cycle later. This timing distinction is essential for a Mealy FSM and for verification.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E015",
+      "original_error": "The required deassertion timing is not defined. In particular, it is unclear whether MATCH must change immediately when IN changes, only after a CLK edge, or remain asserted for a complete clock cycle after a detection. The answer differs for combinational versus registered MATCH implementations.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E016",
+      "original_error": "This is not a complete state-transition requirement. The example demonstrates one overlapping case, where the final `1` of `10011` is reused as the first `1` of the next match, but the required post-match state behavior is not explicitly specified. The FSM must retain the longest suffix that is also a prefix (`1`) after a match to produce the stated fifth/ninth-bit behavior.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E017",
+      "original_error": "Although this implies overlap, it does not define sampling conventions or cycle numbering. It must state that each listed bit is sampled on successive active CLK edges and that the fifth and ninth sampled bits produce the assertion. Without this, behavior for IN transitions near CLK edges is undefined.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E018",
+      "original_error": "This only explicitly defines MATCH behavior during reset. It does not specify whether FSM state is reset, which state represents no partial match, or whether state updates must be inhibited while reset is asserted. Resetting only MATCH is insufficient: stale partial-match state could generate a false detection after reset release.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E019",
+      "original_error": "No timing contract is given for IN relative to CLK, such as setup/hold requirements or a statement that IN is synchronous to CLK. If IN is asynchronous, directly sampling it can cause metastability and requires synchronization before use by the FSM.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E020",
+      "original_error": "The sampling domain is not defined. For a serial FSM, it must specify that one IN bit is sampled per active CLK edge and that 10011 refers to five consecutive sampled bits, not instantaneous signal values.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E021",
+      "original_error": "\"Loop detection\" is undefined and does not specify the required overlap/fallback behavior for all partial-match cases. A sequence detector needs explicit next-state behavior after mismatches and after a successful match. For example, after recognizing 10011, the final 1 is also the first bit of a possible new 10011 sequence; this retention must be explicitly required.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E022",
+      "original_error": "This defines an invalid/ambiguous event model for a synchronous FSM. Including IN changes in the state/output process makes detection react asynchronously to IN transitions rather than only to clock-sampled input. It can cause MATCH glitches and makes state progression dependent on input transition timing. A conventional FSM requires a sequential process triggered by CLK (and optionally an explicitly defined asynchronous reset) plus combinational next-state/output logic.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E023",
+      "original_error": "The reset event is underspecified and inconsistent with standard sensitivity-list terminology. It should state either an asynchronous active-high reset, e.g. posedge RST, or a synchronous active-high reset sampled only at posedge CLK. The phrase also does not clearly distinguish whether RST itself is edge-triggered or level-sensitive after the event.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E024",
+      "original_error": "Reset polarity is not defined. \"Active\" could mean RST=1 or RST=0, so RTL implementations may use opposite reset behavior.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E025",
+      "original_error": "This conflicts with the requirement to react on every IN change and on an RST edge. A synchronous detector must specify that IN is sampled at a defined CLK edge and should not use IN as an event control.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E026",
+      "original_error": "The exact cycle semantics are incomplete. It should define whether MATCH is combinationally asserted during the clock cycle immediately after sampling the fifth bit, or registered and asserted on the following clock cycle. \"Same time\" is especially ambiguous in a clocked design because state-register updates and output propagation occur after the active clock edge.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E027",
+      "original_error": "It is unclear whether MATCH must be purely combinational from current state and IN, or synchronously registered. This affects whether MATCH may change between clocks, whether it can glitch, and reset behavior.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E028",
+      "original_error": "The wording \"fifth and ninth of IN\" is grammatically and temporally ambiguous; it should say the fifth and ninth sampled input bits/clock cycles. The example implies an overlap in which the fifth 1 starts the next match, but the specification does not formally define this behavior for all possible overlaps and mismatch paths.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E029",
+      "original_error": "No signal types, widths, reset polarity, clock edge beyond an inconsistent later statement, or timing assumptions are defined. At minimum, IN and RST should be specified as 1-bit signals, CLK as the sampling clock, and reset polarity/synchronous-versus-asynchronous behavior should be unambiguous.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E030",
+      "original_error": "This specifies a mixed event-control/sensitivity behavior that is not a valid synchronous FSM architecture. State transitions should occur at one clock edge (for example, posedge CLK), while a Mealy output is either combinationally derived from registered state and IN or registered at the clock edge. Triggering FSM behavior on arbitrary IN transitions makes operation asynchronous, can create glitches, and is not equivalent to a clocked sequence detector.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E031",
+      "original_error": "The reset polarity and reset style are ambiguous. A positive edge of RST implies an asynchronous active-high reset event, but the text only says \"if RST is active\" and does not explicitly define active-high versus active-low or whether reset must be asynchronous. These choices materially affect the RTL sensitivity list and verification behavior.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E032",
+      "original_error": "Reset requirements are incomplete because only MATCH is specified. Every FSM state register must also be initialized to a defined initial/no-prefix state. Resetting only MATCH leaves the detector state unknown or stale after reset, allowing false matches immediately after reset release.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E033",
+      "original_error": "The non-reset behavior of MATCH is not defined under this event model. It is unclear whether MATCH must be updated combinationally whenever IN changes, synchronously on CLK, or both. It is also unclear whether MATCH must retain its previous value between events. A Mealy output normally must be explicitly defined for all state/IN combinations to avoid latches or stale assertions.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E034",
+      "original_error": "The sampling convention is unspecified. The specification must state that IN is sampled on a defined CLK edge and whether MATCH is observed before the edge, immediately after the edge, or combinationally during the cycle. \"Same time\" is not a synthesizable timing requirement and is especially ambiguous for a Mealy implementation.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E035",
+      "original_error": "The overlap policy is not formally defined. The provided 100110011 example demonstrates one specific overlap, where the final 1 of the first match is reused as the first 1 of the next match, but it does not explicitly define required transitions for all partial-prefix cases. For example, the behavior after prefixes such as 1, 10, 100, and 1001 followed by a mismatch must be specified to prevent an incorrect fallback-state implementation.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E036",
+      "original_error": "The phrase \"fifth and ninth of IN\" is grammatically ambiguous and does not define clock-cycle indexing, whether these are bit positions or cycles, or the required MATCH pulse width. The intended requirement appears to be assertions for one sample interval corresponding to bit positions 5 and 9, but that must be stated explicitly.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E037",
+      "original_error": "This does not define whether MATCH is a one-clock pulse, a combinational pulse lasting while IN and the pre-match state remain valid, or a registered output that is deasserted on the next CLK. In a Mealy detector, a combinational MATCH can change/glitch with IN; a registered MATCH is no longer purely Mealy in the usual architectural sense. The required output architecture must be chosen explicitly.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E038",
+      "original_error": "The requested Mealy architecture conflicts with the stated sensitivity/event behavior. A conventional synchronous Mealy FSM has state registers updated on CLK and a combinational output derived from registered state and IN. It must not update state/output on arbitrary changes of IN in a clocked process.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E039",
+      "original_error": "This sensitivity requirement is structurally invalid/ambiguous for a synchronous FSM. Triggering sequential logic on IN changes makes IN effectively an asynchronous event/clock, causing state and MATCH to change between clock edges. It also permits multiple FSM evaluations per clock period and is not a synthesizable, standard flip-flop-based FSM description.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E040",
+      "original_error": "RST edge polarity is unspecified. \"positive edge of ... RST\" implies an active-high asynchronous reset, while \"if RST is active\" does not explicitly define active level or whether reset is synchronous/asynchronous. The reset behavior must specify either posedge RST with active-high asynchronous reset, negedge RST with active-low asynchronous reset, or synchronous reset sampled at posedge CLK.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E041",
+      "original_error": "Resetting only MATCH is insufficient. The FSM state/progress register must also reset to the initial no-prefix state. Otherwise, after reset deassertion, a stale state can complete a partial pre-reset sequence and incorrectly assert MATCH.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E042",
+      "original_error": "The specification does not define MATCH behavior during reset deassertion or explicitly require MATCH to be registered versus combinational. For a Mealy detector, MATCH is normally combinational from current state and IN; for a registered output, assertion timing differs by a clock cycle unless the state/output logic is carefully defined.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E043",
+      "original_error": "The phrase \"the input is 10011\" is temporally ambiguous for a single-bit port. It must state that one bit is sampled on each active CLK edge and that MATCH is asserted for the sample/cycle containing the final 1, based on the preceding four sampled bits.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E044",
+      "original_error": "This defines zero-latency Mealy-style behavior but does not define cycle semantics. In synchronous RTL, IN, state, and MATCH have setup/hold and combinational propagation timing. A precise specification should say whether MATCH is combinationally asserted after IN changes while in the 1001-prefix state, or sampled/observed at a specified clock edge.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E045",
+      "original_error": "\"continuous input\" and \"loop detection\" are undefined. It is unclear whether all overlaps must be detected, whether MATCH may remain high for consecutive detections, and what fallback transitions are required after a mismatch from each partial-match state.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E046",
+      "original_error": "This example is mathematically incorrect for the requested pattern 10011 under normal overlapping/continuous stream detection. The 9-bit stream 100110011 contains 10011 ending at bit 5 and again at bit 9, so the intended result is plausible; however, the wording \"fifth and ninth of IN\" is imprecise because IN is a signal, not an indexed sequence. It should specify sampled bit positions/cycles 5 and 9.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E047",
+      "original_error": "The example does not fully specify required overlap handling. For pattern 10011, after a detection the final 1 is also the first-bit prefix of a possible next match. The FSM must transition after detection to the state representing prefix \"1\", not necessarily the idle state. The provided example implies this behavior but never explicitly mandates the required post-match state transition.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E048",
+      "original_error": "This is ambiguous for a Mealy output. It could mean MATCH is combinationally low for every nonmatching IN/state combination, or that a registered MATCH is cleared at each clock edge without a match. These implementations have different waveform behavior and should not be conflated.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E049",
+      "original_error": "No signal widths, reset polarity, reset synchrony, clock-edge sampling rule, timing assumptions, or initialization requirements are defined. Although IN and MATCH are described as single-bit conceptually, the RTL interface must explicitly declare them as 1-bit ports.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    }
+  ],
+  "limitations": "No simulation or equivalence verification performed.",
+  "rtl_modified": false
+}

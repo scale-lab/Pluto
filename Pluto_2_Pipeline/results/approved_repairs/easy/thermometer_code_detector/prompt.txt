@@ -1,0 +1,15 @@
+Implement a thermometer code detector supporting both increasing and decreasing thermometer representations.
+
+The parameter DATA_WIDTH specifies the width of the thermometer input word and defaults to 8 bits. DATA_WIDTH must be at least 2.
+
+Input and Output Signals:
+- codeIn — Unsigned DATA_WIDTH-bit input word.
+- isThermometer — Single-bit output indicating whether the input is a thermometer code.
+
+A valid thermometer word consists of a nonempty sequence of zeros followed by a nonempty sequence of ones, or a nonempty sequence of ones followed by a nonempty sequence of zeros.
+
+The output isThermometer is 1 if exactly one transition occurs between adjacent input bits and is 0 otherwise.
+
+All-zero and all-one input words produce an output of zero, consistent with the reference implementation.
+
+The circuit operates combinationally.

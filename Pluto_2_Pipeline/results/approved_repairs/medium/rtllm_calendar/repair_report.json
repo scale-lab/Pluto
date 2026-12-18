@@ -1,0 +1,20 @@
+{
+  "benchmark": "medium/rtllm_calendar",
+  "review_status": "APPROVED",
+  "original_findings": 2,
+  "verification": "Static reference RTL review; individual finding closure not certified.",
+  "findings": [
+    {
+      "error_id": "E001",
+      "original_error": "Six bits encode 0 through 63 although valid hours are only 0 through 23. The specified counter logic prevents invalid values after a proper reset, but the interface exposes 40 invalid encodings and provides no validity/error behavior for an unknown, forced, or corrupted state.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E002",
+      "original_error": "Six bits can encode 0 through 63, while valid hour values are only 0 through 23. The nominal counting logic avoids invalid values after reset, but there is no specified behavior for corruption, scan initialization, force, or an unknown/invalid Hours state. A 5-bit hour field would encode 0-23, or the specification should explicitly require recovery from invalid 6-bit values.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    }
+  ],
+  "limitations": "No simulation or equivalence verification performed.",
+  "rtl_modified": false
+}

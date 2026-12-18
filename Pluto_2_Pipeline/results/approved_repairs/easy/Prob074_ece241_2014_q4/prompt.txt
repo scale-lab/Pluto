@@ -1,0 +1,16 @@
+Implement a finite state machine using the provided opt_model interface.
+
+Input and Output Signals
+- clk — Single-bit clock input.
+- x — Single-bit input.
+- z — Single-bit output.
+
+The machine contains three state bits, initially zero. On each rising edge of clk, update all three state bits simultaneously according to the following equations, using their previous values:
+
+- A_next = A XOR x
+- B_next = (NOT B) AND x
+- C_next = (NOT C) OR x
+
+The output z is the NOR of the three current state bits.
+
+The initial state is explicitly initialized to zero in the reference implementation. No external reset input is provided.

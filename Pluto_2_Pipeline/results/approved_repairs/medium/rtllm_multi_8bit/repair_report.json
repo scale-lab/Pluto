@@ -1,0 +1,25 @@
+{
+  "benchmark": "medium/rtllm_multi_8bit",
+  "review_status": "APPROVED",
+  "original_findings": 3,
+  "verification": "Static reference RTL review; individual finding closure not certified.",
+  "findings": [
+    {
+      "error_id": "E001",
+      "original_error": "No iteration counter width, terminal count convention, or completion behavior is defined. A sequential design must specify whether completion occurs after processing bit 7, how `product` is made valid, and what happens if inputs change during the operation.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E002",
+      "original_error": "For a sequential implementation, an output port alone does not define reset behavior, product-valid timing, or whether `product` retains its previous value while a new multiplication is in progress. A valid/done signal or a defined fixed latency is required for an unambiguous interface.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    },
+    {
+      "error_id": "E003",
+      "original_error": "For a sequential design, no clock, reset, start/enable, busy, valid/done, or operand-sampling protocol is provided. Consequently, it is impossible to determine when A/B are captured, whether they may change during processing, when product is valid, or how a new operation is initiated.",
+      "status": "REVIEWED_NOT_INDIVIDUALLY_CERTIFIED"
+    }
+  ],
+  "limitations": "No simulation or equivalence verification performed.",
+  "rtl_modified": false
+}

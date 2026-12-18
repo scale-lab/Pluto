@@ -1,0 +1,134 @@
+{
+  "benchmark": "easy/one_hot_encoding_detector",
+  "review_status": "APPROVED",
+  "original_findings": 21,
+  "finding_resolutions": [
+    {
+      "error_id": "E001",
+      "original_error": "The width of din is unspecified. One-hot detection requires a defined vector width; without it, the legal input space, implementation size, and behavior for a 1-bit input cannot be determined.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E002",
+      "original_error": "The width/type of onehot is unspecified. It is described as a Boolean result but must explicitly be declared as a 1-bit signal.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E003",
+      "original_error": "No timing contract is specified. It is unclear whether onehot must be purely combinational, registered on a clock edge, or have a defined latency. No clock, reset, enable, or valid/ready interface is defined if sequential behavior is intended.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E004",
+      "original_error": "The specification does not define 4-state simulation behavior. For din values containing X or Z, it is unspecified whether onehot must be 0, X, or whether such inputs are illegal. This causes simulator-dependent or implementation-dependent verification expectations.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E005",
+      "original_error": "The all-zero input is only indirectly classified as 'otherwise.' Although this implies onehot=0 under a strict reading, an explicit requirement is needed because some common one-hot utilities support a zero-or-one-hot interpretation, where zero is accepted.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E006",
+      "original_error": "The width of din is not specified. One-hot detection depends on the vector width; without a parameter or fixed bit width, the interface and required implementation are undefined.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E007",
+      "original_error": "The timing behavior is not specified. The text implies combinational behavior, but it does not explicitly state whether onehot must change combinationally with din or be sampled/registered on a clock. No clock, reset, latency, or valid/enable behavior is defined.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E008",
+      "original_error": "Behavior for non-binary input values is unspecified. In a 4-state HDL simulation, din may contain X or Z bits; the specification does not define whether onehot must be 0, X, or handled in another manner for those values.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E009",
+      "original_error": "The width of din is not specified. One-hot detection requires a defined vector width; without it, the interface cannot be implemented, parameterized, or verified against a complete set of legal input values.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E010",
+      "original_error": "The onehot signal width/type is not specified. It is implied to be a 1-bit output, but this must be explicit in the interface definition.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E011",
+      "original_error": "No timing behavior is specified. It is unclear whether onehot must be purely combinational, registered on a clock edge, or subject to any latency. No clock/reset signals or timing requirements are provided.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E012",
+      "original_error": "Behavior for unknown or high-impedance input states is unspecified. In a 4-state HDL simulation, din containing X or Z bits needs an explicit requirement: whether onehot must be 0, X, or whether such inputs are illegal/don't-care.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E013",
+      "original_error": "The width of din is not specified. One-hot detection is width-dependent, so the required implementation, legal input space, and verification vectors cannot be defined.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E014",
+      "original_error": "The specification does not define behavior for 4-state simulation input values containing X or Z. A hardware implementation may propagate X, while a case-based implementation might incorrectly produce a definite result unless X/Z handling is specified.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E015",
+      "original_error": "The timing contract is absent. It is not stated whether onehot must be purely combinational, registered on a clock edge, or subject to any latency. No clock, reset, enable, or valid interface is defined.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E016",
+      "original_error": "It is unclear whether the all-zero input is intentionally classified as non-one-hot. The prose implies this, but an explicit requirement such as \"din == 0 produces onehot == 0\" is needed because some architectures distinguish one-hot from one-hot-or-zero.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E017",
+      "original_error": "The width of din is not specified. One-hot detection requires a defined vector width; without it, the number of legal one-hot values and the implementation cannot be determined.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E018",
+      "original_error": "The timing contract is missing. The specification does not state whether onehot is purely combinational, registered, or subject to any clock, reset, latency, or output-valid requirement.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E019",
+      "original_error": "The behavior for non-0/1 input states is unspecified. In a 4-state HDL implementation, din may contain X or Z bits; the required onehot result for such values must be defined to avoid simulator- and implementation-dependent behavior.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E020",
+      "original_error": "The signal type and electrical/interface requirements are absent, including whether din is a packed logic vector, whether it may contain unknown/high-impedance states, and any clock-domain assumptions.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    },
+    {
+      "error_id": "E021",
+      "original_error": "The output width/type is implied but not explicitly specified. onehot should be defined as a single-bit signal, including its required behavior during initialization or reset if the design is sequential.",
+      "status": "REVIEWED_SPEC_APPROVED_INDIVIDUAL_CLOSURE_UNVERIFIED",
+      "resolution_context": "Define width, single-bit output and combinational behavior. Reference arithmetic propagates X/Z; optimized four-state equivalence not established."
+    }
+  ],
+  "verification": "Static reference inspection; individual closure not certified; no simulation or formal verification."
+}
