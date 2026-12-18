@@ -1,0 +1,2589 @@
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/barrel_shifter/prompt.txt
+========================================
+Design an 8-bit Barrel Shifter that can perform right shifts by variable amounts.
+
+The barrel shifter takes an 8-bit input word and a 3-bit control signal that specifies how many positions the input should be shifted to the right. The shifting is logical, meaning zeros are shifted in from the left as bits move to the right. This type of circuit is commonly used in processors, multipliers, and data manipulation units, because it allows shifting by an arbitrary amount in a single clock cycle.
+
+Input and Output Signals
+
+in [7:0] – 8-bit input word to be shifted
+ctrl [2:0] – 3-bit control input that selects the amount of right shift
+ctrl = 3'b000 → no shift
+ctrl = 3'b001 → shift right by 1
+ctrl = 3'b010 → shift right by 2
+ctrl = 3'b111 → shift right by 7
+
+out [7:0] – 8-bit shifted output word
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/basic_alu/prompt.txt
+========================================
+Design a simple Arithmetic Logic Unit (ALU) which performs a set of operations on two input operands a and b. The outputs of each operation are sent to the corresponding output signal - a_plus_b, a_minus_b, not_a, a_and_b, a_or_b, and a_xor_b.
+
+The ALU is an important part of many modern computing systems. Conventional ALUs receive two operands from an external control unit, as well as an opcode which determines the type of calculation to perform. For this question, we've simplified the behavior such that the ALU produces all outputs at once.
+
+Input and Output Signals
+a - First operand input
+b - Second operand input
+a_plus_b - Output a plus b
+a_minus_b - Output a minus b
+not_a - Output not a (ones complement)
+a_and_b - Output a bitwise-and b
+a_or_b - Output a bitwise-or b
+a_xor_b - Output a exclusive-or b
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/binary_to_thermometer_decoder/prompt.txt
+========================================
+Thermometer (a.k.a. unary) coding is frequently used in digital systems applications to represent a natural number.  In a thermometer code, a N-bit binary number is represented by a (2 ** N)-bit digital word, which has m zeros followed by (N - m) ones or vice-versa.
+
+In this question, implement a binary to thermometer decoder circuit using Verilog.  The input, din, is an 8-bit unsigned binary word, and the output dout is the thermometer code representation of the input at any time. The output is 256-bit long;  dout has m zeros followed by (256 - m) ones.
+
+Input and Output Signals
+din - Binary, unsigned input word
+dout - Thermometer output word
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/comp_op/prompt.txt
+========================================
+Design a module that compares two unsigned 8-bit input values and outputs whether the first input is greater than the second. The comparison must be combinational, producing the result within the same cycle without requiring any clock or reset. The output is a single-bit signal that indicates the result of the comparison.
+
+Input and Output Signals
+
+a – 8-bit unsigned input value
+
+b – 8-bit unsigned input value
+
+greater – 1-bit output signal, asserted (1) when a > b, and deasserted (0) otherwise
+
+Functional Requirements
+
+The module must perform an unsigned magnitude comparison of a and b.
+
+The comparison is purely combinational, with no need for internal registers, clock, or reset.
+
+For all possible input pairs, the output greater must equal 1 if and only if a is strictly greater than b
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/counting_ones/prompt.txt
+========================================
+Given an input binary value, output the number of bits that are equal to 1.
+
+Input and Output Signals
+din - Input value
+dout - Number of 1's in the input value
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/divide_by_evens_clock/prompt.txt
+========================================
+Given an input clock signal, generate three output clock signals with 2x, 4x, and 6x the period of the input clock.
+
+When resetn is active, then all clocks are reset to 0. When resetn becomes inactive again, all clocks should undergo their posedge transition and start an entirely new clock period. Specifically this means that if resetn became active in the middle of an output clock's period, when resetn becomes inactive the output clock should start an entirely new period instead of continuing from where the interrupted period left off.
+
+Input and Output Signals
+clk - Clock signal
+resetn - Synchronous reset-low signal
+div2 - Output clock with 2x the period of clk
+div4 - Output clock with 4x the period of clk
+div6 - Output clock with 6x the period of clk
+Output signals during reset
+div2 - 0 when resetn is active
+div4 - 0 when resetn is active
+div6 - 0 when resetn is active
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/edge_detector/prompt.txt
+========================================
+Build a circuit that generates a single-cycle pulse on dout in response to a rising edge on din. A pulse is defined as dout=1 for exactly one clock cycle, then returning to 0.
+
+A rising edge is when din transitions from 0 to 1 between two consecutive clock samples.
+
+When resetn is asserted, the value of din should be treated as 0.
+
+For each rising edge of din, dout must pulse exactly once, occurring either:
+- on the same cycle that the rising edge is detected (0-cycle latency), or
+- on the following cycle (1-cycle latency).
+
+Input and Output Signals
+clk - Clock signal
+resetn - Synchronous reset-low signal
+din - Input signal
+dout - Output signal
+Output signals during reset
+dout - 0 when resetn is active
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/fibonacci_generator/prompt.txt
+========================================
+Design a circuit which generates the Fibonacci sequence starting with 1 and 1 as the first two numbers.
+
+The Fibonacci sequence is a sequence of numbers where each number is the sum of the two previous numbers. More formally this can be expressed as:
+
+F0 = 1
+F1 = 1
+Fn = Fn-1 + Fn-2 for n > 1.
+
+Following the definition of the Fibonacci sequence above we can see that the sequence is 1, 1, 2, 3, 5, 8, 13, etc.
+
+The sequence should be produced when the active low signal (resetn) becomes active. In other words, the sequence should restart from 1 followed by another 1 (the Fibonacci sequence's initial condition) as soon as resetn becomes active.
+
+Input and Output Signals
+clk - Clock signal
+resetn - Synchronous reset-low signal
+out - Current Fibonacci number
+valid — Indicates when out is a new Fibonacci value
+Output signals during reset
+out - 1 when resetn is active (the first 1 of the Fibonacci sequence)
+valid - 0 when resetn is active
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/fizzbuzz/prompt.txt
+========================================
+Design a circuit that counts incrementally for a maximum number of cycles, MAX_CYCLES.   At all cycles, the circuit should determine whether or not the counter value is evenly divisible by parameters FIZZ, BUZZ, or both.  
+
+The counter value should monotonically increase when the reset signal (resetn) is de-asserted. The counter sequence is expected to start from 0 and be MAX_CYCLES long, restarting from 0 when MAX_CYCLES is reached (e.g. for MAX_CYCLES = 100:  0, 1, 2, 3, ..., 99, 0, 1, ...).
+
+As the circuit counts, output fizz should be asserted if the current counter value is evenly divisible by FIZZ.  buzz should output 1 when the current counter value is divisible by BUZZ.  Finally, output fizzbuzz should be 1 when counter is evenly divisible by both FIZZ and BUZZ. 
+
+Input and Output Signals
+clk - Clock signal
+resetn - Synchronous, active low, reset signal
+fizz - Output Fizz
+buzz - Output Buzz
+fizzbuzz - Output FizzBuzz
+Output signals during reset
+fizz - 1
+buzz - 1
+fizzbuzz - 1
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/gray_code_to_binary/prompt.txt
+========================================
+Given a value, output its index in the standard Gray code sequence. This is known as converting a Gray code value to binary.
+
+Each input value's binary representation is an element in the Gray code sequence, and your circuit should output the index of the Gray code sequence the input value corresponds to.
+
+In the standard encoding the least significant bit follows a repetitive pattern of 2 on, 2 off ( ... 11001100 ... ); the next digit a pattern of 4 on, 4 off ( ... 1111000011110000 ... ); the nth least significant bit a pattern of 2n on 2n off.
+
+Input and Output Signals
+gray - Input signal, interpreted as an element of the Gray code sequence
+bin - Index of the Gray code sequence the input corresponds to
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/majority/prompt.txt
+========================================
+Write a Verilog module that computes the majority function of three 1-bit inputs. The output should be 1 if at least two inputs are 1, and 0 otherwise.
+
+Input and Output Signals:
+a - Primary input signal A (1-bit digital input)
+b - Primary input signal B (1-bit digital input)
+c - Primary input signal C (1-bit digital input)
+out - Majority function output (1-bit digital output)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/mealy_fsm/prompt.txt
+========================================
+In this question, design a Mealy Finite State Machine (FSM) that has five states, S0-S4.  Upon resetn logic low, the FSM resets and current state becomes S0.  The inputs din and cen are registered inside the module, therefore, their registers also reset to zero.
+
+When resetn = 1, the FSM starts its operation.  doutx must produce one whenever the current cycle din as well as the previous cycle din have the same values.  Similarly, douty must output one whenever the current cycle din is the same now as it was for the past two cycles.  Input cen (the registered version of it, inside the module) is used to gate the output.  That is, in a particular cycle, if cen = 0, then outputs doutx and douty are both zero.
+
+Try to solve this question using a textbook Mealy FSM approach.  Sketch the state diagrams with the five possible state and the allowed transitions between them.
+
+Input and Output Signals
+clk - Clock signal
+resetn - Synchronous, active low, reset signal
+cen - Chip enable
+din - 1-bit input a
+doutx - 1-bit output x
+douty - 1-bit output y
+Output signals during reset
+doutx - 0
+douty - 0
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/multiplier_sel/prompt.txt
+========================================
+Design a multiplier module that can perform multiplication operations on two different pairs of 8-bit operands (a1×b1 or a2×b2) based on a selection signal, where only one multiplication can be performed per clock cycle. The module should output a 16-bit result that represents the product of the selected operand pair.
+
+Input Signals:
+clk - Primary system clock signal (positive edge triggered for synchronous multiplication operations, frequency-independent design)
+sel - Selection control signal (1-bit binary input, determines which operand pair to multiply: 0 selects a2×b2, 1 selects a1×b1)
+a1 - First operand of the first multiplication pair (8-bit unsigned integer, operational range: 0 to 255)
+b1 - Second operand of the first multiplication pair (8-bit unsigned integer, operational range: 0 to 255)
+a2 - First operand of the second multiplication pair (8-bit unsigned integer, operational range: 0 to 255)
+b2 - Second operand of the second multiplication pair (8-bit unsigned integer, operational range: 0 to 255)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/one_hot_encoding_detector/prompt.txt
+========================================
+One-hot values have a single bit that is a 1 with all other bits being 0. Output a 1 if the input (din) is a one-hot value, and output a 0 otherwise.
+
+Input and Output Signals
+din - Input value
+onehot - 1 if the input is a one-hot value and 0 otherwise
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/parity_8bit/prompt.txt
+========================================
+Implement a Verilog module that computes the parity of an 8-bit input vector. The output should be 1 if the number of '1's in the input is odd, and 0 otherwise.
+
+The circuit should continuously monitor an 8-bit parallel input bus and calculate the parity (odd/even bit count) of the incoming data on each positive clock edge
+
+Input and Output Signals:
+
+clk - System clock signal (positive edge triggered)
+in[7:0] - 8-bit parallel input data bus (MSB is in[7], LSB is in[0])
+out - Registered parity output (1-bit digital output, odd parity indication)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/piso_shift_register/prompt.txt
+========================================
+Build a circuit that takes the multi-bit input (din) and shifts the input value’s least significant bit (rightmost bit) to the single-bit output (dout) one bit at a time.
+
+The circuit should begin shifting the input’s least significant bit when the the input enable signal (din_en) goes high. In other words, the input enable signal going high indicates that this circuit should start shifting the current input signal from it’s least significant bit, regardless of which bits the circuit has already shifted.
+
+If all the input’s bits have been shifted to the output so that there are no more bits to shift, the output must output 0.
+
+When reset (resetn) is active, the input value that is being shifted is treated as 0. Even when reset goes back to being inactive, the input value will still be treated as 0, unless the input enable signal makes the circuit begin shifting from the input again.
+
+Input and Output Signals
+clk - Clock signal
+resetn - Asynchronous reset-low signal
+din - Input signal
+din_en - Enable signal for input data
+dout - Output signal
+Output signals during reset
+dout - 0 when resetn is active
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/polynomial_1/prompt.txt
+========================================
+Write a Verilog module that computes y = x^2 + 2x + 1, where x is a signed 8-bit integer and y is a signed 16-bit integer.
+
+Input and Output Signals:
+
+in_0 - Signed 8-bit input operand representing variable 'x' (range: -128 to +127)
+out - Signed 16-bit output result representing computed polynomial value 'y'
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/polynomial_2/prompt.txt
+========================================
+Implement a Verilog module that computes y = x^3 + 3x^2 + 3x + 1, where x is a signed 8-bit integer and y is a signed 24-bit integer
+
+Input and Output Signals:
+
+clk - System clock signal (positive edge triggered for synchronous operation)
+rst - Synchronous reset signal (active high, initializes output to zero)
+in_0 - Signed 8-bit input operand representing variable 'x' (range: -128 to +127)
+out - Registered signed 24-bit output result representing computed polynomial value 'y'
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/polynomial_3/prompt.txt
+========================================
+Design a Verilog module that computes y= x^2 - x - 6, where x is a signed 8-bit integer and y is a signed 16-bit integer
+
+Input and Output Signals:
+
+clk - Primary system clock signal (positive edge triggered for synchronous operation, frequency-independent design)
+rst - Synchronous reset signal (active high logic, forces deterministic output state initialization)
+in_0 - Signed 8-bit input operand representing polynomial variable 'x' (operational range: -128 to +127)
+out - Registered signed 16-bit output result representing computed polynomial value 'y' (with full precision maintenance)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/polynomial_4/prompt.txt
+========================================
+Design a Verilog module that computes y= (x+2)^2 + (x+2)^2 + (x+2)^2, where x is a signed 8-bit integer and y is a signed 32-bit integer
+
+Input and Output Signals:
+
+clk - Primary system clock signal (positive edge triggered for synchronous operation, frequency-independent design)
+rst - Synchronous reset signal (active high logic, forces deterministic output state initialization)
+in_0 - Signed 8-bit input operand representing polynomial variable 'x' (operational range: -128 to +127)
+out - Registered signed 32-bit output result representing computed polynomial value 'y' (with full precision maintenance)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/polynomial_5/prompt.txt
+========================================
+Implement a Verilog module that computes y= (a+b)^2 - (a-b)^2, where a and b are signed 8-bit integers, and y is a signed 16-bit integer.
+
+Input and Output Signals:
+in_0 - Signed 8-bit input operand representing polynomial variable 'a' (operational range: -128 to +127)
+in_1 - Signed 8-bit input operand representing polynomial variable 'b' (operational range: -128 to +127)
+out - Signed 16-bit output result representing computed polynomial value 'y' (with optimized precision maintenance)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/Prob037_review2015_count1k/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - output q (10 bits)
+
+The module should implement a counter that counts from 0 to 999,
+inclusive, with a period of 1000 cycles. Assume all sequential logic is
+triggered on the positive edge of the clock. The reset input is active
+high synchronous, and should reset the counter to 0.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/Prob046_dff8p/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  d (8 bits)
+ - output q (8 bits)
+
+Implement a module that includes 8 D flip-flops with active high
+synchronous reset. The flip-flops must be reset to 0x34 rather than zero.
+All DFFs should be triggered by the negative edge of clk.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/Prob047_dff8ar/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  d      (8 bits)
+ - output q      (8 bits)
+
+The module should include 8 D flip-flops with active high asynchronous
+reset. The output should be reset to 0. All DFFs should be triggered by
+the positive edge of clk.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/Prob063_review2015_shiftcount/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  shift_ena
+ - input  count_ena
+ - input  data
+ - output q (4 bits)
+
+The module should implement a four-bit shift register that also acts as a
+down counter. Data is shifted in most-significant-bit first when
+shift_ena is 1. The number currently in the shift register is decremented
+when count_ena is 1. Since the full system doesn't ever use shift_ena and
+count_ena together, it does not matter what your circuit does if both
+control inputs are 1 (this mainly means that it doesn't matter which case
+gets higher priority). Assume all sequential logic is triggered on the
+positive edge of the clock.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/Prob066_edgecapture/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  in    (32 bits)
+ - output out   (32 bits)
+
+The module should examine each bit in the 32-bit input vector, and
+capture when the input signal changes from 1 in one clock cycle to 0 the
+next. "Capture" means that the output will remain 1 until the register is
+reset (active high synchronous reset). Assume all sequential logic is
+triggered on the positive edge of the clock.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/Prob074_ece241_2014_q4/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  x
+ - output z
+
+The module should implement a finite state machine with the following
+behavior. Input x goes to three different two-input gates: an XOR, an
+AND, and a OR gate. Each of the three gates is connected to the input of
+a D flip-flop and then the flip-flop outputs all go to a three-input
+NOR gate, whose output is Z. The second input of the XOR is its corresponding
+flip-flop's output, the second input of the AND is its corresponding
+flip-flop's complemented output, and finally the second input of the OR
+is its corresponding flip-flop's complementary output.
+
+Assume that the D flip-flops are initially reset to zero before the
+machine begins. Assume all sequential logic is triggered on the positive
+edge of the clock.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/Prob078_dualedge/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  d
+ - output q
+
+A dual-edge triggered flip-flop is triggered on both edges of the clock.
+However, FPGAs don't have dual-edge triggered flip-flops, and using an
+always @(posedge clk or negedge clk) is not accepted as a legal
+sensitivity list. Build a circuit that functionally behaves like a
+dual-edge triggered flip-flop.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/registers/prompt.txt
+========================================
+Design a Verilog module that computes
+
+y=((a×b)+c)×d
+
+where a, b, c, and d are unsigned 16-bit integer inputs, and y is a registered 32-bit output result
+
+Input and Output Signals:
+
+clk – Primary system clock signal (positive edge triggered, synchronous operation, frequency-independent design)
+
+resetn – Active-low synchronous reset signal (forces deterministic output state initialization)
+
+a – Unsigned 16-bit input operand representing the first multiplier input
+
+b – Unsigned 16-bit input operand representing the second multiplier input
+
+c – Unsigned 16-bit input operand representing the additive constant
+
+d – Unsigned 16-bit input operand representing the second multiplier for the final stage
+
+y – Registered unsigned 32-bit output result representing the final computed value
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/RTLRewriter_adder/prompt.txt
+========================================
+Design a Circuit for Conditional Addition. The circuit performs conditional addition based on the value of the signal s. The output Z is determined by adding pairs of input signals. If the signal s is high (1), the output is the sum of inputs A and B. If the signal s is low (0), the output is the sum of inputs C and D. The output Z is a 33-bit result of the addition.
+
+Input and Output Signals
+s - Control signal that determines which pair of inputs to add.
+A, B, C, D - 32-bit unsigned binary input signals.
+Z - 33-bit output signal that holds the result of the addition.
+
+Signal Behavior
+When s is high (1):
+Output Z is the sum of A and B.
+When s is low (0):
+Output Z is the sum of C and D.
+Output Signals during Various Conditions
+Z - The result of the conditional addition, based on the value of s.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/second_largest/prompt.txt
+========================================
+Given a clocked sequence of unsigned values, output the second-largest value seen so far in the sequence. If only one value is seen, then the output (dout) should equal 0. Note that repeated values are treated as separate candidates for being the second largest value.
+
+When the reset-low signal (resetn) goes low, all previous values seen in the input sequence should no longer be considered for the calculation of the second largest value, and the output dout should restart from 0 on the next cycle.
+
+Input and Output Signals
+clk - Clock signal
+resetn - Synchronous reset-low signal
+din - Input data sequence
+dout - Second-largest value seen so far
+Output signals during reset
+dout - 0 when resetn is active
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/sequence_detector/prompt.txt
+========================================
+Given a stream of input bits, pulse a 1 on the output (dout) whenever a b1010 sequence is detected on the input (din).
+
+When the reset-low signal (resetn) goes active, all previously seen bits on the input are no longer considered when searching for b1010.
+
+Input and Output Signals
+clk - Clock signal
+resetn - Synchronous reset-low signal
+din - Input bits
+dout - 1 if a b1010 was detected, 0 otherwise
+Output signals during reset
+dout - 0 when resetn is active
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/stopwatch_timer/prompt.txt
+========================================
+Build a module which controls a stopwatch timer.
+
+The timer starts counting when the start button (start) is pressed (pulses) and increases by 1 every clock cycle. When the stop button (stop) is pressed, the timer stops counting. When the reset button (reset) is pressed, the count resets to 0 and the timer stops counting.
+
+If count ever reaches MAX, then it restarts from 0 on the next cycle.
+
+stop's functionality takes priority over start's functionality, and reset's functionality takes priority over both stop and start's functionality.
+
+Input and Output Signals
+clk - Clock signal
+reset - Synchronous reset signal
+start - Start signal
+stop - Stop signal
+count - Current count
+Output signals during reset
+count - 0 when reset is active
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/thermometer_code_detector/prompt.txt
+========================================
+Thermometer (a.k.a. unary) coding is frequently used in digital systems applications to represent a natural number.  In a thermometer code, a N-bit binary number is represented by a (2 ** N)-bit digital word, which has m zeros followed by (N - m) ones or vice-versa.
+
+Implement a thermometer code detector.  The module has two ports, codeIn and isThermemeter.  The former is a DATA_WIDTH-bit unsigned binary word, and the latter is the signal that indicates whether or not the input is a thermometer code.  The circuit must support both types of thermometer representations.  For instance, for an input word that is N-bit long, the detector must detect thermometer representations that use m zeros followed by (N - m) ones or m ones followed by (N - m) zeros.  Output isThermemeter is one when a thermometer word is detected at the input and zero otherwise.
+
+Input and Output Signals
+codeIn - Thermometer input word
+isThermometer - Output bit that indicates whether or not an input word is a thermometer code
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/easy/trailing_zeroes/prompt.txt
+========================================
+Find the number of trailing 0s in the binary representation of the input (din). If the input value is all 0s, the number of trailing 0s is the data width (DATA_WIDTH)
+
+Input and Output Signals:
+din - Parameterized input data vector representing the binary value for trailing zero analysis (width: DATA_WIDTH bits, operational range: 0 to 2^DATA_WIDTH - 1)
+dout - Logarithmically sized output counter representing the number of consecutive trailing zero bits (width: $clog2(DATA_WIDTH)+1 bits, operational range: 0 to DATA_WIDTH)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/bubble_sort/prompt.txt
+========================================
+Design a module that implements the bubble sort algorithm within one cycle.  The module takes three inputs:  din, which corresponds to a BITWIDTH-bit unsigned word;  sortit, a 1-bit signal that is asserted in order to start a new sort operation;  and resetn, a synchronous, active-low reset signal.  The module's output is a (8*BITWIDTH+1)-bit unsigned bitstream that corresponds to a sorted vector of (8*BITWIDTH) unsigned words, which were stored in the module's memory when the input sortit is asserted. 
+
+Input sortit is an asynchronous signal, coming from another module.  Assume there's no need to flop it.  Inputs are registered only when sortit = 0 and ignored otherwise.  Output dout is valid only when sortit = 1.  That is, the sorted vector is produced only when sortit = 1, or else dout is expected to produce zero.  The output vector is sorted in a descending order.  The BITWIDTH most significant bits correpond to the smallest value whereas the BITWIDTH least significant bits correspond to the largest value.
+
+Input and Output Signals
+din - Unsigned data input word
+sortit - Sort input bit
+clk - Clock signal
+resetn - active low, reset signal
+dout - Output word corresponding to the sorted, concantenated memory-stored values when sortit is asserted
+Output signals during reset
+dout - 0
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/chain_adder/prompt.txt
+========================================
+Design a Verilog module that computes a weighted sum-of-products over 8 signed inputs:
+
+y = 1*x0 + 3*x1 + 5*x2 + 7*x3 + 9*x4 + 11*x5 + 13*x6 + 15*x7
+
+where each xi is a signed 16-bit integer and y is a signed 32-bit integer. 
+
+Input and Output Signals:
+
+clk      - Primary system clock (positive-edge triggered for synchronous operation, frequency-independent design)
+rst_n    - Asynchronous active-low reset (forces deterministic initialization of internal state and outputs)
+in_valid - Input-valid strobe; when asserted high for a cycle, x_flat must be sampled as one input vector
+x_flat   - Packed signed input vector containing 8 lanes of 16-bit signed values:
+           x_flat[16*0 +: 16] = x0
+           x_flat[16*1 +: 16] = x1
+           x_flat[16*2 +: 16] = x2
+           x_flat[16*3 +: 16] = x3
+           x_flat[16*4 +: 16] = x4
+           x_flat[16*5 +: 16] = x5
+           x_flat[16*6 +: 16] = x6
+           x_flat[16*7 +: 16] = x7
+out_valid - Output-valid strobe; asserted high for one cycle when y corresponds to a previously accepted input vector
+y        - Registered signed 32-bit output result for the weighted sum (full precision; must not overflow for 16-bit inputs)
+
+Functional Requirements:
+
+1) When in_valid=1 on a rising clock edge, the module must accept the input vector (x0..x7) and eventually produce exactly one output y for that vector.
+2) out_valid must pulse high exactly when y is valid for a previously accepted vector. The internal latency between in_valid and out_valid may be 1 cycle or more (variable allowed), but ordering must be preserved (FIFO order).
+3) When in_valid=0, the module must not accept a new input vector; out_valid behavior must remain correct for any in-flight computations.
+4) On reset assertion (rst_n=0), the module must deterministically reset out_valid to 0 and initialize y to a known value (e.g., 0), and it must clear any internal pipeline/state such that no stale outputs are produced after reset deassertion.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/conv2d/prompt.txt
+========================================
+Implement a Verilog module to perform 2D convolution on a 3x3 matrix with a 2x2 kernel, so no padding is needed here. The output should be a 2x2 matrix. The input image, kernel and output should be flattened.
+
+
+Module parameters
+
+W (default 8): bit width of each signed image/kernel element.
+
+
+Input and Output Signals:
+
+clk — clock.
+rstn — active-low reset. When rstn=0, the module clears its internal state (if any), deasserts out_valid, and drives result to 0.
+in_valid — input strobe. When in_valid=1, inputs on image and kernel are sampled for a new convolution operation.
+image — flattened 3×3 input image, row-major, signed W-bit per element, packed into [W*9-1:0]. Element at row r, col c (0-based) is at slice image[W*(r*3+c) +: W].
+kernel — flattened 2×2 convolution kernel, row-major, signed W-bit per element, packed into [W*4-1:0]. Element at row r, col c is at slice kernel[W*(r*2+c) +: W].
+out_valid — output strobe indicating result carries a valid 2×2 convolution output for a previously accepted in_valid.
+result — flattened 2×2 output, row-major, each element signed 16-bit, packed into [16*4-1:0] in order: (0,0), (0,1), (1,0), (1,1).
+
+Operation
+
+Computes valid 2D convolution (no padding) of the 3×3 image with the 2×2 kernel, producing a 2×2 result.
+
+Each output element is the sum of four signed products:
+
+(0,0) = img[0,0]*k[0,0] + img[0,1]*k[0,1] + img[1,0]*k[1,0] + img[1,1]*k[1,1]
+
+(0,1) = img[0,1]*k[0,0] + img[0,2]*k[0,1] + img[1,1]*k[1,0] + img[1,2]*k[1,1]
+
+(1,0) = img[1,0]*k[0,0] + img[1,1]*k[0,1] + img[2,0]*k[1,0] + img[2,1]*k[1,1]
+
+(1,1) = img[1,1]*k[0,0] + img[1,2]*k[0,1] + img[2,1]*k[1,0] + img[2,2]*k[1,1]
+
+Arithmetic & widths
+
+Image and kernel elements are treated as signed two’s-complement W-bit values.
+
+Internal products are 2*W bits; partial sums may grow up to 2*W+2 bits.
+
+The final per-pixel outputs are truncated to 16 bits (LSBs kept) and packed into result. (If saturation/rounding is desired instead of truncation, specify it explicitly.)
+
+Timing / latency (covers pipelined and non-pipelined):
+
+The module accepts one input per cycle whenever in_valid=1.
+
+out_valid is asserted exactly L cycles after an in_valid=1 cycle, where L is the pipeline latency of the implementation:
+
+Unpipelined registered implementation: L = 1.
+
+Deeper pipeline implementations: L is a fixed positive integer (e.g., 3 or 4) determined by the design.
+
+When out_valid=1, result corresponds to the input image/kernel sampled on the in_valid cycle L cycles earlier.
+
+Reset behavior
+On rstn=0: internal state (if any) is cleared, out_valid deasserts, and result is driven to zero. Normal operation resumes when rstn returns to 1.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/fsm/prompt.txt
+========================================
+Design a state machine-based calculator that performs a sequence of multiplication operations on an input data value. The module should execute three consecutive multiplications with different constant values when triggered by a start signal, accumulating results as it progresses through the computation stages. The design should be synchronous and support configurable data width via a parameter with a default value of 16 bits for input and 32 bits for output.
+Input and Output Signals:
+
+clk - Clock signal for synchronous operation
+rst - Active-high synchronous reset signal
+start - Trigger signal to begin the calculation sequence
+data_in - Input data value [DATA_WIDTH-1:0]
+result - Output accumulator containing the computation result [2*DATA_WIDTH-1:0]
+done - Status flag indicating completion of all calculations
+
+Functional Requirements:
+
+The module must implement a state machine with at least IDLE, CALC1, CALC2, CALC3, and DONE states
+When start is asserted in IDLE state, begin the calculation sequence:
+
+CALC1: Multiply the input data by constant 5 (0x0005) and store in result
+CALC2: Multiply the input data by constant 10 (0x000A) and add to the previous result
+CALC3: Multiply the input data by constant 15 (0x000F) and add to the previous result
+
+
+The done signal should be asserted when all calculations are complete
+The module should return to IDLE state after completion, ready for the next calculation
+When reset is asserted, clear the result and return to IDLE state
+Results should be accumulated/updated on each clock cycle as the FSM progresses
+
+Example Computation Flow:
+For an input value of 100 (0x64):
+
+CALC1: result = 100 × 5 = 500
+CALC2: result = 500 + (100 × 10) = 500 + 1000 = 1500
+CALC3: result = 1500 + (100 × 15) = 1500 + 1500 = 3000
+DONE: done = 1, final result = 3000
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/gradient_descent/prompt.txt
+========================================
+Implement a Verilog module to perform a single step of gradient descent for the weight update. The inputs are the gradient, learning rate, and current weight. The output should be the updated weight.
+
+Input and Output Signals:
+
+clk - Primary system clock signal (positive edge triggered for synchronous operation, frequency-independent design)
+rst - Synchronous reset signal (active high logic, forces deterministic weight initialization to zero state)
+enable - Conditional update enable signal (active high logic, controls when weight updates are applied to the output register)
+gradient - Signed gradient input representing the computed loss function derivative (width: DATA_WIDTH bits, fixed-point format with FRAC_BITS fractional precision)
+learning_rate - Unsigned learning rate hyperparameter controlling update step size (width: LR_WIDTH bits, typically smaller precision for area optimization)
+current_weight - Signed current weight value representing the parameter being updated (width: DATA_WIDTH bits, fixed-point format matching gradient precision)
+updated_weight - Registered signed output weight representing the gradient descent updated parameter (width: DATA_WIDTH bits, synchronized to clock edge with enable control)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/gray_code_counter/prompt.txt
+========================================
+Build a circuit that generates an 8-bit Gray code sequence starting from 0 on the output (dout).
+Gray code is an ordering of binary numbers such that two successive values only have one bit difference between them. For example, a Gray code sequence for a three bit value could be:
+b000
+b001
+b011
+b010
+b110
+b111
+b101
+b100
+The Gray code sequence should use the standard encoding. In the standard encoding the least significant bit follows a repetitive pattern of 2 on, 2 off ( ... 11001100 ... ); the next digit a pattern of 4 on, 4 off ( ... 1111000011110000 ... ); the nth least significant bit a pattern of 2^n on 2^n off.
+For an 8-bit Gray code counter, the complete sequence will have 256 unique values (2^8), cycling through all possible 8-bit Gray code combinations before repeating.
+When the reset-low signal (resetn) goes to 0, the Gray code sequence should restart from 0.
+Input and Output Signals
+
+clk - Clock signal
+resetn - synchronous reset-low signal
+out - 8-bit Gray code counter value [7:0]
+
+Output signals during reset
+
+out - 8'b00000000 when resetn is active
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/int_sqrt2/prompt.txt
+========================================
+Write a Verilog module to compute the integer square root of x, where x is a signed 16-bit integer and the output y is a signed 8-bit integer.
+
+in_0 - Signed 16-bit input representing the value for integer square root computation (operational range: -32,768 to +32,767, with negative values handled as special cases)
+out - Signed 8-bit output containing the computed integer square root value (operational range: 0 to 181 for valid positive inputs, 0 for negative inputs)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/log2_int/prompt.txt
+========================================
+Write a Verilog module to compute the integer logarithm base 2 of x, where x is a signed 16-bit integer, and the output y is a signed 8-bit integer. If the input is smaller than 0, then set the output to 0.
+
+in_0 - Signed 16-bit input representing the value for integer logarithm base 2 computation (operational range: -32,768 to +32,767, with non-positive values handled as special cases)
+out - Signed 8-bit output containing the computed integer logarithm base 2 value (operational range: 0 to 14 for valid positive inputs, 0 for non-positive inputs)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/long_adder_chain/prompt.txt
+========================================
+Design a Verilog module that computes the signed sum of 16 packed input values:
+
+y = x0 + x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 + x10 + x11 + x12 + x13 + x14 + x15
+
+where each xi is a signed 16-bit integer and y is a signed 32-bit integer.
+
+Input and Output Signals:
+
+clk
+Primary system clock (positive-edge triggered for synchronous operation, frequency-independent design)
+
+rst_n
+Asynchronous active-low reset (forces deterministic initialization of internal state and outputs)
+
+in_valid
+Input-valid strobe; when asserted high for one cycle, the packed input vector x_flat must be sampled as one input transaction
+
+x_flat
+Packed signed input vector containing 16 lanes of 16-bit signed values:
+
+x_flat[160 +: 16] = x0
+x_flat[161 +: 16] = x1
+x_flat[162 +: 16] = x2
+x_flat[163 +: 16] = x3
+x_flat[164 +: 16] = x4
+x_flat[165 +: 16] = x5
+x_flat[166 +: 16] = x6
+x_flat[167 +: 16] = x7
+x_flat[168 +: 16] = x8
+x_flat[169 +: 16] = x9
+x_flat[1610 +: 16] = x10
+x_flat[1611 +: 16] = x11
+x_flat[1612 +: 16] = x12
+x_flat[1613 +: 16] = x13
+x_flat[1614 +: 16] = x14
+x_flat[1615 +: 16] = x15
+
+out_valid
+Output-valid strobe; asserted high for one cycle when y corresponds to a previously accepted input vector
+
+y
+Registered signed 32-bit output result for the reduction sum (full precision; must not overflow for 16-bit inputs)
+
+Functional Requirements:
+
+Input Acceptance
+When in_valid = 1 on a rising clock edge, the module must accept one input vector (x0..x15) and eventually produce exactly one corresponding output y.
+
+Output Validity and Ordering
+out_valid must pulse high exactly when y is valid for a previously accepted vector. The internal latency between in_valid and out_valid may be one cycle or more (variable allowed), but outputs must be produced in the same order as inputs (FIFO ordering).
+
+No Input When Invalid
+When in_valid = 0, the module must not accept a new input vector. The module must still correctly complete and emit any previously accepted computations.
+
+Reset Requirements
+On reset assertion (rst_n = 0):
+
+out_valid must reset deterministically to 0
+
+y must reset to a known value (e.g., 0)
+
+Any internal pipeline or state must be cleared such that no stale outputs are produced after reset is released
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/matrix_vector_mult/prompt.txt
+========================================
+Implement a Verilog module to multiply a 4x4 matrix by a 4x1 vector. The output should be a 4x1 vector. The input and output should be flattened
+
+Input and Output Signals:
+
+clk - Primary system clock signal (positive edge triggered for synchronous operation, frequency-independent design)
+rst - Synchronous reset signal (active high logic, forces deterministic output state initialization)
+matrix_flat - Flattened 4×4 matrix representation as packed vector (16×DATA_WIDTH bits, row-major ordering with signed elements)
+vector_flat - Flattened 4×1 vector representation as packed vector (4×DATA_WIDTH bits, linear ordering with signed elements)
+result_flat - Registered flattened 4×1 result vector as packed output (4×2×DATA_WIDTH bits, extended precision with synchronized timing)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/mod_exp/prompt.txt
+========================================
+Write a Verilog module that computes modular exponentiation y = a^b mod m, where a, b, and m are un-signed 4-bit integers, and y is an un-signed 4-bit integer.
+
+Input and Output Signals:
+in_0 - Unsigned 4-bit base value representing the fundamental value for exponentiation (operational range: 0 to 15)
+in_1 - Unsigned 4-bit exponent value controlling the power operation (operational range: 0 to 15)
+in_2 - Unsigned 4-bit modulus value for modular arithmetic reduction (operational range: 1 to 15, with 0 handled as special case)
+out - Unsigned 4-bit output containing the computed modular exponentiation result (operational range: 0 to m-1 for valid modulus m)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/mse_loss/prompt.txt
+========================================
+Implement a Verilog module that receives two 4-element signed vectors and outputs their mean-squared error (i.e., the average of the four squared element-wise differences). 
+
+Input and Output Signals:
+clk - Primary system clock signal (positive edge triggered for synchronous operation, frequency-independent design)
+rst_n - Asynchronous reset signal (active low logic, provides immediate system initialization and error recovery)
+enable - Synchronous computation enable signal (active high logic, controls when MSE results are registered to output)
+in_0_0, in_0_1, in_0_2, in_0_3 - First 4-element signed vector components (each 4-bit signed, operational range: -8 to +7)
+in_1_0, in_1_1, in_1_2, in_1_3 - Second 4-element signed vector components (each 4-bit signed, operational range: -8 to +7)
+out - Registered 32-bit signed output representing the computed mean-squared error with sign extension (operational range: 0 to +225)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/multibit_fifo/prompt.txt
+========================================
+Design a multi-bit First In First Out (FIFO) circuit with parameterizable depth and data width. The FIFO should have FIFO_DEPTH entries (default 2) of size DATA_WIDTH bits (default 8) and requires zero output latency.
+
+Upon assertion of resetn (active-low), the FIFO is reset to zero and the empty signal is set to logic high to indicate the FIFO is empty.  Once resetn is unpressed, the operation starts.  The FIFO has a two-entry bank of flip-flops that can be written to by using inputs din (data in) and wr (write-enable).  If wr is set to logic low, the input din does not get written to the FIFO.
+
+As the FIFO is being written to, its output port dout should imediatelly reflect the first-in data, i.e., there should be no latency between inputs and outputs.  Once all entries are written to, the FIFO should output full = 1 in order to indicate it is full.  Writing to a full FIFO is a valid operation and the output full must be set to one.
+
+Important
+There are at least three possible states in this design:  (1) Empty;  (2) Intermediate;  (3) Full.  Whenever the FIFO is reset, it transitions to state (1).  As the entries are updated, the state switches from (1) to (2), and finally from (2) to (3), once completely filled.  Use a mux to direct the intermediate stages of the FIFO to the output port dout to achieve a low latency design.
+
+
+Input and Output Signals
+clk - Clock signal
+resetn - Active-low, reset signal
+din - FIFO input data
+wr - Active-high, write signal
+dout - FIFO output data
+full - Full FIFO indicator
+empty - Empty FIFO indicator
+Output signals during reset
+dout - 0
+full - 0
+empty - 1
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/power/prompt.txt
+========================================
+Write a Verilog module that computes y = a^b, where a is a signed 8-bit integer, b is a signed 4-bit integer, and y is a signed 16-bit integer
+
+Input and Output Signals:
+
+clk - Clock signal for synchronous operation
+reset - Active-high reset signal to initialize the module
+in_0 - Signed 8-bit base value representing the fundamental value for exponentiation (operational range: -128 to +127)
+in_1 - Signed 4-bit exponent value controlling the power operation (operational range: -8 to +7)
+out - Signed 16-bit output containing the computed exponentiation result (with extended precision for mathematical accuracy)
+valid_out - Output signal indicating when the computation result is valid and ready
+
+Module Requirements:
+
+The module should handle negative exponents by returning 0 (as integer division would result in fractional values)
+The module should correctly handle the special case where any base raised to power 0 equals 1
+The module should operate synchronously with the clock signal
+The valid_out signal should indicate when valid data is available on the output
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob021_mux256to1v/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (1024 bits)
+ - input  sel (   8 bits)
+ - output out (   4 bits)
+
+The module should implement a 4-bit wide, 256-to-1 multiplexer. The 256
+4-bit inputs are all packed into a single 1024-bit input vector. sel=0
+should select bits in[3:0], sel=1 selects bits in[7:4], sel=2 selects
+bits in[11:8], etc.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob071_always_casez/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  in  (8 bits)
+ - output pos (3 bits)
+
+The module should implement a priority encoder for an 8-bit input. Given
+an 8-bit vector, the output should report the first (least significant)
+bit in the vector that is 1. Report zero if the input vector has no bits
+that are high. For example, the input 8'b10010000 should output 3'd4,
+because bit[4] is first bit that is high.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob089_ece241_2014_q5a/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  x
+ - output z
+
+The module should implement a one-input one-output serial 2's
+complementer Moore state machine. The input (x) is a series of bits (one
+per clock cycle) beginning with the least-significant bit of the number,
+and the output (Z) is the 2's complement of the input. The machine will
+accept input numbers of arbitrary length. The circuit requires a positive
+edge triggered asynchronous reset. The conversion begins when Reset is
+released and stops when Reset is asserted. Assume all sequential logic is
+triggered on the positive edge of the clock.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob095_review2015_fsmshift/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - output shift_ena
+
+This module is a part of the FSM for controlling a shift register, we
+want the ability to enable the shift register for exactly 4 clock cycles
+whenever the proper bit pattern is detected. Whenever the FSM is reset,
+assert shift_ena for 4 cycles, then 0 forever (until reset). Reset should
+be active high synchronous.
+
+Assume all sequential logic is triggered on the positive edge of the
+clock.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob105_rotate100/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  load
+ - input  ena  (  2 bits)
+ - input  data (100 bits)
+ - output q    (100 bits)
+
+The module should implement a 100-bit left/right rotator, with
+synchronous load and left/right enable. A rotator shifts-in the
+shifted-out bit from the other end of the register, unlike a shifter that
+discards the shifted-out bit and shifts in a zero. If enabled, a rotator
+rotates the bits around and does not modify/discard them.
+
+  (1) load: Loads shift register with data[99:0] instead of rotating.
+      Synchronous active high.
+
+  (2) ena[1:0]: Synchronous. Chooses whether and which direction to
+      rotate:
+      (a) 2'b01 rotates right by one bit,
+      (b) 2'b10 rotates left by one bit,
+      (c) 2'b00 and 2'b11 do not rotate.
+
+  (3) q: The contents of the rotator.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob106_always_nolatches/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  scancode (16 bits)
+ - output left
+ - output down
+ - output right
+ - output up
+
+The module should process scancodes from a PS/2 keyboard for a game.
+Given the last two bytes of scancodes received, you need to indicate
+whether one of the arrow keys on the keyboard have been pressed. This
+involves a fairly simple mapping, which can be implemented as a case
+statement (or if-elseif) with four cases.
+
+  Scancode[15:0] | Arrow key
+  16'he06b       | left arrow
+  16'he072       | down arrow
+  16'he074       | right arrow
+  16'he075       | up arrow
+  Anything else  | none
+
+Your circuit has one 16-bit input, and four outputs. Build this circuit
+that recognizes these four scancodes and asserts the correct output.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob107_fsm1s/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  in
+ - output out
+
+Implement the following Moore state machine with two states, one input,
+and one output. The reset state is B and reset is active-high
+synchronous.
+
+  B (out=1) --in=0--> A
+  B (out=1) --in=1--> B
+  A (out=0) --in=0--> B
+  A (out=0) --in=1--> A
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob108_rule90/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk,
+ - input  load,
+ - input  data (512 bits)
+ - output q    (512 bits)
+
+The module should implement Rule 90, a one-dimensional cellular automaton
+with interesting properties. The rules are simple. There is a
+one-dimensional array of cells (on or off). At each time step, the next
+state of each cell is the XOR of the cell's two current neighbours:
+
+  Left | Center | Right | Center's next state
+  1    | 1      | 1     | 0
+  1    | 1      | 0     | 1
+  1    | 0      | 1     | 0
+  1    | 0      | 0     | 1
+  0    | 1      | 1     | 1
+  0    | 1      | 0     | 0
+  0    | 0      | 1     | 1
+  0    | 0      | 0     | 0
+
+In this circuit, create a 512-cell system (q[511:0]), and advance by one
+time step each clock cycle. The load input indicates the state of the
+system should be loaded with data[511:0]. Assume the boundaries (q[-1]
+and q[512]) are both zero (off). Assume all sequential logic is triggered
+on the positive edge of the clock.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob110_fsm2/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  j
+ - input  k
+ - output out
+
+The module should implement a Moore state machine with two states, two
+inputs, and one output according to diagram described below. Reset is an
+active-high asynchronous reset to state OFF.
+
+  OFF (out=0) --j=0--> OFF
+  OFF (out=0) --j=1--> ON
+  ON  (out=1) --k=0--> ON
+  ON  (out=1) --k=1--> OFF
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob111_fsm2s/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  j
+ - input  k
+ - output out
+
+The module should implement a Moore state machine with two states, two
+inputs, and one output according to diagram described below. Reset is an
+active-high synchronous reset to state OFF.
+
+  OFF (out=0) --j=0--> OFF
+  OFF (out=0) --j=1--> ON
+  ON  (out=1) --k=0--> ON
+  ON  (out=1) --k=1--> OFF
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob115_shift18/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  load
+ - input  ena
+ - input  amount (2 bits)
+ - input  data (64 bits)
+ - output q (64 bits)
+
+The module should implement a 64-bit arithmetic shift register, with
+synchronous load. The shifter can shift both left and right, and by 1 or
+8 bit positions, selected by "amount." Assume the right shit is an
+arithmetic right shift.
+
+Signals are defined as below:
+
+  (1) load: Loads shift register with data[63:0] instead of shifting.
+       Active high.
+  (2) ena: Chooses whether to shift. Active high.
+  (3) amount: Chooses which direction and how much to shift.
+      (a) 2'b00: shift left by 1 bit.
+      (b) 2'b01: shift left by 8 bits.
+      (c) 2'b10: shift right by 1 bit.
+      (d) 2'b11: shift right by 8 bits.
+  (4) q: The contents of the shifter.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob117_circuit9/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  a
+ - output q (3 bits)
+
+The module implements a sequential circuit. Read the simulation waveforms
+to determine what the circuit does, then implement it.
+
+  time  clk a   q
+  0ns   0   1   x
+  5ns   1   1   4
+  10ns  0   1   4
+  15ns  1   1   4
+  20ns  0   1   4
+  25ns  1   1   4
+  30ns  0   1   4
+  35ns  1   1   4
+  40ns  0   1   4
+  45ns  1   0   4
+  50ns  0   0   4
+  55ns  1   0   5
+  60ns  0   0   5
+  65ns  1   0   6
+  70ns  0   0   6
+  75ns  1   0   0
+  80ns  0   0   0
+  85ns  1   0   1
+  90ns  0   0   1
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob119_fsm3/prompt.txt
+========================================
+I would like you to implement a modul with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  in
+ - output out
+
+The module should implement a Moore state machine with the following
+state transition table with one input, one output, and four states.
+Implement this state machine. Include a positive edge triggered
+asynchronous reset that resets the FSM to state A. Assume all sequential
+logic is triggered on the positive edge of the clock.
+
+  state | next state in=0, next state in=1 | output
+  A     | A, B                             | 0
+  B     | C, B                             | 0
+  C     | A, D                             | 0
+  D     | C, B                             | 1
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob120_fsm3s/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  in
+ - output out
+
+The module should implement a Moore state machine with the following
+state transition table with one input, one output, and four states.
+Include a synchronous active high reset that resets the FSM to state A.
+Assume all sequential logic is triggered on the positive edge of the
+clock.
+
+  State | Next state in=0, Next state in=1 | Output
+  A     | A, B                             | 0
+  B     | C, B                             | 0
+  C     | A, D                             | 0
+  D     | C, B                             | 1
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob121_2014_q3bfsm/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  x
+ - output z
+
+The module should implement a finite-state machine with the
+state-assigned table shown below. Reset should synchronous active high
+reset the FSM to state 000. Assume all sequential logic is triggered on
+the positive edge of the clock.
+
+  Present state y[2:0] | Next state y[2:0] x=0, Next state y[2:0] x=1 | Output z
+  000 | 000, 001 | 0
+  001 | 001, 100 | 0
+  010 | 010, 001 | 0
+  011 | 001, 010 | 1
+  100 | 011, 100 | 1
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob124_rule110/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  load
+ - input  data (512 bits)
+ - output q    (512 bits)
+
+The module should implement Rule 110, a one-dimensional cellular
+automaton with interesting properties (such as being Turing-complete).
+There is a one-dimensional array of cells (on or off). At each time step,
+the state of each cell changes. In Rule 110, the next state of each cell
+depends only on itself and its two neighbours, according to the following
+table:
+
+  Left[i+1] | Center[i] | Right[i-1] | Center's next state 
+  1         | 1         | 1          | 0
+  1         | 1         | 0          | 1
+  1         | 0         | 1          | 1
+  1         | 0         | 0          | 0
+  0         | 1         | 1          | 1
+  0         | 1         | 0          | 1
+  0         | 0         | 1          | 1
+  0         | 0         | 0          | 0
+
+In this circuit, create a 512-cell system (q[511:0]), and advance by one
+time step each clock cycle. The synchronous active high load input
+indicates the state of the system should be loaded with data[511:0].
+Assume the boundaries (q[-1] and q[512], if they existed) are both zero
+(off). Assume all sequential logic is triggered on the positive edge of the clock.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob126_circuit6/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a ( 3 bits)
+ - output q (16 bits)
+
+The module should implement a combinational circuit. Read the simulation
+waveforms to determine what the circuit does, then implement it.
+
+  time  a     q
+  0ns   x     x
+  5ns   x     x
+  10ns  x     x
+  15ns  0  1232
+  20ns  1  aee0
+  25ns  2  27d4
+  30ns  3  5a0e
+  35ns  4  2066
+  40ns  5  64ce
+  45ns  6  c526
+  50ns  7  2f19
+  55ns  0  1232
+  60ns  1  aee0
+  65ns  2  27d4
+  70ns  4  2066
+  75ns  1  aee0
+  80ns  1  aee0
+  85ns  3  5a0e
+  90ns  5  64ce
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob136_m2014_q6/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  w
+ - output z
+
+The module should implement the state machine shown below:
+
+  A (0) --0--> B
+  A (0) --1--> A
+  B (0) --0--> C
+  B (0) --1--> D
+  C (0) --0--> E
+  C (0) --1--> D
+  D (0) --0--> F
+  D (0) --1--> A
+  E (1) --0--> E
+  E (1) --1--> D
+  F (1) --0--> C
+  F (1) --1--> D
+
+Assume all sequential logic is triggered on the positive edge of the
+clock.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob139_2013_q2bfsm/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  resetn
+ - input  x
+ - input  y
+ - output f
+ - output g
+
+Consider a finite state machine that is used to control some type of
+motor. The FSM has inputs x and y, which come from the motor, and
+produces outputs f and g, which control the motor. There is also a clock
+input called clk and a reset input (synchronous, active low) called
+resetn. The FSM has to work as follows. As long as the reset input is
+asserted, the FSM stays in a beginning state, called state A. When the
+reset signal is de-asserted, then after the next clock edge the FSM has
+to set the output f to 1 for one clock cycle. Then, the FSM has to
+monitor the x input. When x has produced the values 1, 0, 1 in three
+successive clock cycles, then g should be set to 1 on the following clock
+cycle. While maintaining g = 1 the FSM has to monitor the y input. If y
+has the value 1 within at most two clock cycles, then the FSM should
+maintain g = 1 permanently (that is, until reset). But if y does not
+become 1 within two clock cycles, then the FSM should set g = 0
+permanently (until reset). Assume all sequential logic is triggered on
+the positive edge of the clock.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob142_lemmings2/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  bump_left
+ - input  bump_right
+ - input  ground
+ - output walk_left
+ - output walk_right
+ - output aaah
+
+The game Lemmings involves critters with fairly simple brains. So simple
+that we are going to model it using a finite state machine. In the
+Lemmings' 2D world, Lemmings can be in one of two states: walking left
+(walk_left is 1) or walking right (walk_right is 1). It will switch
+directions if it hits an obstacle. In particular, if a Lemming is bumped
+on the left (by receiving a 1 on bump_left), it will walk right. If it's
+bumped on the right (by receiving a 1 on bump_right), it will walk left.
+If it's bumped on both sides at the same time, it will still switch
+directions.
+
+In addition to walking left and right and changing direction when bumped,
+when ground=0, the Lemming will fall and say "aaah!". When the ground
+reappears (ground=1), the Lemming will resume walking in the same
+direction as before the fall. Being bumped while falling does not affect
+the walking direction, and being bumped in the same cycle as ground
+disappears (but not yet falling), or when the ground reappears while
+still falling, also does not affect the walking direction.
+
+Implement a Moore state machine that models this behaviour. areset is
+positive edge triggered asynchronous reseting the Lemming machine to walk
+left. Assume all sequential logic is triggered on the positive edge of
+the clock.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob144_conwaylife/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  load
+ - input  data (256 bits)
+ - output q (256 bits)
+
+The module should implemement a "game" played on a two-dimensional grid
+of cells, where each cell is either 1 (alive) or 0 (dead). At each time
+step, each cell changes state depending on how many neighbours it has:
+
+  (1) 0-1 neighbour: Cell becomes 0.
+  (2) 2 neighbours: Cell state does not change.
+  (3) 3 neighbours: Cell becomes 1.
+  (4) 4+ neighbours: Cell becomes 0.
+
+The game is formulated for an infinite grid. In this circuit, we will use
+a 16x16 grid. To make things more interesting, we will use a 16x16
+toroid, where the sides wrap around to the other side of the grid. For
+example, the corner cell (0,0) has 8 neighbours: (15,1), (15,0), (15,15),
+(0,1), (0,15), (1,1), (1,0), and (1,15). The 16x16 grid is represented by
+a length 256 vector, where each row of 16 cells is represented by a
+sub-vector: q[15:0] is row 0, q[31:16] is row 1, etc.
+
+  (1) load: Loads data into q at the next clock edge, for loading initial
+       state. Active high synchronous.
+  (2) q: The 16x16 current state of the game, updated every clock cycle.
+
+The game state should advance by one timestep every clock cycle. Assume
+all sequential logic is triggered on the positive edge of the clock.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/Prob155_lemmings4/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  areset
+ - input  bump_left
+ - input  bump_right
+ - input  ground
+ - input  dig
+ - output walk_left
+ - output walk_right
+ - output aaah
+ - output digging
+
+The game Lemmings involves critters with fairly simple brains. So simple
+that we are going to model it using a finite state machine. In the
+Lemmings' 2D world, Lemmings can be in one of two states: walking left
+(walk_left is 1) or walking right (walk_right is 1). It will switch
+directions if it hits an obstacle. In particular, if a Lemming is bumped
+on the left (by receiving a 1 on bump_left), it will walk right. If it's
+bumped on the right (by receiving a 1 on bump_right), it will walk left.
+If it's bumped on both sides at the same time, it will still switch
+directions.
+
+In addition to walking left and right and changing direction when bumped,
+when ground=0, the Lemming will fall and say ""aaah!"". When the ground
+reappears (ground=1), the Lemming will resume walking in the same
+direction as before the fall. Being bumped while falling does not affect
+the walking direction, and being bumped in the same cycle as ground
+disappears (but not yet falling), or when the ground reappears while
+still falling, also does not affect the walking direction.
+
+In addition to walking and falling, Lemmings can sometimes be told to do
+useful things, like dig (it starts digging when dig=1). A Lemming can dig
+if it is currently walking on ground (ground=1 and not falling), and will
+continue digging until it reaches the other side (ground=0). At that
+point, since there is no ground, it will fall (aaah!), then continue
+walking in its original direction once it hits ground again. As with
+falling, being bumped while digging has no effect, and being told to dig
+when falling or when there is no ground is ignored. (In other words, a
+walking Lemming can fall, dig, or switch directions. If more than one of
+these conditions are satisfied, fall has higher precedence than dig,
+which has higher precedence than switching directions.)
+
+Although Lemmings can walk, fall, and dig, Lemmings aren't invulnerable.
+If a Lemming falls for too long then hits the ground, it can splatter. In
+particular, if a Lemming falls for more than 20 clock cycles then hits
+the ground, it will splatter and cease walking, falling, or digging (all
+4 outputs become 0), forever (Or until the FSM gets reset). There is no
+upper limit on how far a Lemming can fall before hitting the ground.
+Lemmings only splatter when hitting the ground; they do not splatter in
+mid-air.
+
+Implement a Moore state machine that models this behaviour. areset is
+positive edge triggered asynchronous reseting the Lemming machine to walk
+left.
+
+Assume all sequential logic is triggered on the positive edge of the
+clock.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/problem931/prompt.txt
+========================================
+Create a module that implements a 3-bit up/down counter with a synchronous load and a carry input. 
+
+The module should have a 3-bit output (Q) that increments or decrements by one on each positive edge of the clock (CLK), depending on the value of the up/down input (UP_DOWN).
+When the load input is high, the counter should load the value from the 3-bit input (LOAD_VAL) instead of incrementing or decrementing. 
+The carry input (CARRY_IN) should be added to the counter value when the up/down input is high and subtracted when the up/down input is low. 
+
+Inputs: 
+- CLK: Positive-edge–triggered system clock. All state updates occur on the rising edge of this signal.
+- RST_N: Active-low asynchronous reset. 
+    -When RST_N = 0, the counter is immediately reset to 3'b000, regardless of the clock.
+    -When RST_N = 1, normal operation resumes, and all state updates occur on the rising edge of CLK.
+- LOAD: Synchronous load enable.
+    - When LOAD = 1, the counter loads LOAD_VAL on the next rising edge of CLK.
+    - When LOAD = 0, normal counting behavior is performed.
+- LOAD_VAL[2:0]: 3-bit value to be synchronously loaded into the counter when LOAD is asserted.
+- UP_DOWN: Direction control input.
+    - UP_DOWN = 1: count up
+    - UP_DOWN = 0: count down
+
+- CARRY_IN: Single-bit carry input used to modify the count operation.
+    - When counting up, CARRY_IN is added to the counter update.
+    - When counting down, CARRY_IN is subtracted from the counter update.
+
+Output: 
+- Q[2:0]: 3-bit registered counter output representing the current counter value.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/hard/two_read_one_write_register_file/prompt.txt
+========================================
+Implement a programmable bitwidth, 32-word 2-read 1-write (2R1W) register file (RF).
+
+The RF has 32 entries, each of which being a DATA_WIDTH-bit binary word.  The input word din is written to one of the entries of the RF by using the write address port wad1 and asserting signal wen1.  Entries are read from the RF by selecting the addresses and asserting the ren1 and/or ren2 signals.  The RF must support up to three operations per clock cycle, that is, two reads and one write;  no operations (NOP), one, and two operations must be also supported.
+
+The default value of both dout1 and dout2 is zero.  If, at the rising edge of the clock, one of the read-enable ports is deasserted, then it is expected that its respective data-output port produces the default value (zero).  If one tries to read from an address that has never been written to, then dout1 and/or dout2 produce zero.
+
+RF's output port collision = 1 when at least two out of three input addresses are equal, and collision = 0 otherwise.  That is, the RF must flag when one tries to write to and read from the same address (wad1 = rad1 or wad1 = rad2), or attempts to read from the same address using both read ports (rad1 or wad1 = rad2).
+
+Input and Output Signals
+din - Input data port
+wad1 - Write input address 1
+rad1 - Read input address 1
+rad2 - Read input address 2
+wen1 - Write-enable signal 1
+ren1 - Read-enable input signal 1
+ren2 - Read-enable input signal 2
+clk - Clock signal
+resetn - Synchronous, active-low, reset signal
+dout1 - Output data port 1
+dout2 - Output data port 2
+collision - Indicates collisions among read & write addresses
+Output signals during reset
+dout1 - 0
+dout2 - 0
+collision - 0
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/accumulator/prompt.txt
+========================================
+
+Design a pipelined accumulator that sums a stream of 8-bit inputs over 4 clock cycles.
+
+Input and Output Signals:
+
+clk - Primary system clock signal (positive edge triggered for synchronous operation, frequency-independent design)
+rst - Synchronous reset signal (active high logic, forces complete state initialization and error recovery)
+x - Streaming 8-bit input data representing values to be accumulated (operational range: 0 to 255, continuous stream)
+out - Registered 16-bit output representing 4-sample accumulation results (updated every 4 clock cycles with extended precision)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/adder/prompt.txt
+========================================
+Design an adder circuit that adds two inputs together 'a' and 'b' and outputs their 'sum' and carry out bit 'cout'. The adder should support configurable data width via a parameter with a default value of 32.
+Input and Output Signals:
+
+a - First operand input word [DATA_WIDTH-1:0]
+b - Second operand input word [DATA_WIDTH-1:0]
+sum - Output word corresponding to a plus b operation [DATA_WIDTH-1:0]
+cout - Carry-out/overflow bit
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/divisible_by_five/prompt.txt
+========================================
+Design a module that determines whether an input value is evenly divisible by five.
+
+The input value is of unknown length and is left-shifted one bit at a time into the module via the input (din). The module should output a 1 on the output (dout) if the current cumulative value is evenly divisible by five and a 0 otherwise.
+
+When resetn is asserted, all previous bits seen on the input are no longer considered. The 0 seen during reset should not be included when calculating the next value.
+
+This problem is tricky, so it may help to think in terms of modulus and remainder states.
+
+Input and Output Signals
+clk - Clock signal
+resetn - Synchronous reset-low signal
+din - Input bit
+dout - 1 if the current value is divisible by 5, 0 otherwise.
+Output signals during reset
+dout - 0 when resetn is active
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/divisible_by_three/prompt.txt
+========================================
+Design a circuit that determines whether an input value is evenly divisible by three.
+
+The input value is of unknown length and is left-shifted one bit at a time into the circuit via the input (din). The circuit should output a 1 on the output (dout) if the current cumulative value is evenly divisible by three, and a 0 otherwise.
+
+When resetn is asserted, all previous bits seen on the input are no longer considered. The 0 seen during reset should not be included when calculating the next value.
+
+This problem is tricky, so it may help to think in terms of modulus and remainder states.
+
+Input and Output Signals
+clk - Clock signal
+resetn - Synchronous reset-low signal
+din - Input bit
+dout - 1 if the current value is divisible by 3, 0 otherwise.
+Output signals during reset
+dout - 0 when resetn is asserted
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/dot_product/prompt.txt
+========================================
+In this question, implement a module that produces the dot product (scalar product) of two equal-length, single dimensional vectors, A = [a1, a2, a3] and B = [b1, b2, b3].  The module has one 8-bit port, din, that is used for entering the input sequences of numbers.  It also has two outputs, run, and dout, which return computation status and dot product of the inputs, respectively.
+
+Assume the sequence is read in the following order: a1, a2, a3, b1, b2, b3.  A counter can be used to keep track of the sequence of numbers.  Once the 6th number has been registered, output run is asserted, and output dout returns a scalar 18-b unsigned number corresponding to the dot product of the inputs.  In the next cycles, run is de-asserted whereas dout sustains its previous valid value til the next six numbers of input vectors A and B are entered.  At any rising edge of clk, if resetn is logic low, then zero is written to the module's internal registers.  When resetn transitions back from zero to one, run is asserted and dout is produces zero as A · B = 0.
+
+Input and Output Signals
+din - 8-bit unsigned data input word
+clk - Clock signal
+resetn - Synchronous, active low, reset signal
+dout - Output word corresponding to a dot b operation
+run - Single-bit output signal to indicate a new dot product operation
+Output signals during reset
+dout - 0
+run - 1
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/elevator_controller/prompt.txt
+========================================
+Design a Verilog module for a simple elevator controller FSM with states IDLE, MOVING_UP, and MOVING_DOWN. The elevator should transition between states based on the input signals up_request and down_request
+
+clk - Primary system clock signal (positive edge triggered for synchronous state transitions, frequency-independent design)
+reset - Asynchronous reset signal (active high logic, forces immediate transition to IDLE state for safety and initialization)
+up_request - Upward movement request signal (active high logic, initiates upward elevator movement from IDLE state)
+down_request - Downward movement request signal (active high logic, initiates downward elevator movement from IDLE state when up_request is not asserted)
+state - 2-bit current state output representing elevator operational mode (binary encoded: 00=IDLE, 01=MOVING_UP, 10=MOVING_DOWN)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/fibonacci/prompt.txt
+========================================
+Implement a Verilog module to generate the Fibonacci sequence up to n terms, where n is a signed 8-bit integer and each Fibonacci number is a signed 16-bit integer
+
+Input and Output Signals:
+in_0 - Signed 8-bit input representing the desired Fibonacci sequence term index (operational range: typically 0 to 127, with negative values handled as edge cases)
+out - Signed 16-bit output containing the computed Fibonacci sequence value corresponding to the input index (with extended precision for mathematical accuracy)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/flipflop_array/prompt.txt
+========================================
+Design a simple 1-read/write (1RW) register file (RF) by using a multidimentional array of flip-flops in Verilog.
+
+The RF should have 8 entries with each entry being an 8-bit digital word. 
+
+The input word din is written to one of the 8 entries of the RF by using the 3-bit port addr and asserting signal wr.  
+
+An entry is retrieved from the RF by selecting the address and asserting the rd signal.  
+
+If one tries to read from an address that has never been written to, then dout and error should both output zero.
+
+This is a simple RF so it should support only one operation per clock cycle, either a read or write. 
+
+If both rd and wr ports are set to logic level high in a cycle, then error is asserted, and dout is set to zero in order to indicate the operation has failed.
+
+Input and Output Signals
+din - Input data port
+addr - Address input to the flip-flop array
+wr - Write-enable input signal
+rd - Read-enable input signal
+clk - Clock signal
+resetn - Synchronous, active-low, reset signal
+dout - Output data port
+error - Error signal - Invalid operation
+Output signals during reset
+dout - 0
+error - 0
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/mac/prompt.txt
+========================================
+Design a hardware module that computes the dot product of two 4-element vectors. 
+The module multiplies each pair of corresponding vector elements and produces the sum of the four products as the final result. The design should be synchronous with respect to the system clock and provide a control handshake for starting a new computation and signaling when the result is valid.
+
+Input and Output Signals:
+
+clk – Primary system clock signal (positive edge triggered for synchronous operations).
+
+rst – Active-high reset signal. Resets internal state, accumulator, and output to zero.
+
+start – Control signal (1-bit binary input). When asserted high, triggers the start of a new dot product computation.
+
+A1, A2, A3, A4 – Elements of the first input vector (each W-bit unsigned integers, operational range: 0 to 2^W – 1).
+
+B1, B2, B3, B4 – Elements of the second input vector (each W-bit unsigned integers, operational range: 0 to 2^W – 1).
+
+Z – Dot product result (unsigned integer output, width = 2W + 2 bits to accommodate the sum of four W×W products).
+
+done – Status signal (1-bit binary output). Asserted high for one clock cycle when the result in Z is valid.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/max_find/prompt.txt
+========================================
+Implement a hardware module that computes the maximum of four 8-bit unsigned input values (x0, x1, x2, x3) and produces a registered 8-bit output max_value.
+
+Input and Output Signals:
+clk: Primary system clock (positive-edge triggered).
+rst: Synchronous active-high reset; must deterministically initialize internal state and outputs.
+x0, x1, x2, x3 - Four independent 8-bit unsigned input values for parallel maximum detection (operational range: 0 to 255 each)
+max_value - Registered 8-bit unsigned output representing the maximum value among the four inputs 
+
+Reset Requirements
+
+When rst=1 at a rising clock edge:
+max_value must be set to a deterministic value (e.g., 8'd0).
+Any internal pipeline/state registers must also be deterministically initialized.
+After reset is deasserted, normal streaming operation begins.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/multiplier/prompt.txt
+========================================
+Design an 8-bit multiplier that takes two inputs a and b and outputs their product to out. 
+
+Input and Output Signals:
+clk - Primary system clock signal (positive edge triggered for synchronous multiplication operations, frequency-independent design)
+rst - Synchronous reset signal (active high logic, forces deterministic output register initialization to zero state)
+a - First 8-bit unsigned multiplication operand (operational range: 0 to 255, sampled on positive clock edge)
+b - Second 8-bit unsigned multiplication operand (operational range: 0 to 255, sampled on positive clock edge)
+out - Registered 16-bit unsigned multiplication product (operational range: 0 to 65,025, synchronized to clock edge with one cycle latency)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/multiplier_shared/prompt.txt
+========================================
+Design a multiplier circuit that performs multiplication between different pairs of inputs based on a selection signal. The circuit should support four different multiplication operations (in1×in2, in3×in4, in1×in3, in2×in4) selected via a 2-bit control signal. The design should be synchronous and support configurable data width via a parameter with a default value of 16.
+Input and Output Signals:
+
+clk - Clock signal for synchronous operation
+rst - Active-high synchronous reset signal
+in1 - First operand input word [DATA_WIDTH-1:0]
+in2 - Second operand input word [DATA_WIDTH-1:0]
+in3 - Third operand input word [DATA_WIDTH-1:0]
+in4 - Fourth operand input word [DATA_WIDTH-1:0]
+operation - 2-bit selection signal that determines which multiplication to perform:
+
+2'b00: Multiply in1 × in2
+2'b01: Multiply in3 × in4
+2'b10: Multiply in1 × in3
+2'b11: Multiply in2 × in4
+
+result - Output word containing the multiplication result [2*DATA_WIDTH-1:0]
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/pipelined_fir/prompt.txt
+========================================
+Implement a 4-tap pipelined FIR filter with 8-bit coefficients and 8-bit input data. 
+
+Input and Output Signals:
+
+clk - Primary system clock signal (positive edge triggered for synchronous filter operation, frequency-independent design)
+rst - Synchronous reset signal (active high logic, forces complete filter state initialization to zero)
+x - 8-bit input signal sample stream (continuous sample sequence for real-time filtering applications)
+y - Registered 16-bit filtered output signal (extended precision with one clock cycle latency for pipelined operation)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/polynomial_6/prompt.txt
+========================================
+Design a purely combinational Verilog module that evaluates the quadratic polynomial
+
+y = a2 * x^2 + a1 * x + a0
+
+using signed two’s-complement arithmetic.
+
+Parameters
+
+W (integer, default 16): data bit-width for x, a2, a1, a0.
+
+
+Inputs and Outputs Signals
+x : logic signed [W-1:0] — polynomial variable (two’s-complement).
+a2 : logic signed [W-1:0] — quadratic coefficient.
+a1 : logic signed [W-1:0] — linear coefficient.
+a0 : logic signed [W-1:0] — constant term.
+
+y : logic signed [2*W:0] — result of y = a2 * x^2 + a1 * x + a0 wide enough to preserve sign and accommodate two multiplies and additions under normal two’s-complement width rules
+
+Functional requirements
+
+For any inputs x, a2, a1, a0, the output y must equal 
+y = a2 * x^2 + a1 * x + a0
+after normal combinational propagation delay.
+
+The design is stateless: no clock, no reset, no internal registers required by the spec.
+
+Numerical/width rules
+
+All operations are signed.
+
+Intermediate products and sums must be sign-extended so that the final y fits in 2W+1 bits (e.g., x*x has width 2W, products with coefficients are extended accordingly, and additions preserve sign).
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/Prob076_always_case/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  sel   (3 bits)
+ - input  data0 (4 bits)
+ - input  data1 (4 bits)
+ - input  data2 (4 bits)
+ - input  data3 (4 bits)
+ - input  data4 (4 bits)
+ - input  data5 (4 bits)
+ - output out   (4 bits)
+);
+
+The module should implement a 6-to-1 multiplexer. When sel is between 0
+and 5, choose the corresponding data input. Otherwise, output 0. The data
+inputs and outputs are all 4 bits wide.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/Prob082_lfsr32/prompt.txt
+========================================
+I would like you to implement a module with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - output q (32 bits)
+
+A linear feedback shift register is a shift register usually with a few
+XOR gates to produce the next state of the shift register. A Galois LFSR
+is one particular arrangement that shifts right, where a bit position with
+a "tap" is XORed with the LSB output bit (q[0]) to produce its next value,
+while bit positions without a tap shift right unchanged. 
+
+The module should implement a 32-bit Galois LFSR with taps at bit
+positions 32, 22, 2, and 1. Reset should be active high synchronous, and
+should reset the output q to 32'h1. Assume all sequential logic is
+triggered on the positive edge of the clock.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/Prob123_bugs_addsubz/prompt.txt
+========================================
+Consider the following adder-subtractor with a zero flag:
+
+  synthesis verilog_input_version verilog_2001
+  module TopModule (
+      input do_sub,
+      input [7:0] a,
+      input [7:0] b,
+      output reg [7:0] out,
+      output reg result_is_zero
+  );
+
+      always @(*) begin
+          case (do_sub)
+            0: out = a+b;
+            1: out = a-b;
+          endcase
+
+          if (~out)
+              result_is_zero = 1;
+      end
+
+  endmodule
+
+Unfortunately, this module has a bug. Implement a new version of this
+module that fixes the bug.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/programmable_sequence_detector/prompt.txt
+========================================
+Given a stream of input bits, pulse a 1 on the output (seen) whenever a specified 5-bit target sequence is detected on the input (din). The target sequence is specified by init and is updated whenever the reset-low signal (resetn) is deasserted.
+
+The target sequence is always a 5-bit value, so left-padded 0's are also considered part of the sequence (a sequence specified as b11 would actually be b00011).
+
+When resetn goes active, all previously seen bits on the input are no longer considered when searching for the target sequence.
+
+Input and Output Signals
+clk - Clock signal
+resetn - Synchronous reset-low signal
+init - Target sequence to detect. Updated whenever resetn is asserted
+din - Input bits
+seen - 1 if the sequence specified by init was detected, 0 otherwise
+Output signals during reset
+seen - 0 when resetn is active
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rotate_left/prompt.txt
+========================================
+Implement a Verilog module that performs a circular rotate left on an 8-bit input by a variable amount
+
+Input and Output Signals:
+
+in - 8-bit input data representing the binary pattern for circular left rotation (operational range: all possible 8-bit combinations)
+shift - 3-bit rotation amount control signal specifying left rotation distance (operational range: 0 to 7 positions)
+out - 8-bit output containing the circularly rotated result (all input bits preserved with repositioned locations)
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rounding_division/prompt.txt
+========================================
+Divide an input number by a power of two and round the result to the nearest integer. The power of two is calculated using 2DIV_LOG2 where DIV_LOG2 is a module parameter. Remainders of 0.5 or greater should be rounded up to the nearest integer. If the output were to overflow, then the result should be saturated instead.
+
+Input and Output Signals
+din - Input number
+dout - Rounded result
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm-adder-16bit/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Implement a module of a 16-bit adder in combinational logic.
+
+            
+Input ports:
+    a[15:0]: 16-bit input operand A.
+    b[15:0]: 16-bit input operand B.
+    Cin: Carry-in input.
+Output ports:
+    y[15:0]: 16-bit output representing the sum of A and B.
+    Co: Carry-out output.
+
+Implementation:
+In the adder_16bit module, you need to design a small bit-width adder(8-bit adder), which will be instantiated multiple times.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm-adder-32bit/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Implement a module of a carry-lookahead 32-bit adder that uses the Carry-Lookahead Adder (CLA) architecture.
+
+             
+Input ports:
+    A[32:1]: 32-bit input operand A.
+    B[32:1]: 32-bit input operand B.
+Output ports:
+    S[32:1]: 32-bit output representing the sum of A and B.
+    C32: Carry-out output.
+
+Implementation:
+The top module adder_32bit consists of several instances of the 16 bit CLA block you design.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm-adder-bcd/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Implement a module of a 4-bit BCD adder for decimal arithmetic operations. 
+
+            
+Input ports:
+    A [3:0]: First BCD input (4-bit, representing a decimal digit from 0 to 9).
+    B [3:0]: Second BCD input (4-bit, representing a decimal digit from 0 to 9).
+    Cin: Carry-in input (1-bit).
+Output ports:
+    Sum [3:0]: 4-bit output representing the sum of the two BCD inputs, corrected to be a valid BCD digit (0–9).
+    Cout: Carry-out output (1-bit), used when the sum exceeds the decimal value of 9.
+
+Implementation:
+Addition: The module performs binary addition of A, B, and Cin.
+BCD Correction: If the sum exceeds 9 (binary 1001), a correction of 6 (binary 0110) is added to the sum. This correction ensures that the result is within the BCD range.
+Carry Generation: If the result of the addition exceeds 9, a carry-out (Cout) is generated, signaling that the BCD sum exceeds a single decimal digit.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm-adder-pipe-64bit/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Implement a module of a 64-bit ripple carry adder, which includes several registers to enable the pipeline stages. The output result is available on the result port, and the o_en = 1 indicates the availability of the result.
+
+         
+Input ports:
+    clk: Clock input
+    rst_n: Active low reset signal
+    i_en: Enable signal for addition operation
+    adda: 64-bit input operand A
+    addb: 64-bit input operand B
+   
+Output ports:
+    result: 65-bit output representing the sum of adda and addb.
+    o_en: Output enable signal.   
+
+Implementation:
+The module includes several registers to enable the pipeline stages and synchronize the input enable signal (i_en). These registers are controlled by the clock (clk) and reset (rst_n) signals.
+The sum values for each pipeline stage are calculated by adding the corresponding input operands and carry signals.
+The output enable signal (o_en) is updated based on the pipeline stages and synchronized with the clock (clk) and reset (rst_n) signals.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_alu/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Implement an ALU for a 32-bit MIPS-ISA CPU. The “a” and “b” are the two operands of the ALU, the “aluc” is the opcode, and the “r” gives out the result. “zero” means if the result is zero, “carry” means if there is a carry bit, “negative” means if the result is negative, “overflow” means if the computation is overflow, the “flag” is the result of “slt” and “sltu” instructions. The supported operations and corresponding opcode are shown below:
+    parameter ADD = 6'b100000;
+    parameter ADDU = 6'b100001;
+    parameter SUB = 6'b100010;
+    parameter SUBU = 6'b100011;
+    parameter AND = 6'b100100;
+    parameter OR = 6'b100101;
+    parameter XOR = 6'b100110;
+    parameter NOR = 6'b100111;
+    parameter SLT = 6'b101010;
+    parameter SLTU = 6'b101011;
+    parameter SLL = 6'b000000;
+    parameter SRL = 6'b000010;
+    parameter SRA = 6'b000011;
+    parameter SLLV = 6'b000100;
+    parameter SRLV = 6'b000110;
+    parameter SRAV = 6'b000111;
+    parameter LUI = 6'b001111;
+
+             
+Input ports:
+    a: a 32-bit input operand
+    b: a 32-bit input operand
+    aluc: a 6-bit control signal for selecting the operation to be performed
+Output ports:
+    r: a 32-bit output representing the result of the operation
+    zero: a 1-bit output indicating whether the result is zero
+    carry: a 1-bit output indicating whether a carry occurred during the operation
+    negative: a 1-bit output indicating whether the result is negative
+    overflow: a 1-bit output indicating whether an overflow occurred during the operation
+    flag: a 1-bit output representing a general flag, which is set based on specific operations (SLT and SLTU)
+
+Implementation:
+The module uses parameters to define the control signals for various operations, such as ADD, SUB, AND, OR, etc. 
+The module assigns the input operands to the signed wires and the output result (r) to the lower 32 bits of the register (res[31:0]). The flag output is determined based on the control signal (aluc) and is set to '1' when the operation is SLT or SLTU, and 'z' (high-impedance) otherwise. The zero output is set to '1' when the result is all zeros, and '0' otherwise.
+Inside the always block, a case statement is used to perform the appropriate operation based on the control signal (aluc). The result is assigned to the register (res) accordingly. For shift operations (SLL, SRL, SRA, SLLV, SRLV, SRAV), the shift amount is determined by the value of 'a' or 'a[4:0]'. For the LUI operation, the upper 16 bits of 'a' are concatenated with 16 zeros to form the result.
+If the control signal (aluc) does not match any defined operation, the result is assigned as 'z' (high-impedance).
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_calendar/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Implement a module of perpetual calendar. The starting value of Secs, Mins, and Hours are all 0. Both Secs and Mins loop continuously from 0 to 59. When Secs=59, Min increases by 1 at the next cycle, and when Min=59 && Secs=59, Hours increases by 1 at the next cycle. Hours is counted from the 0-23 cycle.
+
+
+Input ports:
+    CLK: Clock input
+    RST: Active high reset signal
+
+Output ports:
+    Hours: 6-bit output representing the current hours
+    Mins: 6-bit output representing the current minutes
+    Secs: 6-bit output representing the current seconds
+
+Implementation:
+The calendar module uses three always blocks to update the values of seconds, minutes, and hours based on the clock signal and reset signal.
+The first always block triggers on the positive edge of the clock signal (posedge CLK) or the positive edge of the reset signal (posedge RST). It checks if the reset signal is active (RST) and sets the seconds value (Secs) to 0. If the seconds value is 59, it wraps around and sets the seconds value to 0. Otherwise, it increments the seconds value by 1.
+The second always block also triggers on the positive edge of the clock signal or the positive edge of the reset signal. It handles the minutes value (Mins). If the reset signal is active, it sets the minutes value to 0. If both the minutes and seconds values are 59, it wraps around and sets the minutes value to 0. If the seconds value is 59, it increments the minutes value by 1. Otherwise, it keeps the minutes value unchanged.
+The third always block triggers on the positive edge of the clock signal or the positive edge of the reset signal. It handles the hours value (Hours). If the reset signal is active, it sets the hours value to 0. If the hours, minutes, and seconds values are all at their maximum (23, 59, and 59 respectively), it wraps around and sets the hours value to 0. If the minutes and seconds values are both 59, it increments the hours value by 1. Otherwise, it keeps the hours value unchanged.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm-comp-4bit/prompt.txt
+========================================
+Please act as a professional Verilog designer.
+
+Implement a module of a 4-bit comparator with multiple bit-level comparators in combinational logic.
+
+             
+Input ports:
+    A [3:0]: First 4-bit input operand (binary number to compare).
+    B [3:0]: Second 4-bit input operand (binary number to compare).
+Output ports:
+    A_greater: 1-bit output indicating if A is greater than B.
+    A_equal: 1-bit output indicating if A is equal to B.
+    A_less: 1-bit output indicating if A is less than B.
+
+Implementation:
+Comparison Logic: The module compares the two 4-bit binary numbers A and B using combinational logic.
+- A subtraction operation is performed: A - B. The result of this subtraction helps determine whether A is greater than, equal to, or less than B.
+- Carry Generation: If a borrow occurs during the subtraction, A is less than B (A_less).
+- If no borrow occurs and the result of subtraction is non-zero, A is greater than B (A_greater).
+- If A and B are equal, the result of subtraction is zero (A_equal).
+
+Output Encoding: The outputs (A_greater, A_equal, A_less) are mutually exclusive, ensuring only one of the three outputs is high (1) at any given time.
+
+ 
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm-div-16bit/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Implement a 16-bit divider module, the dividend is 16-bit and the divider is 8-bit in combinational logic. Extract the higher bits of the dividend, matching the bit width of the divisor. Compare these bits with the divisor: if the dividend bits are greater, set the quotient to 1, otherwise set it to 0, and use the difference as the remainder. Concatenate the remainder with the highest remaining 1-bit of the dividend, and repeat the process until all dividend bits are processed.
+
+Input ports:
+    A: 16-bit dividend.
+    B: 8-bit divisor.
+
+Output ports:
+    result: 16-bit quotient.
+    odd: 16-bit remainder.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_fixed_point_adder/prompt.txt
+========================================
+Please act as a professional Verilog designer.
+
+Implement a module of a parameterized fixed-point adder for arithmetic operations with fixed precision.
+         
+Input parameters:
+    Q: Number of fractional bits (precision).
+    N: Total number of bits, including integer and fractional parts.
+Input ports:
+    a [N-1:0]: First N-bit fixed-point input operand.
+    b [N-1:0]: Second N-bit fixed-point input operand.
+Output ports:
+    c [N-1:0]: N-bit output representing the result of the fixed-point addition.
+
+Internal Registers:
+    res [N-1:0]: N-bit register used to store the result of the addition or subtraction.
+
+Implementation:
+1. Absolute Value Addition:
+    - If the most significant bits (MSBs) of `a` and `b` are the same (both positive or both negative), their absolute values are added.
+    - The MSB of the result is set to match the MSBs of `a` and `b` (sign bit remains consistent).
+
+2. Absolute Value Subtraction:
+    - If the MSBs of `a` and `b` are different (one is positive, the other negative), the larger absolute value is determined.
+    - If `a` is greater than `b`, the result is `a - b` and the MSB of the result is set to 0 (positive).
+    - If `b` is greater than `a`, the result is `b - a`. The MSB of the result is set according to whether the result is zero or negative.
+
+3. Precision:
+    - The operands `a` and `b` consist of integer and fractional parts, with the fractional part determined by parameter `Q`.
+    - The precision is consistent across both inputs and the output to ensure accurate fixed-point arithmetic.
+
+4. Overflow Handling:
+    - Overflow is managed internally by observing the MSB to ensure the result fits within the N-bit range.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_fixed_point_subtractor/prompt.txt
+========================================
+Please act as a professional Verilog designer.
+
+Implement a module of a fixed-point subtractor for precise arithmetic operations with fixed precision.
+
+Module name:
+    fixed_point_subtractor
+
+Parameterized values:
+    Q: Represents the number of fractional bits in the fixed-point representation.
+    N: Represents the total number of bits (both integer and fractional) used for inputs and outputs.
+
+Input ports:
+    a [N-1:0]: First N-bit fixed-point input operand.
+    b [N-1:0]: Second N-bit fixed-point input operand.
+
+Output ports:
+
+    c [N-1:0]: N-bit output representing the result of the fixed-point subtraction.
+Internal registers:
+    res [N-1:0]: N-bit register used to store the result of the subtraction operation.
+
+Implementation:
+    Same Sign Subtraction: When the signs of a and b are the same, their fractional and integer parts are subtracted. The sign of the result will be the same as the inputs.
+
+Different Sign Subtraction:
+    If a is positive and b is negative, the absolute values of a and b are added. The result will have a positive sign if a is greater than b, and a negative sign otherwise.
+    If a is negative and b is positive, the same logic applies, with the result's sign depending on the relative sizes of a and b.
+
+Handling Zero: 
+    When the result is zero, the sign bit is explicitly set to 0 to handle this edge case.
+
+Precision: 
+    The fixed-point precision is defined by the parameters Q (fractional bits) and N (total bits). This ensures that the subtraction is performed accurately while maintaining the necessary precision for both integer and fractional parts.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_freq_divbyfrac/prompt.txt
+========================================
+Please act as a professional Verilog designer.
+
+A frequency divider that divides the input clock frequency by fractional values. It generates a clock signal with a fractional frequency division (3.5x), using the double-edge clocking technique to achieve half-integer division while adjusting for duty cycle imbalance. By dividing uneven clock cycles and phase-shifting them, a smooth fractional clock output is produced.
+
+Input ports:
+    clk: Input clock signal.
+    rst_n: Active low reset signal to initialize the module.
+    
+Output ports:
+    clk_div: Fractionally divided clock output.
+
+Implementation:
+The module performs fractional frequency division by counting clock cycles and generating an intermediate divided clock signal. For 3.5x division:
+The counter cycles through 7 clock cycles (MUL2_DIV_CLK = 7).
+It generates two uneven clock periods: one with 4 source clock cycles and another with 3 source clock cycles.
+In the next cycle, phase-shifted versions of the divided clock are generated. One phase is delayed by half a clock period, and the other is advanced by half a clock period.
+Finally, the two intermediate clocks are logically OR-ed to produce the final fractional divided clock output, ensuring the divided clock signal has a uniform period.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_freq_divbyodd/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+A frequency divider that divides the input clock frequency by odd numbers. The module generates a divided clock output by an odd divisor value provided as a parameter.
+
+
+Input ports:
+    clk: Input clock signal.
+    rst_n: Active low reset signal that initializes the divider.
+    
+Output ports:
+    clk_div: Divided clock output.  
+
+Implementation:
+
+The module divides the input clock frequency by an odd number defined by the parameter NUM_DIV, which defaults to 5.
+Two counters, cnt1 and cnt2, are used for tracking the rising and falling edges of the clock. Each counter counts up to NUM_DIV - 1.
+Two separate clock dividers, clk_div1 and clk_div2, are used for positive and negative edges of the clock, respectively. These are toggled when the counters reach half of NUM_DIV.
+The final divided clock output, clk_div, is derived by logically OR-ing clk_div1 and clk_div2 to account for both clock edges.
+The active low reset signal rst_n initializes the counters and the clock divider outputs.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_freq_dividebyeven/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Frequency divider that divides the input clock frequency by even numbers. This module generates a divided clock signal by toggling its output every specified number of input clock cycles.
+
+
+Input ports:
+    clk: Input clock signal that will be divided.
+    rst_n: Active-low reset signal to initialize the module.
+
+Output ports:
+    clk_div: Divided clock output signal.
+
+Implementation:
+    The frequency divider uses a counter (`cnt`) to count the number of clock cycles. The `NUM_DIV` parameter specifies the division factor, which must be an even number.
+    - When the reset signal (`rst_n`) is low, the counter and the divided clock signal (`clk_div`) are initialized to zero.
+    - On each positive edge of the input clock (`clk`), if the counter is less than half of `NUM_DIV - 1`, the counter increments without changing the divided clock output.
+    - When the counter reaches the specified limit, it resets to zero and toggles the `clk_div` output signal, effectively dividing the frequency of the input clock by the even number specified by `NUM_DIV`.
+
+Counter:
+    - The counter is a 4-bit register (`cnt`) that tracks the number of clock cycles.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_freq_divider/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Implement a frequency divider that the input clock frequency of 100MHz signal, and the outputs are 3 clock frequencies: 50MHz, 10MHz, 1MHz.
+
+Input ports:
+    CLK_in: Input clock signal
+    RST: Reset signal
+
+Output ports:
+    CLK_50: Output clock signal with a frequency of CLK_in divided by 2.
+    CLK_10: Output clock signal with a frequency of CLK_in divided by 10.
+    CLK_1: Output clock signal with a frequency of CLK_in divided by 100.
+
+Implementation:
+The module uses three counters to divide the input clock frequency. 
+CLK_50 generation:
+On every positive edge of CLK_in or RST, if RST is active, CLK_50 is set to 0.
+Otherwise, CLK_50 is toggled by inverting its current value.
+CLK_10 generation:
+On every positive edge of CLK_in or RST, if RST is active, CLK_10 is set to 0, and the counter cnt_10 is reset to 0.
+If the counter cnt_10 reaches a value of 4, CLK_10 is toggled by inverting its current value, and the counter cnt_10 is reset to 0.
+Otherwise, the counter cnt_10 is incremented by 1.
+CLK_1 generation:
+On every positive edge of CLK_in or RST, if RST is active, CLK_1 is set to 0, and the counter cnt_100 is reset to 0.
+If the counter cnt_100 reaches a value of 49, CLK_1 is toggled by inverting its current value, and the counter cnt_100 is reset to 0.
+Otherwise, the counter cnt_100 is incremented by 1.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_fsm/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Implement a Mealy FSM detection circuit that detects a single-bit input IN. When the input is 10011, output MATCH is 1, and MATCH is 0 in other cases. Support for continuous input and loop detection. 
+
+          
+Input ports:
+    IN: Input signal to the FSM.
+    CLK: Clock signal used for synchronous operation.
+    RST: Reset signal to initialize the FSM.
+Output ports:
+    MATCH: Output signal indicating a match condition based on the FSM state.
+
+Implementation:
+The module implements an FSM detection.
+On every change in the input signal (IN) or positive edge of CLK or RST, if RST is active, the output signal MATCH is set to 0.
+If the sequence of inputs IN is 1, 0, 0, 1, 1, the MATCH signal is 1 at the same time as the last occurrence of IN=1. If the sequence of inputs IN is 1, 0, 0, 1, 1, 0, 0, 1, 1, the MATCH signal becomes 1 at the fifth and ninth of IN; otherwise, it is set to 0.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_multi_16bit/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Implement the design of an unsigned 16-bit multiplier. It utilizes shift and accumulate operations to generate the product output (yout). The module also includes control signals such as clock (clk), reset (rst_n), and start (start), along with a completion flag (done) indicating the completion of the multiplication operation.
+
+Input ports:
+    clk: Chip clock signal.
+    rst_n: Active-low reset signal. Defined as 0 for chip reset and 1 for reset signal inactive.
+    start: Chip enable signal to initiate the multiplication operation.
+    ain: Input signal representing the multiplicand (a) with a data width of 16 bits.
+    bin: Input signal representing the multiplier (b) with a data width of 16 bits.
+
+Output ports:
+    yout: Product output signal with a data width of 32 bits.
+    done: Chip output flag signal. Defined as 1 indicates the completion of the multiplication operation.
+
+Implementation:
+Data bit control:
+On every positive edge of the clock signal (clk) or the falling edge of the reset signal (rst_n), the shift count register (i) is updated.
+If the reset signal (rst_n) is low, indicating a reset condition, the shift count register (i) is set to 0.
+If the start signal is active (start) and the shift count register (i) is less than 17, the shift count register (i) increments by 1.
+If the start signal is inactive (!start), the shift count register (i) is reset to 0.
+Multiplication completion flag generation:
+On every positive edge of the clock signal (clk) or the falling edge of the reset signal (rst_n), the multiplication completion flag (done_r) is updated.
+If the reset signal (rst_n) is low, the multiplication completion flag (done_r) is set to 0.
+If the shift count register (i) is equal to 16, indicating the completion of the multiplication operation, the multiplication completion flag (done_r) is set to 1.
+If the shift count register (i) is equal to 17, the multiplication completion flag (done_r) is reset to 0.
+Shift and accumulate operation:
+On every positive edge of the clock signal (clk) or the falling edge of the reset signal (rst_n), the module performs the shift and accumulate operation.
+If the reset signal (rst_n) is low, indicating a reset condition, the multiplicand register (areg), multiplier register (breg), and product register (yout_r) are reset to 0.
+If the start signal is active (start), the module starts the multiplication operation.
+When the shift count register (i) is 0, the multiplicand (ain) and multiplier (bin) are stored in the respective registers (areg and breg).
+For shift counts greater than 0 and less than 17, if the bit at position i-1 in the multiplicand register (areg) is high, the product register (yout_r) accumulates the shifted value of the multiplier register (breg) by shifting it left by i-1 positions and appending zeros at the least significant bit positions.
+Output assignment:
+The product output (yout) is assigned the value of the product register (yout_r).
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_multi_8bit/prompt.txt
+========================================
+Please act as a professional Verilog designer.
+
+Implement a module of an 8-bit multiplier based on shifting and adding operations.
+
+    
+Input ports:
+    A [7:0]: First 8-bit input operand (representing a multiplicand).
+    B [7:0]: Second 8-bit input operand (representing a multiplier).
+Output ports:
+    product [15:0]: 16-bit output representing the product of the two 8-bit inputs (A * B).
+
+Implementation:
+Multiplication: The module performs multiplication of A and B using the shift-and-add method.
+- The algorithm iterates through each bit of the multiplier (B). For each bit that is set (1), the multiplicand (A) is added to the product at the corresponding shifted position.
+- The process continues until all bits of the multiplier have been processed.
+
+Shifting: After each addition, the multiplicand is logically shifted left by one bit to prepare for the next addition, simulating the traditional multiplication process.
+
+The final product is stored in the output port, which is 16 bits wide to accommodate the maximum possible product of two 8-bit numbers.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_pulse_detect/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Implement a module for pulse detection. The 1-bit input signal data_in is a continuous input, which is triggered by clk. When "data_in" changes from 0 to 1 to 0(3 cycles), this is considered as a "pulse". The indicating signal dataout is 1 at the end cycle of the "pulse", and then returns to 0 until the corresponding pulse appears again. For example, if data_in is 01010(5 cycles), the data_out is 00101.
+
+
+Input ports：
+    clk: Clock signal.
+    rst_n: Reset signal (active low).
+    data_in: One-bit input signal.
+
+Output ports：
+    data_out: Output signal indicating the presence of pulses.
+
+Implementation:
+Declare the module pulse_detect with input and output ports as specified in the ports statement.
+Declare a register state to keep track of the current state of the pulse detection process.
+Inside an always block, sensitive to the positive edge of the clk signal and the negative edge of the rst_n signal, implement the logic for pulse detection and output generation.
+In the reset condition (~rst_n), set the state register to the initial state and set the data_out output to 0, indicating no pulse. Continue the detection process for the remaining states. For each state, check the value of data_in and transition to the next state accordingly. If the current state satisfies the last state of a "pulse", set data_out to 1, indicating the end of a pulse. Otherwise, set data_out to 0.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm-radix2-div/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Implement a simplified radix-2 divider on 8-bit signed or unsigned integers. and the inputs are two 8-bit operands. The module accepts a dividend and a divisor as inputs and provides a 16-bit result containing both the quotient and the remainder. The design supports both signed and unsigned division operations.
+
+Input ports:
+    clk: Clock signal used for synchronous operation.
+    rst: The reset signal to initialize or reset the module.
+    sign: 1-bit indicates if the operation is signed (1) or unsigned (0).
+    dividend: 8-bit input signal representing the dividend for division.
+    divisor: 8-bit input signal representing the divisor for division.
+    opn_valid: 1-bit indicates that a valid operation request is present.
+Output ports:
+    res_valid: 1-bit output signal indicating the result is valid and ready.
+    result: 16-bit the output containing the remainder in the upper 8 bits and the quotient in the lower 8 bits.
+
+Implementation:
+
+Operation Start:
+When opn_valid is high and res_valid is low, the module saves the inputs dividend and divisor.
+Initializes the shift register SR with the absolute value of the dividend shifted left by one bit.
+Sets NEG_DIVISOR to the negated absolute value of the divisor.
+Sets the counter cnt to 1 and start_cnt to 1 to begin the division process.
+
+Division Process(If start_cnt is high, the module performs the following steps):
+If the counter cnt reaches 8 (most significant bit of cnt is set), the division is complete:
+cnt and start_cnt are cleared.
+Updates the shift register SR with the final remainder and quotient.
+Otherwise, the counter cnt is incremented, and the shift register SR is updated based on the subtraction result:
+Computes the subtraction of NEG_DIVISOR.
+Uses a multiplexer to select the appropriate result based on the carry-out.
+Updates SR by shifting left and inserting the carry-out.
+
+Result Validity:
+res_valid is managed based on the reset signal, the counter, and whether the result has been consumed.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_sequence_detector/prompt.txt
+========================================
+Please act as a professional Verilog designer.
+
+Implement a module of a sequence detector to detect a specific 4-bit binary sequence 1001.
+
+Input ports:
+    clk: Clock signal to synchronize the detector.
+    reset_n: Reset signal to initialize the state machine.
+    data_in: 1-bit binary input signal to feed the bitstream for sequence detection.
+
+Output ports:
+    sequence_detected: 1-bit output signal that is set high when the specific sequence is detected.
+    
+Internal logic:
+    State Machine: The sequence detector uses a finite state machine (FSM) with the following states:
+    IDLE: Waiting for the start of the sequence.
+    S1: The first bit of the desired sequence is detected.
+    S2: The second bit of the desired sequence is detected.
+    S3: The third bit of the desired sequence is detected.
+    S4: The fourth and final bit of the desired sequence is detected, and the output sequence_detected is set high.
+
+Implementation:
+    -FSM Design: The FSM transitions through states based on the bitstream data_in. On each clock cycle, the detector checks for a match of the specific sequence.
+
+    -Sequence Detection: The module checks the input data_in and transitions between states. Once the complete sequence is detected, sequence_detected is asserted.
+
+    -Reset Behavior: When reset is high, the state machine returns to the IDLE state, resetting the detection process.
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_serial2parallel/prompt.txt
+========================================
+Please act as a professional verilog designer.
+
+Implement a series-parallel conversion circuit. It receives a serial input signal "din_serial" along with a control signal "din_valid" indicating the validity of the input data. The module operates on the rising edge of the clock signal "clk" and uses a synchronous design. The input din_serial is a single-bit data, and when the module receives 8 input data, the output dout_parallel outputs the 8-bit data(The serial input values are sequentially placed in dout_parallel from the most significant bit to the least significant bit), and the dout_valid is set to 1.
+    
+
+Input ports:
+	clk: Clock signal.
+	rst_n: Reset signal (active low).
+	din_serial: Serial input data.
+	din_valid: Validity signal for input data.	
+
+Output ports:
+	dout_parallel: Parallel output data (8 bits wide).
+	dout_valid: Validity signal for the output data.
+
+Implementation:
+The module utilizes a 4-bit counter (cnt) to keep track of the number of serial input data bits received. Every eight din_serial input, dout_parallel will output. When all 8 serial data bits have been received, the valid output signal is set to 1, indicating that the parallel output data is valid. Otherwise, the valid output signal is set to 0, indicating that the parallel output data is not valid.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/rtllm_sub_64bit/prompt.txt
+========================================
+Please act as a professional Verilog designer.
+
+Implement a module of a 64-bit subtractor with overflow checking for high-precision arithmetic operations. 
+           
+Input ports:
+    A [63:0]: First 64-bit input operand (representing a large signed integer).
+    B [63:0]: Second 64-bit input operand (representing a large signed integer to be subtracted from A).
+Output ports:
+    result [63:0]: 64-bit output representing the difference of the two operands (A - B).
+    overflow: 1-bit output indicating whether an overflow occurred during the subtraction operation.
+
+Implementation:
+Subtraction: The module performs binary subtraction of A and B to obtain the result.
+Overflow Detection: The module checks for overflow conditions by examining the sign bits of A, B, and the result. 
+- Positive overflow occurs when a positive number (A) is subtracted by a negative number (B) and the result is negative.
+- Negative overflow occurs when a negative number (A) is subtracted by a positive number (B) and the result is positive.
+
+The overflow flag is set to 1 if an overflow condition is detected; otherwise, it is set to 0.
+
+
+========================================
+FILE: /oscar/data/sreda/mcairo/Pluto/problems/medium/RTLRewriter_vending_machine/prompt.txt
+========================================
+Design a Circuit for a Vending Machine
+This circuit simulates the operation of a vending machine. The vending machine processes discounts based on the selection signal sel and the condition signal condition. Depending on the state of these signals, the machine applies and sums the appropriate discounts. The machine uses a state machine to manage different states and transitions between them based on input conditions.
+
+Input and Output Signals
+clk - Clock signal.
+reset - Synchronous reset signal.
+condition - Control signal to determine state transitions.
+sel - Selection signal to choose between two sets of discounts.
+discountA, discountB, discountC, discountD - 64-bit discount values.
+total_discount - 64-bit output signal that holds the total calculated discount.
+sell_signal - Signal indicating whether a sale should be made.
+Signal Behavior
+State S0: Initializes with sell_signal set to 1 and transitions based on the condition signal.
+State S1: Continues with sell_signal set to 1 and transitions based on the condition signal.
+State S2: Sets sell_signal to 0 and transitions based on the condition signal.
+State S5: Sets sell_signal to 0 and transitions based on the condition signal.
+The total_discount is calculated based on the selection signal sel, choosing between discountA and discountB or discountC and discountD.
+Output Signals during Various Conditions
+total_discount - The result of adding the selected discounts, computed as (discountA + discountB) or (discountC + discountD) based on sel.
+sell_signal - Indicates whether a sale should occur based on the state.
+

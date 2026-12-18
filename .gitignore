@@ -31,3 +31,5 @@ core/data/*.json
 
 *.png
 *.jsonl
+# Pluto 2.0 pipeline data
+!Pluto_2_Pipeline/data/*.csv
